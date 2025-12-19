@@ -23,7 +23,7 @@ class SimulationManager:
         Adding/ removing callback functions that gets triggered with certain events such as a physics step,
         on post reset, on physics ready..etc.
     """
-    _assets_loaded: typing.ClassVar[bool] = True
+    _assets_loaded: typing.ClassVar[bool] = False
     _assets_loaded_callback: typing.ClassVar[carb.eventdispatcher._eventdispatcher.ObserverGuard]  # value = <carb.eventdispatcher._eventdispatcher.ObserverGuard object>
     _assets_loading_callback: typing.ClassVar[carb.eventdispatcher._eventdispatcher.ObserverGuard]  # value = <carb.eventdispatcher._eventdispatcher.ObserverGuard object>
     _backend: typing.ClassVar[str] = 'numpy'

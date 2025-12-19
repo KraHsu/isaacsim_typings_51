@@ -17,10 +17,10 @@ import pxr.Sdf
 from pxr import Sdr
 from pxr import Tf
 from pxr import Trace
-from pxr import Usd
 import pxr.Usd
-import pxr.UsdGeom
+from pxr import Usd
 from pxr import UsdGeom
+import pxr.UsdGeom
 from pxr import UsdLux
 from pxr import UsdShade
 import typing

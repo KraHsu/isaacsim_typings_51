@@ -52,7 +52,7 @@ class SnapProviderManager:
                 Returns:
                     bool: True if a snap position was found and handled by a provider, False otherwise.
         """
-    def on_began(self, excluded_paths: typing.List[typing.Union[pxr.Sdf.Path, str]], **kwargs):
+    def on_began(self, excluded_paths: typing.List[typing.Union[str, pxr.Sdf.Path]], **kwargs):
         """
         Notifies enabled snap providers that a snap operation has begun.
         

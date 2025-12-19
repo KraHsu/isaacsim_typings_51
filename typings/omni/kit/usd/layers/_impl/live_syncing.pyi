@@ -179,7 +179,7 @@ class LiveSyncing:
         ...
     def _to_live_session(self, session_handle, base_layer_identifier):
         ...
-    def broadcast_merge_done_message_async(self, destroy: bool = True, layer_identifier: str = None):
+    async def broadcast_merge_done_message_async(self, destroy: bool = True, layer_identifier: str = None):
         """
         
                 Broadcasts merge finished message to other peer clients. This is normally
@@ -191,7 +191,7 @@ class LiveSyncing:
                     layer_identifier (str): The base layer of the Live Session.
                 
         """
-    def broadcast_merge_started_message_async(self, layer_identifier: str = None):
+    async def broadcast_merge_started_message_async(self, layer_identifier: str = None):
         """
         
                 Broadcasts merge started message to other peer clients. This is normally
@@ -368,7 +368,7 @@ class LiveSyncing:
                     See Layers.get_last_error_type to get more details.
                 
         """
-    def merge_and_stop_live_session_async(self, target_layer: str = None, comment = '', pre_merge: typing.Callable[[omni.kit.usd.layers._impl.live_syncing.LiveSession], typing.Awaitable] = None, post_merge: typing.Callable[[bool], typing.Awaitable] = None, layer_identifier: str = None) -> bool:
+    async def merge_and_stop_live_session_async(self, target_layer: str = None, comment = '', pre_merge: typing.Callable[[omni.kit.usd.layers._impl.live_syncing.LiveSession], typing.Awaitable] = None, post_merge: typing.Callable[[bool], typing.Awaitable] = None, layer_identifier: str = None) -> bool:
         """
         Saves chagnes of Live Session to their base layer if it's in live mode.
         
@@ -444,7 +444,7 @@ class LiveSyncing:
                 sessions.
                 
         """
-    def open_stage_with_live_session_async(self, stage_url, session_name = None) -> typing.Tuple[bool, str]:
+    async def open_stage_with_live_session_async(self, stage_url, session_name = None) -> typing.Tuple[bool, str]:
         """
         
                 Opens stage with Live Session joined. This function is used to reduce the composition cost of

@@ -25,6 +25,7 @@ from omni.graph import core as og
 from omni.isaac.IsaacSensorSchema import IsaacRtxLidarSensorAPI
 from omni.replicator import core as rep
 from omni.syntheticdata import _syntheticdata
+from pxr import Gf
 from pxr import Sdf
 from pxr import Usd
 from pxr import UsdGeom
@@ -32,7 +33,7 @@ from pxr import Vt
 import torch as torch
 import typing
 import warp as wp
-__all__: list[str] = ['BaseSensor', 'Camera', 'FTHETA_ATTRIBUTE_MAP', 'IsaacRtxLidarSensorAPI', 'KANNALA_BRANDT_K3_ATTRIBUTE_MAP', 'OPENCV_FISHEYE_ATTRIBUTE_MAP', 'OPENCV_PINHOLE_ATTRIBUTE_MAP', 'RAD_TAN_THIN_PRISM_ATTRIBUTE_MAP', 'R_U_TRANSFORM', 'Sdf', 'USD_CAMERA_TENTHS_TO_STAGE_UNIT', 'U_R_TRANSFORM', 'U_W_TRANSFORM', 'Usd', 'UsdGeom', 'Vt', 'W_U_TRANSFORM', 'carb', 'copy', 'define_prim', 'distort_point_kannala_brandt', 'distort_point_rational_polynomial', 'get_all_camera_objects', 'get_all_matching_child_prims', 'get_carb_setting', 'get_prim_at_path', 'get_prim_path', 'get_prim_type_name', 'get_resolution', 'is_prim_path_valid', 'math', 'np', 'np_utils', 'og', 'omni', 'point_to_theta', 'rep', 'set_camera_prim_path', 'set_resolution', 'torch', 'torch_utils', 'warp_utils', 'wp']
+__all__: list[str] = ['BaseSensor', 'Camera', 'FTHETA_ATTRIBUTE_MAP', 'Gf', 'IsaacRtxLidarSensorAPI', 'KANNALA_BRANDT_K3_ATTRIBUTE_MAP', 'OPENCV_FISHEYE_ATTRIBUTE_MAP', 'OPENCV_PINHOLE_ATTRIBUTE_MAP', 'RAD_TAN_THIN_PRISM_ATTRIBUTE_MAP', 'R_U_TRANSFORM', 'Sdf', 'USD_CAMERA_TENTHS_TO_STAGE_UNIT', 'U_R_TRANSFORM', 'U_W_TRANSFORM', 'Usd', 'UsdGeom', 'Vt', 'W_U_TRANSFORM', 'carb', 'copy', 'define_prim', 'distort_point_kannala_brandt', 'distort_point_rational_polynomial', 'get_all_camera_objects', 'get_all_matching_child_prims', 'get_carb_setting', 'get_prim_at_path', 'get_prim_path', 'get_prim_type_name', 'get_resolution', 'is_prim_path_valid', 'math', 'np', 'np_utils', 'og', 'omni', 'point_to_theta', 'rep', 'set_camera_prim_path', 'set_resolution', 'torch', 'torch_utils', 'warp_utils', 'wp']
 class Camera(isaacsim.core.api.sensors.base_sensor.BaseSensor):
     """
     Provides high level functions to deal with a camera prim and its attributes/ properties.

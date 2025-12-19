@@ -18,13 +18,31 @@ class ExampleBrowserExtension(omni.ext._extensions.IExt):
     def _toggle_window(self):
         ...
     def deregister_example(self, **kwargs):
-        ...
+        """
+        Deregister an example from the browser.
+        
+                Args:
+                    name: The name of the example to deregister.
+                    category: The category of the example to deregister.
+        
+                Raises:
+                    ValueError: If name or category parameters are missing.
+                    KeyError: If the category or example doesn't exist.
+                
+        """
     def on_shutdown(self):
         ...
     def on_startup(self, ext_id):
         ...
     def register_example(self, **kwargs):
-        ...
+        """
+        Register an example to the browser.
+        
+                Args:
+                    name: The name of the example to register.
+                    category: The category of the example to register.
+                
+        """
     @property
     def browser_widget(self) -> typing.Optional[omni.kit.browser.folder.core.property.tree_folder_browser_widget_ex.TreeFolderBrowserWidgetEx]:
         ...

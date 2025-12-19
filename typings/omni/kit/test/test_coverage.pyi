@@ -73,5 +73,5 @@ def report_coverage_results(reporter_settings: typing.Optional[omni.kit.test.tes
     """
 COV_OUTPUT_DATAFILE_EXTENSION: str = '.pycov'
 COV_OUTPUT_DATAFILE_PREFIX: str = 'py_cov'
-CURRENT_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.test-2.0.1+8131b85d.lx64.r.cp311/omni/kit/test')
-HTML_LOCAL_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.test-2.0.1+8131b85d.lx64.r.cp311/html/coverage')
+CURRENT_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.test-2.0.1+69cbf6ad.lx64.r.cp311/omni/kit/test')
+HTML_LOCAL_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.test-2.0.1+69cbf6ad.lx64.r.cp311/html/coverage')

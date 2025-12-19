@@ -94,7 +94,7 @@ class SelectionPivotTool(omni.kit.manipulator.transform.toolbar_tool.SimpleToolB
         Note:
             This class assumes the context is "" for VP1 and manages its own menu items for pivot placement settings.
     """
-    _SelectionPivotTool__menu_entries: typing.ClassVar[list]  # value = [<omni.kit.widget.context_menu.custom_menu_dict.add_menu.<locals>.MenuSubscription object at 0x70310fcdb590>, <omni.kit.widget.context_menu.custom_menu_dict.add_menu.<locals>.MenuSubscription object at 0x70310fcdb290>, <omni.kit.widget.context_menu.custom_menu_dict.add_menu.<locals>.MenuSubscription object at 0x70310fcdb3d0>, <omni.kit.widget.context_menu.custom_menu_dict.add_menu.<locals>.MenuSubscription object at 0x70310fcdb4d0>, <omni.kit.widget.context_menu.custom_menu_dict.add_menu.<locals>.MenuSubscription object at 0x70310fcdb650>]
+    _SelectionPivotTool__menu_entries: typing.ClassVar[list]  # value = [<omni.kit.widget.context_menu.custom_menu_dict.add_menu.<locals>.MenuSubscription object at 0x7b6e41f85b10>, <omni.kit.widget.context_menu.custom_menu_dict.add_menu.<locals>.MenuSubscription object at 0x7b6e423ffc10>, <omni.kit.widget.context_menu.custom_menu_dict.add_menu.<locals>.MenuSubscription object at 0x7b6e42061ad0>, <omni.kit.widget.context_menu.custom_menu_dict.add_menu.<locals>.MenuSubscription object at 0x7b6e42061b90>, <omni.kit.widget.context_menu.custom_menu_dict.add_menu.<locals>.MenuSubscription object at 0x7b6e42061c90>]
     __abstractmethods__: typing.ClassVar[frozenset]  # value = frozenset()
     _abc_impl: typing.ClassVar[_abc._abc_data]  # value = <_abc._abc_data object>
     @classmethod

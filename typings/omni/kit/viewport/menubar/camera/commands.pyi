@@ -2,8 +2,8 @@ from __future__ import annotations
 import carb as carb
 import omni as omni
 from pxr import Gf
-import pxr.Sdf
 from pxr import Sdf
+import pxr.Sdf
 from pxr import Usd
 from pxr import UsdGeom
 import typing

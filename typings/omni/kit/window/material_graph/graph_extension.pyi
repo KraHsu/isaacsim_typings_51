@@ -3,6 +3,7 @@ import asyncio as asyncio
 import carb as carb
 from functools import partial
 import omni as omni
+from omni.kit.menu.utils.extension_window_helper_full import MenuHelperExtensionFull
 from omni.kit.widget.graph.graph_model import GraphModel
 from omni.kit.window.material_graph import compound_registry
 from omni.kit.window.material_graph.graph_actions import deregister_actions
@@ -20,15 +21,12 @@ from pxr import Sdf
 import pxr.Sdf
 from pxr import Usd
 from pxr import UsdShade
-import typing
 from typing import Any
 __all__: list = ['GraphExtension']
-class GraphExtension(omni.ext._extensions.IExt):
+class GraphExtension(omni.ext._extensions.IExt, omni.kit.menu.utils.extension_window_helper_full.MenuHelperExtensionFull):
     """
     The entry point for MDL Material Graph
     """
-    MENU_PATH: typing.ClassVar[str] = 'Window/MDL Material Graph'
-    WINDOW_NAME: typing.ClassVar[str] = 'Material Graph'
     @staticmethod
     def add_node(mime_data: str):
         """
@@ -58,14 +56,10 @@ class GraphExtension(omni.ext._extensions.IExt):
         """
     def __init__(self):
         ...
-    def _destroy_window_async(self):
-        ...
     def _is_window_focused(self) -> bool:
         """
         Returns True if the MDL Material Graph window exists and focused
         """
-    def _menu_show_window(self, menu, value):
-        ...
     def _on_extensions_changed(self, loaded: bool, ext_id: str):
         """
         Called when the Quick Search extension is loaded/unloaded
@@ -90,7 +84,7 @@ class GraphExtension(omni.ext._extensions.IExt):
         ...
     def on_shutdown(self):
         ...
-    def on_startup(self, ext_id):
+    def on_startup(self, ext_id: str):
         ...
     def set_expansion(self, mode: str):
         """
@@ -101,7 +95,7 @@ class GraphExtension(omni.ext._extensions.IExt):
                     mode (str): "open", "minimize", or "close"
                 
         """
-    def show_window(self, menu, value):
+    def show_window(self, menu, value, index):
         """
         Show/hide the window
         """
@@ -109,7 +103,9 @@ class GraphExtension(omni.ext._extensions.IExt):
         ...
 COMPOUND_DEFAULT_PATH: str = '${data}/shadergraphs'
 COMPOUND_PATH_SETTING: str = '/persistent/exts/omni.kit.window.material_graph/compoundPaths'
-CURRENT_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.window.material_graph-1.8.23/omni/kit/window/material_graph')
+CURRENT_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.window.material_graph-1.9.1/omni/kit/window/material_graph')
 MDL_AUTOGEN_PATH: str = '${data}/shadergraphs/mdl_usd'
-SHADERS_PATH: str = '/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.window.material_graph-1.8.23/data/shaders'
+MENU_GROUP: str = 'Window'
+SHADERS_PATH: str = '/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.window.material_graph-1.9.1/data/shaders'
+WINDOW_NAME: str = 'Material Graph'
 _extension_instance: GraphExtension  # value = <omni.kit.window.material_graph.graph_extension.GraphExtension object>

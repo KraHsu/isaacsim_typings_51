@@ -145,7 +145,7 @@ class Mesh(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim):
         """
     def __init__(self, paths: str | list[str], *, primitives: typing.Literal['Cone', 'Cube', 'Cylinder', 'Disk', 'Plane', 'Sphere', 'Torus'] | list[typing.Literal['Cone', 'Cube', 'Cylinder', 'Disk', 'Plane', 'Sphere', 'Torus']] | None = None, positions: list | np.ndarray | wp.array | None = None, translations: list | np.ndarray | wp.array | None = None, orientations: list | np.ndarray | wp.array | None = None, scales: list | np.ndarray | wp.array | None = None, reset_xform_op_properties: bool = False) -> None:
         ...
-    def get_corner_specs(self, *, indices: list | np.ndarray | wp.array | None = None) -> tuple[list[wp.array], list[wp.array]]:
+    def get_corner_specs(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> tuple[list[wp.array], list[wp.array]]:
         """
         Get the corner specifications of the prims.
         
@@ -169,7 +169,7 @@ class Mesh(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim):
                     >>> corner_indices, corner_sharpnesses = prims.get_corner_specs()
                 
         """
-    def get_crease_specs(self, *, indices: list | np.ndarray | wp.array | None = None) -> tuple[list[wp.array], list[wp.array], list[wp.array]]:
+    def get_crease_specs(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> tuple[list[wp.array], list[wp.array], list[wp.array]]:
         """
         Get the crease (set of adjacent sharpened edges) specifications of the prims.
         
@@ -196,7 +196,7 @@ class Mesh(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim):
                     >>> crease_indices, crease_lengths, crease_sharpnesses = prims.get_crease_specs()
                 
         """
-    def get_face_specs(self, *, indices: list | np.ndarray | wp.array | None = None) -> tuple[list[wp.array], list[wp.array], list[typing.Literal['none', 'cornersOnly', 'cornersPlus1', 'cornersPlus2', 'boundaries', 'all']], list[wp.array]]:
+    def get_face_specs(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> tuple[list[wp.array], list[wp.array], list[typing.Literal['none', 'cornersOnly', 'cornersPlus1', 'cornersPlus2', 'boundaries', 'all']], list[wp.array]]:
         """
         Get the face (3D model flat surface) specifications of the prims.
         
@@ -232,7 +232,7 @@ class Mesh(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim):
                     []
                 
         """
-    def get_normals(self, *, indices: list | np.ndarray | wp.array | None = None) -> list[wp.array]:
+    def get_normals(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> list[wp.array]:
         """
         Get the mesh normals (object-space orientation for individual points) of the prims.
         
@@ -257,7 +257,7 @@ class Mesh(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim):
                     (4, 3)
                 
         """
-    def get_points(self, *, indices: list | np.ndarray | wp.array | None = None) -> list[wp.array]:
+    def get_points(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> list[wp.array]:
         """
         Get the mesh points (in local space) of the prims.
         
@@ -282,7 +282,7 @@ class Mesh(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim):
                     (4, 3)
                 
         """
-    def get_subdivision_specs(self, *, indices: list | np.ndarray | wp.array | None = None) -> tuple[list[typing.Literal['catmullClark', 'loop', 'bilinear', 'none']], list[typing.Literal['none', 'edgeOnly', 'edgeAndCorner']], list[typing.Literal['catmullClark', 'smooth']]]:
+    def get_subdivision_specs(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> tuple[list[typing.Literal['catmullClark', 'loop', 'bilinear', 'none']], list[typing.Literal['none', 'edgeOnly', 'edgeAndCorner']], list[typing.Literal['catmullClark', 'smooth']]]:
         """
         Get the subdivision specifications of the prims.
         
@@ -314,7 +314,7 @@ class Mesh(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim):
                     'catmullClark'
                 
         """
-    def set_corner_specs(self, corner_indices: list[list | np.ndarray | wp.array], corner_sharpnesses: list[list | np.ndarray | wp.array], *, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def set_corner_specs(self, corner_indices: list[list | np.ndarray | wp.array], corner_sharpnesses: list[list | np.ndarray | wp.array], *, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Set the corner specifications of the prims.
         
@@ -342,7 +342,7 @@ class Mesh(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim):
                     >>> prims.set_corner_specs(corner_indices=[[1, 2]], corner_sharpnesses=[[5.0, 10.0]], indices=[1])
                 
         """
-    def set_crease_specs(self, crease_indices: list[list | np.ndarray | wp.array], crease_lengths: list[list | np.ndarray | wp.array], crease_sharpnesses: list[list | np.ndarray | wp.array], *, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def set_crease_specs(self, crease_indices: list[list | np.ndarray | wp.array], crease_lengths: list[list | np.ndarray | wp.array], crease_sharpnesses: list[list | np.ndarray | wp.array], *, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Set the crease (set of adjacent sharpened edges) specifications of the prims.
         
@@ -381,7 +381,7 @@ class Mesh(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim):
                     ... )
                 
         """
-    def set_face_specs(self, vertex_indices: list[list | np.ndarray | wp.array] | None = None, vertex_counts: list[list | np.ndarray | wp.array] | None = None, varying_linear_interpolations: list[typing.Literal['none', 'cornersOnly', 'cornersPlus1', 'cornersPlus2', 'boundaries', 'all']] | None = None, hole_indices: list[list | np.ndarray | wp.array] | None = None, *, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def set_face_specs(self, vertex_indices: list[list | np.ndarray | wp.array] | None = None, vertex_counts: list[list | np.ndarray | wp.array] | None = None, varying_linear_interpolations: list[typing.Literal['none', 'cornersOnly', 'cornersPlus1', 'cornersPlus2', 'boundaries', 'all']] | None = None, hole_indices: list[list | np.ndarray | wp.array] | None = None, *, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Set the face (3D model flat surface) specifications of the prims.
         
@@ -414,7 +414,7 @@ class Mesh(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim):
                     >>> prims.set_face_specs(vertex_indices=[[0, 1, 3, 0, 2, 3]], vertex_counts=[[3, 3]], indices=[1])
                 
         """
-    def set_normals(self, normals: list[list | np.ndarray | wp.array], *, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def set_normals(self, normals: list[list | np.ndarray | wp.array], *, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Set the mesh normals (object-space orientation for individual points) of the prims.
         
@@ -441,7 +441,7 @@ class Mesh(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim):
                     >>> prims.set_normals([[]], indices=[1])
                 
         """
-    def set_points(self, points: list[list | np.ndarray | wp.array], *, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def set_points(self, points: list[list | np.ndarray | wp.array], *, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Set the mesh points (in local space) of the prims.
         
@@ -463,7 +463,7 @@ class Mesh(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim):
                     >>> prims.set_points([[(-0.5, -0.5, 0.0), (0.5, -0.5, 1.0), (-0.5, 0.5, 1.0), (0.5, 0.5, 0.0)]], indices=[1])
                 
         """
-    def set_subdivision_specs(self, subdivision_schemes: list[typing.Literal['catmullClark', 'loop', 'bilinear', 'none']] | None = None, interpolate_boundaries: list[typing.Literal['none', 'edgeOnly', 'edgeAndCorner']] | None = None, triangle_subdivision_rules: list[typing.Literal['catmullClark', 'smooth']] | None = None, *, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def set_subdivision_specs(self, subdivision_schemes: list[typing.Literal['catmullClark', 'loop', 'bilinear', 'none']] | None = None, interpolate_boundaries: list[typing.Literal['none', 'edgeOnly', 'edgeAndCorner']] | None = None, triangle_subdivision_rules: list[typing.Literal['catmullClark', 'smooth']] | None = None, *, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Set the subdivision specifications of the prims.
         

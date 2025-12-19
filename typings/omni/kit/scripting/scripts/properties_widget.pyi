@@ -39,8 +39,8 @@ class ScriptingProperties:
         ...
     def destroy(self):
         ...
-ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.property.usd-4.5.11+8131b85d/data/icons')
-REMOVE_BUTTON_STYLE: dict = {'image_url': '/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.property.usd-4.5.11+8131b85d/data/icons/remove.svg', 'margin': 0, 'padding': 0}
+ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.property.usd-4.5.12+69cbf6ad/data/icons')
+REMOVE_BUTTON_STYLE: dict = {'image_url': '/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.property.usd-4.5.12+69cbf6ad/data/icons/remove.svg', 'margin': 0, 'padding': 0}
 SCRIPTS_ATTR: str = 'omni:scripting:scripts'
 SCRIPTS_DISPLAY_NAME: str = 'Scripts'
-style: dict = {'image_url': '/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.property.usd-4.5.11+8131b85d/data/icons/remove.svg', 'margin': 0, 'padding': 0}
+style: dict = {'image_url': '/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.property.usd-4.5.12+69cbf6ad/data/icons/remove.svg', 'margin': 0, 'padding': 0}

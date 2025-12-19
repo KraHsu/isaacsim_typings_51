@@ -2,8 +2,8 @@ from __future__ import annotations
 from isaacsim.core.experimental.utils.impl.ops import broadcast_to
 from isaacsim.core.experimental.utils.impl.ops import place
 from isaacsim.core.experimental.utils.impl.ops import resolve_indices
-import numpy
 import numpy as np
+import numpy
 import warp as wp
 import warp.types
 __all__: list[str] = ['broadcast_to', 'np', 'np_dtype_to_warp_type', 'place', 'resolve_indices', 'wp']

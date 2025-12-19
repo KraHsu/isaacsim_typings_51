@@ -6,8 +6,8 @@ from omni.kit.widget.stage.models.name_model import PrimNameModel
 from omni.kit.widget.stage.models.type_model import TypeModel
 from omni.kit.widget.stage.models.visibility_model import VisibilityModel
 from omni import ui
-import pxr.Sdf
 from pxr import Sdf
+import pxr.Sdf
 from pxr import Usd
 import pxr.Usd
 from pxr import UsdGeom

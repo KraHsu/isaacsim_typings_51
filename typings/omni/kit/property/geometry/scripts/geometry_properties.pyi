@@ -4,8 +4,8 @@ from functools import partial
 import omni as omni
 from omni.kit.property.usd.prim_selection_payload import PrimSelectionPayload
 from pxr import Sdf
-from pxr import Tf
 import pxr.Tf
+from pxr import Tf
 from pxr import Usd
 from pxr import UsdGeom
 from pxr import UsdUI

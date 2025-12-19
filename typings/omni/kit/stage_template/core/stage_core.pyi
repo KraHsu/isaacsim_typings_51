@@ -89,7 +89,7 @@ def new_stage(on_new_stage_fn = None, template = 'empty', usd_context = None):
             usd_context (Optional[:obj:`omni.usd.UsdContext`]): The UsdContext to create a new stage in. If not provided, the current context is used.
         
     """
-def new_stage_async(template = 'empty', usd_context = None):
+async def new_stage_async(template = 'empty', usd_context = None):
     """
     Execute new_stage asynchronously
     

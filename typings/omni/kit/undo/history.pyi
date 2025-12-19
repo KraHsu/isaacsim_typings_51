@@ -72,6 +72,6 @@ def get_history():
 def get_history_item(history_key: int) -> HistoryEntry:
     ...
 MAX_HISTORY_SIZE: int = 1000000
-PRIMITIVE_TYPES: set = {"<class 'int'>", "<class 'bool'>", "<class 'float'>", "<class 'pxr.Sdf.Path'>", "<class 'str'>"}
+PRIMITIVE_TYPES: set = {"<class 'pxr.Sdf.Path'>", "<class 'str'>", "<class 'bool'>", "<class 'float'>", "<class 'int'>"}
 _history: collections.OrderedDict  # value = OrderedDict()
 _history_index: int = 2

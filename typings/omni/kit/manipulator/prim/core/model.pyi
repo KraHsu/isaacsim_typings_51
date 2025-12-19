@@ -118,7 +118,7 @@ class PrimTransformModel(omni.kit.viewport.manipulator.transform.model.ViewportT
     def _update_transform_from_prims(*args, **kwds):
         ...
     @staticmethod
-    def _update_transform_from_prims_async(*args, **kwargs):
+    async def _update_transform_from_prims_async(*args, **kwargs):
         ...
     @staticmethod
     def _update_xform_data_from_dirty_paths(*args, **kwds):

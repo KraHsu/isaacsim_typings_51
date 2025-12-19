@@ -166,6 +166,6 @@ class SdrNodeItem(MdlBaseItem):
     """
     def __init__(self, sdr_node):
         ...
-CURRENT_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.window.material_graph-1.8.23/omni/kit/window/material_graph')
+CURRENT_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.window.material_graph-1.9.1/omni/kit/window/material_graph')
 FAMILY_TO_ICON: dict = {'Materials': 'Materials_category_dark.png', 'Materials, modifiers': 'Materials_category_dark.png', 'Texturing, high level': 'Texture_category_dark.png', 'Texturing, basic': 'Texture_category_dark.png', 'Math functions': 'Math_category_dark.png', 'Constants, State and Primvars': 'State_Data_category_dark.png', 'Constructors, conversions and swizzles': 'Conversions_category_dark.png'}
-ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.window.material_graph-1.8.23/icons')
+ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.window.material_graph-1.9.1/icons')

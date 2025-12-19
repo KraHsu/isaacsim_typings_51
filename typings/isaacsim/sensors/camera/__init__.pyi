@@ -2,6 +2,7 @@ from __future__ import annotations
 import carb as carb
 import copy as copy
 from isaacsim.core.api.sensors.base_sensor import BaseSensor
+from isaacsim.core.prims.impl.single_xform_prim import SingleXFormPrim
 from isaacsim.core.utils.carb import get_carb_setting
 from isaacsim.core.utils import numpy as np_utils
 from isaacsim.core.utils.prims import define_prim
@@ -16,7 +17,6 @@ from isaacsim.core.utils.render_product import set_resolution
 from isaacsim.core.utils.stage import add_reference_to_stage
 from isaacsim.core.utils import torch as torch_utils
 from isaacsim.core.utils import warp as warp_utils
-from isaacsim.core.utils.xforms import reset_and_set_xform_ops
 from isaacsim.sensors.camera.camera import Camera
 from isaacsim.sensors.camera.camera import distort_point_kannala_brandt
 from isaacsim.sensors.camera.camera import distort_point_rational_polynomial
@@ -45,7 +45,7 @@ from . import camera_view
 from . import extension
 from . import single_view_depth_sensor
 from . import tests
-__all__: list[str] = ['BaseSensor', 'Camera', 'CameraView', 'EXTENSION_NAME', 'Extension', 'FTHETA_ATTRIBUTE_MAP', 'Gf', 'IsaacRtxLidarSensorAPI', 'KANNALA_BRANDT_K3_ATTRIBUTE_MAP', 'OPENCV_FISHEYE_ATTRIBUTE_MAP', 'OPENCV_PINHOLE_ATTRIBUTE_MAP', 'RAD_TAN_THIN_PRISM_ATTRIBUTE_MAP', 'R_U_TRANSFORM', 'Sdf', 'SingleViewDepthSensor', 'SingleViewDepthSensorAsset', 'USD_CAMERA_TENTHS_TO_STAGE_UNIT', 'U_R_TRANSFORM', 'U_W_TRANSFORM', 'Usd', 'UsdGeom', 'Vt', 'W_U_TRANSFORM', 'add_reference_to_stage', 'camera', 'camera_view', 'carb', 'copy', 'define_prim', 'distort_point_kannala_brandt', 'distort_point_rational_polynomial', 'extension', 'get_all_camera_objects', 'get_all_matching_child_prims', 'get_carb_setting', 'get_prim_at_path', 'get_prim_path', 'get_prim_type_name', 'get_resolution', 'is_prim_path_valid', 'math', 'np', 'np_utils', 'og', 'omni', 'point_to_theta', 'rep', 'reset_and_set_xform_ops', 'set_camera_prim_path', 'set_resolution', 'single_view_depth_sensor', 'tests', 'torch', 'torch_utils', 'warp_utils', 'wp']
+__all__: list[str] = ['BaseSensor', 'Camera', 'CameraView', 'EXTENSION_NAME', 'Extension', 'FTHETA_ATTRIBUTE_MAP', 'Gf', 'IsaacRtxLidarSensorAPI', 'KANNALA_BRANDT_K3_ATTRIBUTE_MAP', 'OPENCV_FISHEYE_ATTRIBUTE_MAP', 'OPENCV_PINHOLE_ATTRIBUTE_MAP', 'RAD_TAN_THIN_PRISM_ATTRIBUTE_MAP', 'R_U_TRANSFORM', 'Sdf', 'SingleViewDepthSensor', 'SingleViewDepthSensorAsset', 'SingleXFormPrim', 'USD_CAMERA_TENTHS_TO_STAGE_UNIT', 'U_R_TRANSFORM', 'U_W_TRANSFORM', 'Usd', 'UsdGeom', 'Vt', 'W_U_TRANSFORM', 'add_reference_to_stage', 'camera', 'camera_view', 'carb', 'copy', 'define_prim', 'distort_point_kannala_brandt', 'distort_point_rational_polynomial', 'extension', 'get_all_camera_objects', 'get_all_matching_child_prims', 'get_carb_setting', 'get_prim_at_path', 'get_prim_path', 'get_prim_type_name', 'get_resolution', 'is_prim_path_valid', 'math', 'np', 'np_utils', 'og', 'omni', 'point_to_theta', 'rep', 'set_camera_prim_path', 'set_resolution', 'single_view_depth_sensor', 'tests', 'torch', 'torch_utils', 'warp_utils', 'wp']
 EXTENSION_NAME: str = 'Isaac Sensor'
 FTHETA_ATTRIBUTE_MAP: list = ['k0', 'k1', 'k2', 'k3', 'k4']
 KANNALA_BRANDT_K3_ATTRIBUTE_MAP: list = ['k0', 'k1', 'k2', 'k3']

@@ -54,4 +54,4 @@ class Integrator:
 PARTICLE_FLAG_ACTIVE: warp.types.uint32  # value = <warp.types.uint32 object>
 integrate_bodies: warp.context.Kernel  # value = <warp.context.Kernel object>
 integrate_particles: warp.context.Kernel  # value = <warp.context.Kernel object>
-integrate_rigid_body: warp.context.Function  # value = <Function integrate_rigid_body(q: transformf, qd: vector(length=6, dtype=float32), f: vector(length=6, dtype=float32), com: vec3f, inertia: mat33(f), inv_mass: builtins.float, inv_inertia: mat33(f), gravity: vec3f, angular_damping: builtins.float, dt: builtins.float)>
+integrate_rigid_body: warp.context.Function  # value = <Function integrate_rigid_body(q: transformf, qd: vector(length=6, dtype=float32), f: vector(length=6, dtype=float32), com: vec3f, inertia: mat33(f), inv_mass: float, inv_inertia: mat33(f), gravity: vec3f, angular_damping: float, dt: float)>

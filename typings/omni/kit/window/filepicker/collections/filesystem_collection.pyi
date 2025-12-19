@@ -58,6 +58,6 @@ class FileSystemCollectionItem(omni.kit.window.filepicker.collections.collection
         
                 
         """
-    def populate_children_async(self) -> typing.Any:
+    async def populate_children_async(self) -> typing.Any:
         ...
-ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.window.filepicker-2.13.3+8131b85d/icons/NvidiaDark')
+ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.window.filepicker-2.13.4+69cbf6ad/icons/NvidiaDark')

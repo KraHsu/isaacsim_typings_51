@@ -16,8 +16,8 @@ import isaacsim.replicator.domain_randomization.ogn.python.nodes.OgnIntervalFilt
 import numpy as numpy
 from omni.graph import core as og
 import omni.graph.core._impl.database
-from omni.graph.core import _omni_graph_core as _og
 import omni.graph.core._omni_graph_core
+from omni.graph.core import _omni_graph_core as _og
 from omni.graph.tools import ogn
 import sys as sys
 import traceback as traceback
@@ -44,7 +44,7 @@ class OgnIntervalFilteringDatabase(omni.graph.core._impl.database.Database):
         
     """
     class ValuesForInputs(omni.graph.core._impl.database.DynamicAttributeAccess):
-        LOCAL_PROPERTY_NAMES: typing.ClassVar[set] = {'_batchedReadValues', '_batchedReadAttributes', '_setting_locked', 'execIn', 'ignoreInterval', 'interval'}
+        LOCAL_PROPERTY_NAMES: typing.ClassVar[set] = {'ignoreInterval', 'interval', '_setting_locked', '_batchedReadAttributes', 'execIn', '_batchedReadValues'}
         execIn = ...
         frameCounts = ...
         ignoreInterval = ...
@@ -61,7 +61,7 @@ class OgnIntervalFilteringDatabase(omni.graph.core._impl.database.Database):
         def _prefetch(self):
             ...
     class ValuesForOutputs(omni.graph.core._impl.database.DynamicAttributeAccess):
-        LOCAL_PROPERTY_NAMES: typing.ClassVar[set] = {'execOut', '_batchedWriteValues', 'on_reset'}
+        LOCAL_PROPERTY_NAMES: typing.ClassVar[set] = {'_batchedWriteValues', 'execOut', 'on_reset'}
         execOut = ...
         indices = ...
         on_reset = ...
@@ -120,7 +120,7 @@ class OgnIntervalFilteringDatabase(omni.graph.core._impl.database.Database):
     GENERATOR_VERSION: typing.ClassVar[tuple] = (1, 79, 2)
     INTERFACE: typing.ClassVar[omni.graph.core._impl.database._AllAttributeDefinitions]  # value = <omni.graph.core._impl.database._AllAttributeDefinitions object>
     PER_NODE_DATA: typing.ClassVar[dict] = {}
-    TARGET_VERSION: typing.ClassVar[tuple] = (2, 184, 3)
+    TARGET_VERSION: typing.ClassVar[tuple] = (2, 184, 5)
     NODE_TYPE_CLASS = isaacsim.replicator.domain_randomization.ogn.python.nodes.OgnIntervalFiltering.OgnIntervalFiltering
     @staticmethod
     def deregister():

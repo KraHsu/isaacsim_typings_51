@@ -17,7 +17,7 @@ class Utils:
     def is_folder(path):
         ...
     @staticmethod
-    def list_folder_async(folder_path):
+    async def list_folder_async(folder_path):
         ...
     @staticmethod
     def remove_prefix(text, prefix):

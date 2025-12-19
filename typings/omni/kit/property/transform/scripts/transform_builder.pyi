@@ -28,10 +28,10 @@ from omni import ui
 import pathlib
 from pxr import Gf
 from pxr import Sdf
-from pxr import Tf
 import pxr.Tf
-from pxr import Usd
+from pxr import Tf
 import pxr.Usd
+from pxr import Usd
 from pxr import UsdGeom
 import typing
 from typing import Any
@@ -104,7 +104,7 @@ class FabricGfQuatAttributeModel(omni.kit.property.usd.usd_attribute_model.GfQua
                 Args:
                     value (Any): The new internal fabric value to set.
         """
-    def set_value(self, value):
+    def set_value(self, *args):
         """
         Sets the attribute value and marks the internal fabric value as invalid.
         
@@ -705,7 +705,7 @@ class USDXformOpWidget:
                 Args:
                     vec_value (Gf.Vec3d): The new vector value to be used for the update.
         """
-ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.property.transform-1.5.12+8131b85d/data/icons')
+ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.property.transform-1.5.13+69cbf6ad/data/icons')
 LABEL_PADDING: int = 128
 TRANSFORM_MODE_GLOBAL: str = 'global'
 TRANSFORM_MODE_LOCAL: str = 'local'

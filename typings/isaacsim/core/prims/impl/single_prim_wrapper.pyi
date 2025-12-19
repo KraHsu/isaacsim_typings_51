@@ -1,8 +1,8 @@
 from __future__ import annotations
 import isaacsim.core.utils.types
 from isaacsim.core.utils.types import XFormPrimState
-import numpy as np
 import numpy
+import numpy as np
 from pxr import Usd
 import pxr.Usd
 __all__: list[str] = ['Usd', 'XFormPrimState', 'np']

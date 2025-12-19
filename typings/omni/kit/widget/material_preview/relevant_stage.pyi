@@ -6,8 +6,8 @@ import omni as omni
 from omni.kit.widget.material_preview.stage_duplicate_utils import copy_prim
 from omni.kit.widget.material_preview.stage_duplicate_utils import copy_property
 from omni.usd.commands.stage_helper import UsdStageHelper
-import pxr.Sdf
 from pxr import Sdf
+import pxr.Sdf
 from pxr import Tf
 from pxr import Trace
 from pxr import Usd

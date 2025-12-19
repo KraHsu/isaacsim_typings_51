@@ -67,10 +67,10 @@ class UsdArrayAttributeModel(omni.kit.property.usd.usd_attribute_model.UsdAttrib
         ...
     def set_item(self, index, item):
         ...
-ADD_BUTTON_STYLE: dict = {'image_url': '/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.property.usd-4.5.11+8131b85d/data/icons/plus.svg', 'margin': 1, 'padding': 0}
+ADD_BUTTON_STYLE: dict = {'image_url': '/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.property.usd-4.5.12+69cbf6ad/data/icons/plus.svg', 'margin': 1, 'padding': 0}
 HORIZONTAL_SPACING: int = 4
-ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.property.usd-4.5.11+8131b85d/data/icons')
+ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.property.usd-4.5.12+69cbf6ad/data/icons')
 LABEL_HEIGHT: int = 18
 LABEL_WIDTH: int = 160
-REMOVE_BUTTON_STYLE: dict = {'image_url': '/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.property.usd-4.5.11+8131b85d/data/icons/remove.svg', 'margin': 0, 'padding': 0}
-style: dict = {'image_url': '/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.property.usd-4.5.11+8131b85d/data/icons/plus.svg', 'margin': 1, 'padding': 0}
+REMOVE_BUTTON_STYLE: dict = {'image_url': '/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.property.usd-4.5.12+69cbf6ad/data/icons/remove.svg', 'margin': 0, 'padding': 0}
+style: dict = {'image_url': '/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.property.usd-4.5.12+69cbf6ad/data/icons/plus.svg', 'margin': 1, 'padding': 0}

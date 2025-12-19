@@ -17,8 +17,8 @@ from pxr import Sdf
 import pxr.Sdf
 from pxr import Tf
 from pxr import Trace
-from pxr import Usd
 import pxr.Usd
+from pxr import Usd
 import typing
 from typing import Any
 __all__: list = ['UsdBase']

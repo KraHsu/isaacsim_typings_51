@@ -11,10 +11,10 @@ from omni.kit.manipulator.camera.usd_camera_manipulator import _compute_local_tr
 from omni.ui import scene as sc
 from pxr import Gf
 from pxr import Sdf
-from pxr import Usd
 import pxr.Usd
-import pxr.UsdGeom
+from pxr import Usd
 from pxr import UsdGeom
+import pxr.UsdGeom
 import time as time
 import typing
 __all__: list = ['ViewportCameraManipulator']

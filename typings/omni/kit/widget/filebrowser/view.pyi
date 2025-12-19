@@ -41,7 +41,7 @@ class FileBrowserView:
                 to once per frame.
                 
         """
-    def _throttled_refresh_ui_async(self, item: omni.kit.widget.filebrowser.model.FileBrowserItem, callback: typing.Callable, throttle_frames: int = 1):
+    async def _throttled_refresh_ui_async(self, item: omni.kit.widget.filebrowser.model.FileBrowserItem, callback: typing.Callable, throttle_frames: int = 1):
         ...
     def build_ui(self):
         """

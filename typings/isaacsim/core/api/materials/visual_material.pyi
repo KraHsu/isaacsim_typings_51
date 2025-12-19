@@ -1,8 +1,8 @@
 from __future__ import annotations
 from pxr import Usd
 import pxr.Usd
-from pxr import UsdShade
 import pxr.UsdShade
+from pxr import UsdShade
 __all__: list[str] = ['Usd', 'UsdShade', 'VisualMaterial']
 class VisualMaterial:
     """

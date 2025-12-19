@@ -85,7 +85,7 @@ def add_file_open_handler(name: str, open_fn: typing.Callable, file_type: typing
     
         
     """
-def copy_item_async(src_path: str, dst_path: str, timeout: float = 300.0, callback: typing.Callable[[str, str, omni.client.impl._omniclient.Result], NoneType] = None) -> str:
+async def copy_item_async(src_path: str, dst_path: str, timeout: float = 300.0, callback: typing.Callable[[str, str, omni.client.impl._omniclient.Result], NoneType] = None) -> str:
     """
     
         Async function.  Copies item (recursively) from one path to another. Note: this function simply
@@ -155,7 +155,7 @@ def open_file(url: str, load_all = True):
     ...
 def open_stage(url, load_all = True):
     ...
-def open_stage_async(url: str, load_all = True):
+async def open_stage_async(url: str, load_all = True):
     """
     
         Async function for opening a USD file.
@@ -182,5 +182,5 @@ FILE_TYPE_SOUND: int = 3
 FILE_TYPE_TEXT: int = 4
 FILE_TYPE_USD: int = 1
 FILE_TYPE_VOLUME: int = 5
-_file_open_dict: collections.OrderedDict  # value = OrderedDict([('usd', FileOpenAction(name='usd', open_fn=<function open_stage at 0x7031479caca0>, matching_type=1)), ('Open Python Script Handler', FileOpenAction(name='Open Python Script Handler', open_fn=<function Extension._add_content_browser_ui.<locals>.<lambda> at 0x703147694c20>, matching_type=<function Extension._add_content_browser_ui.<locals>.<lambda> at 0x703147695760>)), ('Convert to USD', FileOpenAction(name='Convert to USD', open_fn=<function AssetImporterExtension._register_menus.<locals>.<lambda> at 0x703147201a80>, matching_type=<bound method AssetImporterExtension._is_show_open_visible of <omni.kit.tool.asset_importer.extension.AssetImporterExtension object>>))])
+_file_open_dict: collections.OrderedDict  # value = OrderedDict([('usd', FileOpenAction(name='usd', open_fn=<function open_stage at 0x7b6ee7091440>, matching_type=1)), ('Convert to USD', FileOpenAction(name='Convert to USD', open_fn=<function AssetImporterExtension._register_menus.<locals>.<lambda> at 0x7b6e6218c720>, matching_type=<bound method AssetImporterExtension._is_show_open_visible of <omni.kit.tool.asset_importer.extension.AssetImporterExtension object>>)), ('Open Python Script Handler', FileOpenAction(name='Open Python Script Handler', open_fn=<function Extension._add_content_browser_ui.<locals>.<lambda> at 0x7b6e42395ee0>, matching_type=<function Extension._add_content_browser_ui.<locals>.<lambda> at 0x7b6e42396660>))])
 _open_readonly_usd_prompt = None

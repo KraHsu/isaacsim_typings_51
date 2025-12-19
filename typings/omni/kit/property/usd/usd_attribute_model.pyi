@@ -17,10 +17,10 @@ from pxr import Ar
 from pxr import Gf
 from pxr import Sdf
 import pxr.Sdf
-from pxr import Tf
 import pxr.Tf
-from pxr import Usd
+from pxr import Tf
 import pxr.Usd
+from pxr import Usd
 from pxr import UsdShade
 import typing
 from urllib.parse import unquote

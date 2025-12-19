@@ -84,7 +84,7 @@ class IApp:
         ...
     def is_running(self) -> bool:
         ...
-    def next_update_async(self, name = 'omni.kit.app.next_update_async', order = 50) -> float:
+    async def next_update_async(self, name = 'omni.kit.app.next_update_async', order = 50) -> float:
         """
         Wait for next frame's update of Omniverse Kit. Return delta time in seconds
         """
@@ -92,11 +92,11 @@ class IApp:
         ...
     def post_uncancellable_quit(self, return_code: int = 0) -> None:
         ...
-    def post_update_async(self, name = 'omni.kit.app.post_update_async', order = -25) -> float:
+    async def post_update_async(self, name = 'omni.kit.app.post_update_async', order = -25) -> float:
         """
         Wait for next frame's post-update of Omniverse Kit. Return delta time in seconds
         """
-    def pre_update_async(self, name = 'omni.kit.app.pre_update_async', order = -50) -> float:
+    async def pre_update_async(self, name = 'omni.kit.app.pre_update_async', order = -50) -> float:
         """
         Wait for next frame's pre-update of Omniverse Kit. Return delta time in seconds
         """

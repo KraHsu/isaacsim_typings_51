@@ -3,9 +3,6 @@ from collections import defaultdict
 from collections import namedtuple
 import typing
 import warp as wp
-import warp.codegen
-import warp.context
-import warp.types
 __all__: list[str] = ['ArrayStatsVisitor', 'GraphvizTapeVisitor', 'Launch', 'RepeatedSequence', 'Tape', 'TapeVisitor', 'defaultdict', 'get_struct_vars', 'namedtuple', 'visit_tape', 'visualize_tape_graphviz', 'wp']
 class ArrayStatsVisitor(TapeVisitor):
     class ArrayState(tuple):
@@ -44,9 +41,9 @@ class ArrayStatsVisitor(TapeVisitor):
             """
     def __init__(self):
         ...
-    def emit_array_node(self, arr: warp.types.array, label: str, active_scope_stack: typing.List[str], indent_level: int):
+    def emit_array_node(self, arr: wp.array, label: str, active_scope_stack: list[str], indent_level: int):
         ...
-    def emit_kernel_launch_node(self, kernel: warp.context.Kernel, kernel_launch_id: str, launch_data: dict, rendered: bool, indent_level: int):
+    def emit_kernel_launch_node(self, kernel: wp.Kernel, kernel_launch_id: str, launch_data: dict, rendered: bool, indent_level: int):
         ...
 class GraphvizTapeVisitor(TapeVisitor):
     @staticmethod
@@ -57,15 +54,15 @@ class GraphvizTapeVisitor(TapeVisitor):
         ...
     def __init__(self):
         ...
-    def emit_array_node(self, arr: warp.types.array, label: str, active_scope_stack: typing.List[str], indent_level: int):
+    def emit_array_node(self, arr: wp.array, label: str, active_scope_stack: list[str], indent_level: int):
         ...
-    def emit_edge_array_array(self, src: warp.types.array, dst: warp.types.array, indent_level: int):
+    def emit_edge_array_array(self, src: wp.array, dst: wp.array, indent_level: int):
         ...
     def emit_edge_array_kernel(self, arr_ptr: int, kernel_launch_id: str, kernel_input_id: int, indent_level: int):
         ...
     def emit_edge_kernel_array(self, kernel_launch_id: str, kernel_output_id: int, arr_ptr: int, indent_level: int):
         ...
-    def emit_kernel_launch_node(self, kernel: warp.context.Kernel, kernel_launch_id: str, launch_data: dict, rendered: bool, indent_level: int):
+    def emit_kernel_launch_node(self, kernel: wp.Kernel, kernel_launch_id: str, launch_data: dict, rendered: bool, indent_level: int):
         ...
     def emit_scope_begin(self, active_scope_id: int, active_scope_name: str, metadata: dict, indent_level: int):
         ...
@@ -186,18 +183,17 @@ class Tape:
                 Reset all recorded array read flags to False
                 
         """
-    def backward(self, loss: warp.types.array = None, grads: dict = None):
+    def backward(self, loss: wp.array | None = None, grads: dict[wp.array, wp.array] | None = None):
         """
+        Evaluate the backward pass of the recorded operations on the tape.
         
-                Evaluate the backward pass of the recorded operations on the tape.
                 A single-element array ``loss`` or a dictionary of arrays ``grads``
                 can be provided to assign the incoming gradients for the reverse-mode
                 automatic differentiation pass.
         
                 Args:
-                    loss (wp.array): A single-element array that holds the loss function value whose gradient is to be computed
-                    grads (dict): A dictionary of arrays that map from Warp arrays to their incoming gradients
-        
+                    loss: A single-element array that holds the loss function value whose gradient is to be computed
+                    grads: A dictionary of arrays that map from Warp arrays to their incoming gradients
                 
         """
     def get_adjoint(self, a):
@@ -235,10 +231,9 @@ class Tape:
                 Clear all operations recorded on the tape and zero out all gradients.
                 
         """
-    def visualize(self, filename: str = None, simplify_graph = True, hide_readonly_arrays = False, array_labels: typing.Dict[warp.types.array, str] = None, choose_longest_node_name: bool = True, ignore_graph_scopes: bool = False, track_inputs: typing.List[warp.types.array] = None, track_outputs: typing.List[warp.types.array] = None, track_input_names: typing.List[str] = None, track_output_names: typing.List[str] = None, graph_direction: str = 'LR') -> str:
+    def visualize(self, filename: str | None = None, simplify_graph: bool = True, hide_readonly_arrays: bool = False, array_labels: dict[wp.array, str] | None = None, choose_longest_node_name: bool = True, ignore_graph_scopes: bool = False, track_inputs: list[wp.array] | None = None, track_outputs: list[wp.array] | None = None, track_input_names: list[str] | None = None, track_output_names: list[str] | None = None, graph_direction: str = 'LR') -> str:
         """
-        
-                Visualize the recorded operations on the tape as a `GraphViz diagram <https://graphviz.org/>`_.
+        Visualize the recorded operations on the tape as a `GraphViz diagram <https://graphviz.org/>`_.
         
                 Example
                 -------
@@ -261,21 +256,20 @@ class Tape:
                         dot -Tpng tape.dot -o tape.png
         
                 Args:
-                    filename (str): The filename to save the visualization to (optional).
-                    simplify_graph (bool): If True, simplify the graph by detecting repeated kernel launch sequences and summarizing them in subgraphs.
-                    hide_readonly_arrays (bool): If True, hide arrays that are not modified by any kernel launch.
-                    array_labels (Dict[wp.array, str]): A dictionary mapping arrays to custom labels.
-                    choose_longest_node_name (bool): If True, the automatic name resolution will aim to find the longest name for each array in the computation graph.
-                    ignore_graph_scopes (bool): If True, ignore the scopes recorded on the tape when visualizing the graph.
-                    track_inputs (List[wp.array]): A list of arrays to track as inputs in the graph to ensure they are shown regardless of the `hide_readonly_arrays` setting.
-                    track_outputs (List[wp.array]): A list of arrays to track as outputs in the graph so that they remain visible.
-                    track_input_names (List[str]): A list of custom names for the input arrays to track in the graph (used in conjunction with `track_inputs`).
-                    track_output_names (List[str]): A list of custom names for the output arrays to track in the graph (used in conjunction with `track_outputs`).
-                    graph_direction (str): The direction of the graph layout (default: "LR").
+                    filename: The filename to save the visualization to (optional).
+                    simplify_graph: If True, simplify the graph by detecting repeated kernel launch sequences and summarizing them in subgraphs.
+                    hide_readonly_arrays: If True, hide arrays that are not modified by any kernel launch.
+                    array_labels: A dictionary mapping arrays to custom labels.
+                    choose_longest_node_name: If True, the automatic name resolution will aim to find the longest name for each array in the computation graph.
+                    ignore_graph_scopes: If True, ignore the scopes recorded on the tape when visualizing the graph.
+                    track_inputs: A list of arrays to track as inputs in the graph to ensure they are shown regardless of the `hide_readonly_arrays` setting.
+                    track_outputs: A list of arrays to track as outputs in the graph so that they remain visible.
+                    track_input_names: A list of custom names for the input arrays to track in the graph (used in conjunction with `track_inputs`).
+                    track_output_names: A list of custom names for the output arrays to track in the graph (used in conjunction with `track_outputs`).
+                    graph_direction: The direction of the graph layout (default: "LR").
         
                 Returns:
                     str: The dot code representing the graph.
-        
                 
         """
     def zero(self):
@@ -285,23 +279,23 @@ class Tape:
                 
         """
 class TapeVisitor:
-    def emit_array_node(self, arr: warp.types.array, label: str, active_scope_stack: typing.List[str], indent_level: int):
+    def emit_array_node(self, arr: wp.array, label: str, active_scope_stack: list[str], indent_level: int):
         ...
-    def emit_edge_array_array(self, src: warp.types.array, dst: warp.types.array, indent_level: int):
+    def emit_edge_array_array(self, src: wp.array, dst: wp.array, indent_level: int):
         ...
-    def emit_edge_array_kernel(self, arr: warp.types.array, kernel_launch_id: str, kernel_input_id: int, indent_level: int):
+    def emit_edge_array_kernel(self, arr: wp.array, kernel_launch_id: str, kernel_input_id: int, indent_level: int):
         ...
-    def emit_edge_kernel_array(self, kernel_launch_id: str, kernel_output_id: int, arr: warp.types.array, indent_level: int):
+    def emit_edge_kernel_array(self, kernel_launch_id: str, kernel_output_id: int, arr: wp.array, indent_level: int):
         ...
-    def emit_kernel_launch_node(self, kernel: warp.context.Kernel, kernel_launch_id: str, launch_data: dict, rendered: bool, indent_level: int):
+    def emit_kernel_launch_node(self, kernel: wp.Kernel, kernel_launch_id: str, launch_data: dict, rendered: bool, indent_level: int):
         ...
     def emit_scope_begin(self, active_scope_id: int, active_scope_name: str, metadata: dict, indent_level: int):
         ...
     def emit_scope_end(self, indent_level: int):
         ...
-def get_struct_vars(x: warp.codegen.StructInstance):
+def get_struct_vars(x: wp.codegen.StructInstance):
     ...
-def visit_tape(tape: Tape, visitor: TapeVisitor, simplify_graph = True, hide_readonly_arrays = False, array_labels: typing.Dict[warp.types.array, str] = None, choose_longest_node_name: bool = True, ignore_graph_scopes: bool = False, track_inputs: typing.List[warp.types.array] = None, track_outputs: typing.List[warp.types.array] = None, track_input_names: typing.List[str] = None, track_output_names: typing.List[str] = None):
+def visit_tape(tape: Tape, visitor: TapeVisitor, simplify_graph: bool = True, hide_readonly_arrays: bool = False, array_labels: dict[wp.array, str] | None = None, choose_longest_node_name: bool = True, ignore_graph_scopes: bool = False, track_inputs: list[wp.array] | None = None, track_outputs: list[wp.array] | None = None, track_input_names: list[str] | None = None, track_output_names: list[str] | None = None):
     ...
-def visualize_tape_graphviz(tape: Tape, filename: str, simplify_graph = True, hide_readonly_arrays = False, array_labels: typing.Dict[warp.types.array, str] = None, choose_longest_node_name: bool = True, ignore_graph_scopes: bool = False, track_inputs: typing.List[warp.types.array] = None, track_outputs: typing.List[warp.types.array] = None, track_input_names: typing.List[str] = None, track_output_names: typing.List[str] = None, graph_direction: str = 'LR'):
+def visualize_tape_graphviz(tape: Tape, filename: str, simplify_graph: bool = True, hide_readonly_arrays: bool = False, array_labels: dict[wp.array, str] | None = None, choose_longest_node_name: bool = True, ignore_graph_scopes: bool = False, track_inputs: list[wp.array] | None = None, track_outputs: list[wp.array] | None = None, track_input_names: list[str] | None = None, track_output_names: list[str] | None = None, graph_direction: str = 'LR') -> str:
     ...

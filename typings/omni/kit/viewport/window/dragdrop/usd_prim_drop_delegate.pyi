@@ -4,8 +4,8 @@ import omni as omni
 from omni.kit.viewport.window.dragdrop.scene_drop_delegate import SceneDropDelegate
 import pxr.Gf
 from pxr import Gf
-import pxr.Sdf
 from pxr import Sdf
+import pxr.Sdf
 from pxr import Usd
 import pxr.Usd
 from pxr import UsdShade

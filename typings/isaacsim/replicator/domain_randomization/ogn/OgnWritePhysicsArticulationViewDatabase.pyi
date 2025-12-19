@@ -16,8 +16,8 @@ import isaacsim.replicator.domain_randomization.ogn.python.nodes.OgnWritePhysics
 import numpy as numpy
 from omni.graph import core as og
 import omni.graph.core._impl.database
-from omni.graph.core import _omni_graph_core as _og
 import omni.graph.core._omni_graph_core
+from omni.graph.core import _omni_graph_core as _og
 from omni.graph.tools import ogn
 import sys as sys
 import traceback as traceback
@@ -48,7 +48,7 @@ class OgnWritePhysicsArticulationViewDatabase(omni.graph.core._impl.database.Dat
         
     """
     class ValuesForInputs(omni.graph.core._impl.database.DynamicAttributeAccess):
-        LOCAL_PROPERTY_NAMES: typing.ClassVar[set] = {'_batchedReadValues', 'on_reset', 'prims', 'distribution', 'attribute', 'execIn', '_batchedReadAttributes', '_setting_locked', 'num_buckets', 'operation'}
+        LOCAL_PROPERTY_NAMES: typing.ClassVar[set] = {'distribution', 'attribute', 'operation', 'num_buckets', 'prims', '_setting_locked', '_batchedReadAttributes', 'execIn', '_batchedReadValues', 'on_reset'}
         attribute = ...
         dist_param_1 = ...
         dist_param_2 = ...
@@ -71,7 +71,7 @@ class OgnWritePhysicsArticulationViewDatabase(omni.graph.core._impl.database.Dat
         def _prefetch(self):
             ...
     class ValuesForOutputs(omni.graph.core._impl.database.DynamicAttributeAccess):
-        LOCAL_PROPERTY_NAMES: typing.ClassVar[set] = {'execOut', '_batchedWriteValues'}
+        LOCAL_PROPERTY_NAMES: typing.ClassVar[set] = {'_batchedWriteValues', 'execOut'}
         execOut = ...
         def __getattr__(self, item: str):
             ...
@@ -128,7 +128,7 @@ class OgnWritePhysicsArticulationViewDatabase(omni.graph.core._impl.database.Dat
     GENERATOR_VERSION: typing.ClassVar[tuple] = (1, 79, 2)
     INTERFACE: typing.ClassVar[omni.graph.core._impl.database._AllAttributeDefinitions]  # value = <omni.graph.core._impl.database._AllAttributeDefinitions object>
     PER_NODE_DATA: typing.ClassVar[dict] = {}
-    TARGET_VERSION: typing.ClassVar[tuple] = (2, 184, 3)
+    TARGET_VERSION: typing.ClassVar[tuple] = (2, 184, 5)
     NODE_TYPE_CLASS = isaacsim.replicator.domain_randomization.ogn.python.nodes.OgnWritePhysicsArticulationView.OgnWritePhysicsArticulationView
     @staticmethod
     def deregister():

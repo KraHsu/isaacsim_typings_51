@@ -6,13 +6,13 @@ import omni as omni
 from omni.kit.helper.file_utils.extension import FileEventModel
 from omni.kit.window.file_exporter import get_file_exporter
 import os as os
-import pxr.Gf
 from pxr import Gf
+import pxr.Gf
 from pxr import Sdf
 from pxr import Usd
 import pxr.Usd
-from pxr import UsdGeom
 import pxr.UsdGeom
+from pxr import UsdGeom
 from pxr import UsdUI
 import typing
 __all__: list = ['export', 'Export']

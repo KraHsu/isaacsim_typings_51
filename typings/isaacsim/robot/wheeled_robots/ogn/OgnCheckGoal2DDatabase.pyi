@@ -16,8 +16,8 @@ import isaacsim.robot.wheeled_robots.ogn.python.nodes.OgnCheckGoal2D
 import numpy as numpy
 from omni.graph import core as og
 import omni.graph.core._impl.database
-from omni.graph.core import _omni_graph_core as _og
 import omni.graph.core._omni_graph_core
+from omni.graph.core import _omni_graph_core as _og
 from omni.graph.tools import ogn
 import sys as sys
 import traceback as traceback
@@ -44,7 +44,7 @@ class OgnCheckGoal2DDatabase(omni.graph.core._impl.database.Database):
         
     """
     class ValuesForInputs(omni.graph.core._impl.database.DynamicAttributeAccess):
-        LOCAL_PROPERTY_NAMES: typing.ClassVar[set] = {'targetChanged', '_batchedReadValues', 'target', 'currentPosition', 'currentOrientation', 'execIn', 'thresholds', '_batchedReadAttributes', '_setting_locked'}
+        LOCAL_PROPERTY_NAMES: typing.ClassVar[set] = {'thresholds', 'target', 'targetChanged', 'currentOrientation', '_setting_locked', '_batchedReadAttributes', 'currentPosition', 'execIn', '_batchedReadValues'}
         currentOrientation = ...
         currentPosition = ...
         execIn = ...
@@ -62,7 +62,7 @@ class OgnCheckGoal2DDatabase(omni.graph.core._impl.database.Database):
         def _prefetch(self):
             ...
     class ValuesForOutputs(omni.graph.core._impl.database.DynamicAttributeAccess):
-        LOCAL_PROPERTY_NAMES: typing.ClassVar[set] = {'execOut', '_batchedWriteValues'}
+        LOCAL_PROPERTY_NAMES: typing.ClassVar[set] = {'_batchedWriteValues', 'execOut'}
         execOut = ...
         reachedGoal = ...
         def __getattr__(self, item: str):
@@ -120,7 +120,7 @@ class OgnCheckGoal2DDatabase(omni.graph.core._impl.database.Database):
     GENERATOR_VERSION: typing.ClassVar[tuple] = (1, 79, 2)
     INTERFACE: typing.ClassVar[omni.graph.core._impl.database._AllAttributeDefinitions]  # value = <omni.graph.core._impl.database._AllAttributeDefinitions object>
     PER_NODE_DATA: typing.ClassVar[dict] = {}
-    TARGET_VERSION: typing.ClassVar[tuple] = (2, 184, 3)
+    TARGET_VERSION: typing.ClassVar[tuple] = (2, 184, 5)
     NODE_TYPE_CLASS = isaacsim.robot.wheeled_robots.ogn.python.nodes.OgnCheckGoal2D.OgnCheckGoal2D
     @staticmethod
     def deregister():

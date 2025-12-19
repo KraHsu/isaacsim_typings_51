@@ -15,9 +15,9 @@ class MissingThumbnailError(Exception):
     """
     def __init__(self, msg: str = '', url: str = None):
         ...
-def _find_thumbnail_async(url: str, auto = False):
+async def _find_thumbnail_async(url: str, auto = False):
     ...
-def find_thumbnails_for_files_async(urls: typing.List[str], generate_missing: bool = True) -> typing.Dict:
+async def find_thumbnails_for_files_async(urls: typing.List[str], generate_missing: bool = True) -> typing.Dict:
     """
     
         Return a dictionary of thumbnails for the given files.
@@ -32,7 +32,7 @@ def find_thumbnails_for_files_async(urls: typing.List[str], generate_missing: bo
     
         
     """
-def generate_missing_thumbnails_async(missing_thumbnails: typing.List[str]):
+async def generate_missing_thumbnails_async(missing_thumbnails: typing.List[str]):
     """
     
         When missing thumbnails are discovered, send an event to have them generated.  The generator
@@ -56,7 +56,7 @@ def generate_missing_thumbnails_async(missing_thumbnails: typing.List[str]):
     
         
     """
-def list_thumbnails_for_folder_async(url: str, timeout: float = 30.0, generate_missing: bool = True) -> typing.Dict:
+async def list_thumbnails_for_folder_async(url: str, timeout: float = 30.0, generate_missing: bool = True) -> typing.Dict:
     """
     
         Return a dictionary of thumbnails for the files in the given folder.

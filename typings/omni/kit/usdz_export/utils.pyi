@@ -12,5 +12,5 @@ def is_extension_loaded(extansion_name: str) -> bool:
         Returns True if the extension with the given name is loaded.
         
     """
-def list_folder_async(folder_path):
+async def list_folder_async(folder_path):
     ...

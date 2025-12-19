@@ -34,7 +34,7 @@ class BookmarkItem(omni.kit.widget.filebrowser.model.FileBrowserItem):
         """
         Helper method to generate a bookmark path from the given path.
         """
-    def get_custom_thumbnails_for_folder_async(self) -> typing.Dict:
+    async def get_custom_thumbnails_for_folder_async(self) -> typing.Dict:
         """
         
                 Returns the thumbnail dictionary for this (folder) item.
@@ -68,4 +68,4 @@ class BookmarkItem(omni.kit.widget.filebrowser.model.FileBrowserItem):
     @property
     def writeable(self) -> bool:
         ...
-ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.window.filepicker-2.13.3+8131b85d/icons/NvidiaDark')
+ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.window.filepicker-2.13.4+69cbf6ad/icons/NvidiaDark')

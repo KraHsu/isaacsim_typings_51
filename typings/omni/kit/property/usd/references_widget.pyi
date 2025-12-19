@@ -21,8 +21,8 @@ from omni import ui
 from pxr import Sdf
 import pxr.Sdf
 from pxr import Tf
-from pxr import Usd
 import pxr.Usd
+from pxr import Usd
 from typing import Any
 import urllib as urllib
 import weakref as weakref

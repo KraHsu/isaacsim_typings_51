@@ -130,6 +130,6 @@ class UsdPropertyWidgets(omni.ext._extensions.IExt):
                 Args:
                     ext_id (str): The ID of the extension being started.
         """
-EXTENSION_PATH: str = '/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.property.usd-4.5.11+8131b85d'
-ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.property.usd-4.5.11+8131b85d/data/icons')
+EXTENSION_PATH: str = '/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.property.usd-4.5.12+69cbf6ad'
+ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.property.usd-4.5.12+69cbf6ad/data/icons')
 SHOW_PREFERENCES_PATH: str = '/exts/omni.kit.property.usd/show_prefs'

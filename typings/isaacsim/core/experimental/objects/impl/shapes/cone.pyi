@@ -99,9 +99,9 @@ class Cone(isaacsim.core.experimental.objects.impl.shapes.shape.Shape):
                     geoms: Geoms to process.
                 
         """
-    def __init__(self, paths: str | list[str], *, radii: list | np.ndarray | wp.array | None = None, heights: list | np.ndarray | wp.array | None = None, axes: typing.Literal['X', 'Y', 'Z'] | list[typing.Literal['X', 'Y', 'Z']] | None = None, positions: list | np.ndarray | wp.array | None = None, translations: list | np.ndarray | wp.array | None = None, orientations: list | np.ndarray | wp.array | None = None, scales: list | np.ndarray | wp.array | None = None, reset_xform_op_properties: bool = False) -> None:
+    def __init__(self, paths: str | list[str], *, radii: float | list | np.ndarray | wp.array | None = None, heights: float | list | np.ndarray | wp.array | None = None, axes: typing.Literal['X', 'Y', 'Z'] | list[typing.Literal['X', 'Y', 'Z']] | None = None, positions: list | np.ndarray | wp.array | None = None, translations: list | np.ndarray | wp.array | None = None, orientations: list | np.ndarray | wp.array | None = None, scales: list | np.ndarray | wp.array | None = None, reset_xform_op_properties: bool = False) -> None:
         ...
-    def get_axes(self, *, indices: list | np.ndarray | wp.array | None = None) -> list[typing.Literal['X', 'Y', 'Z']]:
+    def get_axes(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> list[typing.Literal['X', 'Y', 'Z']]:
         """
         Get the axes (cone's axis along which the spine is aligned) of the prims.
         
@@ -131,7 +131,7 @@ class Cone(isaacsim.core.experimental.objects.impl.shapes.shape.Shape):
                     ['Z', 'Z']
                 
         """
-    def get_heights(self, *, indices: list | np.ndarray | wp.array | None = None) -> wp.array:
+    def get_heights(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> wp.array:
         """
         Get the heights (cone's spine length along the axis) of the prims.
         
@@ -161,7 +161,7 @@ class Cone(isaacsim.core.experimental.objects.impl.shapes.shape.Shape):
                     (2, 1)
                 
         """
-    def get_radii(self, *, indices: list | np.ndarray | wp.array | None = None) -> wp.array:
+    def get_radii(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> wp.array:
         """
         Get the radii (cone's radius) of the prims.
         
@@ -191,7 +191,7 @@ class Cone(isaacsim.core.experimental.objects.impl.shapes.shape.Shape):
                     (2, 1)
                 
         """
-    def set_axes(self, axes: typing.Literal['X', 'Y', 'Z'] | list[typing.Literal['X', 'Y', 'Z']], *, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def set_axes(self, axes: typing.Literal['X', 'Y', 'Z'] | list[typing.Literal['X', 'Y', 'Z']], *, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Set the axes (cone's axis along which the spine is aligned) of the prims.
         
@@ -217,7 +217,7 @@ class Cone(isaacsim.core.experimental.objects.impl.shapes.shape.Shape):
                     >>> prims.set_axes(axes=["X"], indices=[1])
                 
         """
-    def set_heights(self, heights: list | np.ndarray | wp.array, *, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def set_heights(self, heights: float | list | np.ndarray | wp.array, *, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Set the heights (cone's spine length along the axis) of the prims.
         
@@ -242,7 +242,7 @@ class Cone(isaacsim.core.experimental.objects.impl.shapes.shape.Shape):
                     >>> prims.set_heights(heights=[0.2], indices=[1])
                 
         """
-    def set_radii(self, radii: list | np.ndarray | wp.array, *, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def set_radii(self, radii: float | list | np.ndarray | wp.array, *, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Set the radii (cone's radius) of the prims.
         

@@ -9,12 +9,12 @@ from functools import partial
 import omni as omni
 from omni.kit.commands.command import create
 import os as os
-import pxr.Gf
 from pxr import Gf
+import pxr.Gf
 from pxr import Sdf
 from pxr import Tf
-from pxr import Usd
 import pxr.Usd
+from pxr import Usd
 from pxr import UsdGeom
 __all__: list[str] = ['ContentBrowserOptions', 'Gf', 'Sdf', 'Tf', 'Usd', 'UsdGeom', 'create', 'log_error', 'omni', 'os', 'partial', 'settings']
 class ContentBrowserOptions:

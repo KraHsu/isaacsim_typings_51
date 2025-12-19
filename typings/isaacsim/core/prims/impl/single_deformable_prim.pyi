@@ -13,8 +13,8 @@ from omni.physx.scripts import physicsUtils
 from pxr import Gf
 from pxr import PhysxSchema
 from pxr import Sdf
-import pxr.UsdGeom
 from pxr import UsdGeom
+import pxr.UsdGeom
 from pxr import UsdPhysics
 from pxr import UsdShade
 import torch as torch

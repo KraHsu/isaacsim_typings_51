@@ -106,5 +106,5 @@ def get_extension_path(sub_directory):
 FILE_EVENT_QUEUE_UPDATED_GLOBAL_EVENT: str = 'omni.kit.helper.file_utils.FILE_EVENT_QUEUE_UPDATED'
 INTERACTIVE_TEXT: str = 'shade:4291137818'
 _extension_instance: FileMenuExtension  # value = <isaacsim.gui.menu.file_menu.file_menu.FileMenuExtension object>
-_extension_path: str = '/home/chris/videos/isaacsim/_build/linux-x86_64/release/exts/isaacsim.gui.menu'
+_extension_path: str = '/home/charles/workspace/isaac-sim-5.1.0/exts/isaacsim.gui.menu'
 cl: omni.ui.color_utils.ColorShade  # value = <omni.ui.color_utils.ColorShade object>

@@ -31,7 +31,7 @@ class PathUtils:
                 
         """
     @staticmethod
-    def exists_async(path):
+    async def exists_async(path):
         ...
     @staticmethod
     def exists_sync(path):

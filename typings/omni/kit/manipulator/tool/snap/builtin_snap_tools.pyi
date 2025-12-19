@@ -103,7 +103,7 @@ class DepthBufferBasedSnap(omni.kit.manipulator.tool.snap.provider.SnapProvider)
                     conform_up_axis (str): The axis to which the object should conform when oriented.
                     enabled_providers (List[SnapProvider]): A list of enabled snap providers.
         """
-    def on_began(self, excluded_paths: typing.List[typing.Union[pxr.Sdf.Path, str]], **kwargs):
+    def on_began(self, excluded_paths: typing.List[typing.Union[str, pxr.Sdf.Path]], **kwargs):
         """
         Called when the snap operation begins by setting up the excluded paths and preparing the USD context.
         
@@ -261,7 +261,7 @@ class PrimSnap(omni.kit.manipulator.tool.snap.provider.SnapProvider):
                     **kwargs: Arbitrary keyword arguments that will be forwarded to execute.
                 
         """
-    def on_began(self, excluded_paths: typing.List[typing.Union[pxr.Sdf.Path, str]], **kwargs):
+    def on_began(self, excluded_paths: typing.List[typing.Union[str, pxr.Sdf.Path]], **kwargs):
         """
         Called when the snap operation begins.
         

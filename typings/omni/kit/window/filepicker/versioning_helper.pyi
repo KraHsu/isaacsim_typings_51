@@ -6,7 +6,7 @@ __all__: list = ['VersioningHelper']
 class VersioningHelper:
     server_info_cache: typing.ClassVar[dict] = {}
     @staticmethod
-    def check_server_checkpoint_support_async(server: str):
+    async def check_server_checkpoint_support_async(server: str):
         """
         
                  Check if server supports checkpointing. 
@@ -32,7 +32,7 @@ class VersioningHelper:
                 
         """
     @staticmethod
-    def get_server_info_async(server: str):
+    async def get_server_info_async(server: str):
         """
         
                  Get information about server. 

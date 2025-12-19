@@ -19,8 +19,8 @@ from omni.kit.manipulator.transform.settings_listener import OpSettingsListener
 from omni.kit.manipulator.transform.settings_listener import SnapSettingsListener
 from omni.kit.manipulator.transform.style import get_default_style
 from pxr import Sdf
-from pxr import Usd
 import pxr.Usd
+from pxr import Usd
 from pxr import UsdGeom
 import typing
 __all__: list[str] = ['ManipulatorBase', 'OpSettingsListener', 'PrimRotateChangedGesture', 'PrimScaleChangedGesture', 'PrimTransformManipulator', 'PrimTransformModel', 'PrimTranslateChangedGesture', 'Sdf', 'SnapProviderManager', 'SnapSettingsListener', 'TRANSFORM_GIZMO_HIDDEN_OVERRIDE', 'TransformManipulator', 'Usd', 'UsdGeom', 'carb', 'copy', 'get_default_style', 'get_toolbar_registry', 'omni', 'snap_c', 'transform_c']

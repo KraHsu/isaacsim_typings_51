@@ -1,6 +1,7 @@
 from __future__ import annotations
 import carb as carb
 from isaacsim.core.utils.stage import get_next_free_path
+from isaacsim.core.utils.xforms import reset_and_set_xform_ops
 from isaacsim.sensors.physx.impl import commands
 from isaacsim.sensors.physx.impl.commands import IsaacSensorCreateLightBeamSensor
 from isaacsim.sensors.physx.impl.commands import RangeSensorCreateGeneric
@@ -32,4 +33,4 @@ import time as time
 from . import _range_sensor
 from . import impl
 from . import tests
-__all__: list[str] = ['Extension', 'Gf', 'IsaacSensorCreateLightBeamSensor', 'IsaacSensorSchema', 'ProximitySensor', 'ProximitySensorManager', 'RangeSensorCreateGeneric', 'RangeSensorCreateLidar', 'RangeSensorCreatePrim', 'RangeSensorSchema', 'RotatingLidarPhysX', 'Sdf', 'Usd', 'UsdGeom', 'carb', 'clear_sensors', 'commands', 'extension', 'get_next_free_path', 'get_physx_interface', 'get_physx_scene_query_interface', 'get_prim_at_path', 'get_world_transform_matrix', 'impl', 'np', 'omni', 'proximity_sensor', 'register_sensor', 'rotating_lidar_physX', 'setup_base_prim', 'tests', 'time']
+__all__: list[str] = ['Extension', 'Gf', 'IsaacSensorCreateLightBeamSensor', 'IsaacSensorSchema', 'ProximitySensor', 'ProximitySensorManager', 'RangeSensorCreateGeneric', 'RangeSensorCreateLidar', 'RangeSensorCreatePrim', 'RangeSensorSchema', 'RotatingLidarPhysX', 'Sdf', 'Usd', 'UsdGeom', 'carb', 'clear_sensors', 'commands', 'extension', 'get_next_free_path', 'get_physx_interface', 'get_physx_scene_query_interface', 'get_prim_at_path', 'get_world_transform_matrix', 'impl', 'np', 'omni', 'proximity_sensor', 'register_sensor', 'reset_and_set_xform_ops', 'rotating_lidar_physX', 'setup_base_prim', 'tests', 'time']

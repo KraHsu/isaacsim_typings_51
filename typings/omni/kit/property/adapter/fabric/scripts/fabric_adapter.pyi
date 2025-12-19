@@ -7,8 +7,8 @@ from omni.kit.property.adapter.core.scripts.core_adapter import PropertyType
 from omni.kit.property.adapter.core.scripts.core_adapter import StageAdapter
 from omni.kit.property.adapter.fabric.scripts.change_tracker_wrapper import RtChangeTrackerWrapper
 from omni.kit.property.adapter.fabric.scripts.convert import convert_usdrt_to_usd
-import pxr.Sdf
 from pxr import Sdf
+import pxr.Sdf
 from pxr import Usd
 import pxr.Usd
 from pxr import UsdUtils

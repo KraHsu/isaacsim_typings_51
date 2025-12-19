@@ -16,7 +16,7 @@ class ConsoleExtension(omni.ext._extensions.IExt, omni.kit.menu.utils.extension_
     """
     MENU_GROUP: typing.ClassVar[str] = 'Window'
     WINDOW_NAME: typing.ClassVar[str] = 'Console'
-    def _destroy_window_async(self):
+    async def _destroy_window_async(self):
         ...
     def _visibility_changed_fn(self, visible):
         ...

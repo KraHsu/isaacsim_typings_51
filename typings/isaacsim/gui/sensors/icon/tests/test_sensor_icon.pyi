@@ -40,9 +40,9 @@ def create_test_object(prim_path = '/test_obj', prim_type = 'Generic', attrs = N
     ...
 def is_viewport_legacy():
     ...
-CURRENT_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/exts/isaacsim.gui.sensors.icon/isaacsim/gui/sensors/icon/tests')
+CURRENT_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/exts/isaacsim.gui.sensors.icon/isaacsim/gui/sensors/icon/tests')
 SHOW_TITLE_PATH: str = 'exts/omni.kit.prim.icon/showTitle'
-TEST_DATA_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/exts/isaacsim.gui.sensors.icon/data/tests')
-TEST_DATA_PATH_ICON: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/exts/isaacsim.gui.sensors.icon/icons')
+TEST_DATA_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/exts/isaacsim.gui.sensors.icon/data/tests')
+TEST_DATA_PATH_ICON: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/exts/isaacsim.gui.sensors.icon/icons')
 TEST_OBJECT_PRIM_PATH: str = '/test_obj'
 VISIBLE_SETTING: str = '/persistent/exts/isaacsim.gui.sensors.icon/visible_on_startup'

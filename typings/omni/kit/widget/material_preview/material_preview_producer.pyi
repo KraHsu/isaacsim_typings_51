@@ -9,8 +9,8 @@ from omni.kit.widget.material_preview.swatch_utils import get_default_camera
 from omni.kit.widget.material_preview.swatch_utils import get_swatch_layer
 from omni.kit.widget.material_preview.usd_baked_preview import UsdBakedPreview
 from pxr import Gf
-import pxr.Sdf
 from pxr import Sdf
+import pxr.Sdf
 from pxr import UsdGeom
 import random as random
 import string as string
@@ -115,7 +115,7 @@ class MaterialPreviewProducer:
         """
         Returns baked preview (data, width, height)
         """
-    def get_raw_data_async(self) -> typing.Tuple[typing.List[int], int, int, int, int]:
+    async def get_raw_data_async(self) -> typing.Tuple[typing.List[int], int, int, int, int]:
         """
         
                 Gets the framebuffer contents.
@@ -133,7 +133,7 @@ class MaterialPreviewProducer:
         """
         Captures the framebuffer and saves it to the current material
         """
-    def set_captured_data_async(self):
+    async def set_captured_data_async(self):
         ...
     def set_listen_root(self, root: pxr.Sdf.Path):
         """

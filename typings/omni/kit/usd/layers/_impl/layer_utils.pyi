@@ -4,8 +4,8 @@ import carb as carb
 import omni as omni
 from omni.kit.usd.layers._impl.path_utils import PathUtils
 import os as os
-import pxr.Sdf
 from pxr import Sdf
+import pxr.Sdf
 from pxr import Usd
 from pxr import UsdUtils
 import typing
@@ -35,10 +35,10 @@ class LayerUtils:
     def create_checkpoint(layer_identifier: typing.Union[str, typing.List[str]], comment: str, force = False):
         ...
     @staticmethod
-    def create_checkpoint_async(layer_identifier: typing.Union[str, typing.List[str]], comment: str, force = False):
+    async def create_checkpoint_async(layer_identifier: typing.Union[str, typing.List[str]], comment: str, force = False):
         ...
     @staticmethod
-    def create_checkpoint_for_stage_async(stage, comment: str, only_dirty_layers = False, force = False):
+    async def create_checkpoint_for_stage_async(stage, comment: str, only_dirty_layers = False, force = False):
         ...
     @staticmethod
     def create_sublayer(layer: pxr.Sdf.Layer, sublayer_position: int, layer_identifier: str):

@@ -23,6 +23,7 @@ from warp.sim.model import ModelBuilder
 from warp.sim.model import SDF
 from warp.sim.model import State
 from warp.sim.utils import load_mesh
+from warp.utils import warn
 from . import articulation
 from . import graph_coloring
 from . import import_mjcf
@@ -38,7 +39,7 @@ from . import integrator_xpbd
 from . import model
 from . import particles
 from . import utils
-__all__: list[str] = ['Control', 'FeatherstoneIntegrator', 'GEO_BOX', 'GEO_CAPSULE', 'GEO_CONE', 'GEO_CYLINDER', 'GEO_MESH', 'GEO_NONE', 'GEO_PLANE', 'GEO_SDF', 'GEO_SPHERE', 'Integrator', 'JOINT_BALL', 'JOINT_COMPOUND', 'JOINT_D6', 'JOINT_DISTANCE', 'JOINT_FIXED', 'JOINT_FREE', 'JOINT_MODE_FORCE', 'JOINT_MODE_TARGET_POSITION', 'JOINT_MODE_TARGET_VELOCITY', 'JOINT_PRISMATIC', 'JOINT_REVOLUTE', 'JOINT_UNIVERSAL', 'JointAxis', 'Mesh', 'Model', 'ModelBuilder', 'ModelShapeGeometry', 'ModelShapeMaterials', 'SDF', 'SemiImplicitIntegrator', 'State', 'VBDIntegrator', 'XPBDIntegrator', 'articulation', 'collide', 'eval_fk', 'eval_ik', 'graph_coloring', 'import_mjcf', 'import_snu', 'import_urdf', 'import_usd', 'inertia', 'integrate_bodies', 'integrate_particles', 'integrator', 'integrator_euler', 'integrator_featherstone', 'integrator_vbd', 'integrator_xpbd', 'load_mesh', 'model', 'parse_mjcf', 'parse_snu', 'parse_urdf', 'parse_usd', 'particles', 'quat_from_euler', 'quat_to_euler', 'resolve_usd_from_url', 'transform_inertia', 'utils', 'velocity_at_point']
+__all__: list[str] = ['Control', 'FeatherstoneIntegrator', 'GEO_BOX', 'GEO_CAPSULE', 'GEO_CONE', 'GEO_CYLINDER', 'GEO_MESH', 'GEO_NONE', 'GEO_PLANE', 'GEO_SDF', 'GEO_SPHERE', 'Integrator', 'JOINT_BALL', 'JOINT_COMPOUND', 'JOINT_D6', 'JOINT_DISTANCE', 'JOINT_FIXED', 'JOINT_FREE', 'JOINT_MODE_FORCE', 'JOINT_MODE_TARGET_POSITION', 'JOINT_MODE_TARGET_VELOCITY', 'JOINT_PRISMATIC', 'JOINT_REVOLUTE', 'JOINT_UNIVERSAL', 'JointAxis', 'Mesh', 'Model', 'ModelBuilder', 'ModelShapeGeometry', 'ModelShapeMaterials', 'SDF', 'SemiImplicitIntegrator', 'State', 'VBDIntegrator', 'XPBDIntegrator', 'articulation', 'collide', 'eval_fk', 'eval_ik', 'graph_coloring', 'import_mjcf', 'import_snu', 'import_urdf', 'import_usd', 'inertia', 'integrate_bodies', 'integrate_particles', 'integrator', 'integrator_euler', 'integrator_featherstone', 'integrator_vbd', 'integrator_xpbd', 'load_mesh', 'model', 'parse_mjcf', 'parse_snu', 'parse_urdf', 'parse_usd', 'particles', 'quat_from_euler', 'quat_to_euler', 'resolve_usd_from_url', 'transform_inertia', 'utils', 'velocity_at_point', 'warn']
 GEO_BOX: int = 1
 GEO_CAPSULE: int = 2
 GEO_CONE: int = 4
@@ -64,6 +65,6 @@ ModelShapeGeometry: warp.codegen.Struct  # value = <warp.codegen.Struct object>
 ModelShapeMaterials: warp.codegen.Struct  # value = <warp.codegen.Struct object>
 integrate_bodies: warp.context.Kernel  # value = <warp.context.Kernel object>
 integrate_particles: warp.context.Kernel  # value = <warp.context.Kernel object>
-quat_from_euler: warp.context.Function  # value = <Function quat_from_euler(e: vec3f, i: builtins.int, j: builtins.int, k: builtins.int)>
-quat_to_euler: warp.context.Function  # value = <Function quat_to_euler(q: quatf, i: builtins.int, j: builtins.int, k: builtins.int)>
+quat_from_euler: warp.context.Function  # value = <Function quat_from_euler(e: vec3f, i: int, j: int, k: int)>
+quat_to_euler: warp.context.Function  # value = <Function quat_to_euler(q: quatf, i: int, j: int, k: int)>
 velocity_at_point: warp.context.Function  # value = <Function velocity_at_point(qd: vector(length=6, dtype=float32), r: vec3f)>

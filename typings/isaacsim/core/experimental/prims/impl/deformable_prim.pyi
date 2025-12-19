@@ -17,6 +17,7 @@ from pxr import UsdGeom
 from pxr import UsdShade
 import typing
 import warp as wp
+import warp.context
 import weakref as weakref
 __all__: list[str] = ['DeformablePrim', 'SimulationManager', 'Usd', 'UsdGeom', 'UsdShade', 'XformPrim', 'backend_utils', 'carb', 'deformableUtils', 'get_physx_cooking_interface', 'np', 'omni', 'ops_utils', 'physx_bindings', 'prim_utils', 'stage_utils', 'weakref', 'wp']
 class DeformablePrim(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim):
@@ -104,7 +105,7 @@ class DeformablePrim(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim)
         """
         Query deformable properties.
         """
-    def apply_physics_materials(self, materials: type['PhysicsMaterial'] | list[type['PhysicsMaterial']], *, weaker_than_descendants: list | np.ndarray | wp.array | None = None, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def apply_physics_materials(self, materials: type['PhysicsMaterial'] | list[type['PhysicsMaterial']], *, weaker_than_descendants: bool | list | np.ndarray | wp.array | None = None, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Apply physics materials to the prims, and optionally, to their descendants.
         
@@ -142,7 +143,7 @@ class DeformablePrim(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim)
                     >>> prims.apply_physics_materials(material)  # or [material]  # doctest: +SKIP
                 
         """
-    def get_applied_physics_materials(self, *, indices: list | np.ndarray | wp.array | None = None) -> list[type['PhysicsMaterial'] | None]:
+    def get_applied_physics_materials(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> list[type['PhysicsMaterial'] | None]:
         """
         Get the applied physics materials.
         
@@ -167,7 +168,7 @@ class DeformablePrim(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim)
                     '/World/physics_material/deformable_material'
                 
         """
-    def get_element_indices(self, *, indices: list | np.ndarray | wp.array | None = None) -> tuple[wp.array, wp.array, wp.array]:
+    def get_element_indices(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> tuple[wp.array, wp.array, wp.array]:
         """
         Get the element (triangular faces for surface, tetrahedrons for volume) indices
                 of the simulation, collision and rest meshes of the prims.
@@ -207,16 +208,45 @@ class DeformablePrim(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim)
                      [[0 1 2 3]]]
                 
         """
-    def get_nodal_kinematic_position_targets(self, *, indices: list | np.ndarray | wp.array | None = None) -> tuple[wp.array, wp.array]:
+    def get_nodal_gradients(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> wp.array:
+        """
+        Get the nodal (tetrahedrons) gradients of the simulation mesh of the prims.
+        
+                Backends: :guilabel:`tensor`. |br|
+                Deformable type: :guilabel:`volume`.
+        
+                Args:
+                    indices: Indices of prims to process (shape ``(N,)``). If not defined, all wrapped prims are processed.
+        
+                Returns:
+                    The simulation mesh's nodal gradients (shape ``(N, num_elements_per_body)``, where items are 3x3 matrices).
+        
+                Raises:
+                    AssertionError: When the deformable body is not a volume.
+                    AssertionError: Wrapped prims are not valid.
+                    AssertionError: Physics tensor entity is not valid.
+        
+                Example:
+        
+                .. code-block:: python
+        
+                    >>> # get the nodal gradients of all prims
+                    >>> simulation_gradients = prims.get_nodal_gradients()  # doctest: +NO_CHECK
+                    >>> simulation_gradients.shape
+                    (3, 1)
+                    >>>
+                    >>> # get the nodal gradients of the first and last prims
+                    >>> simulation_gradients = prims.get_nodal_gradients(indices=[0, 2])  # doctest: +NO_CHECK
+                    >>> simulation_gradients.shape
+                    (2, 1)
+                
+        """
+    def get_nodal_kinematic_position_targets(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> tuple[wp.array, wp.array]:
         """
         Get the nodal (mesh points) kinematic position targets of the simulation mesh of the prims.
         
                 Backends: :guilabel:`tensor`. |br|
                 Deformable type: :guilabel:`volume`.
-        
-                .. note::
-        
-                    This method is only supported for volume deformable bodies.
         
                 Args:
                     indices: Indices of prims to process (shape ``(N,)``). If not defined, all wrapped prims are processed.
@@ -247,7 +277,7 @@ class DeformablePrim(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim)
                     ((2, 4, 3), (2, 4, 1))
                 
         """
-    def get_nodal_positions(self, *, indices: list | np.ndarray | wp.array | None = None) -> tuple[wp.array, wp.array, wp.array]:
+    def get_nodal_positions(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> tuple[wp.array, wp.array, wp.array]:
         """
         Get the nodal (mesh points) positions of the simulation, collision and rest meshes of the prims.
         
@@ -282,7 +312,73 @@ class DeformablePrim(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim)
                     ((2, 4, 3), (2, 4, 3), (2, 4, 3))
                 
         """
-    def get_nodal_velocities(self, *, indices: list | np.ndarray | wp.array | None = None) -> wp.array:
+    def get_nodal_rotations(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> wp.array:
+        """
+        Get the nodal (tetrahedrons) rotations of the simulation mesh of the prims.
+        
+                Backends: :guilabel:`tensor`. |br|
+                Deformable type: :guilabel:`volume`.
+        
+                Args:
+                    indices: Indices of prims to process (shape ``(N,)``). If not defined, all wrapped prims are processed.
+        
+                Returns:
+                    The simulation mesh's nodal rotations (shape ``(N, num_nodes_per_body, 3)``).
+        
+                Raises:
+                    AssertionError: When the deformable body is not a volume.
+                    AssertionError: Wrapped prims are not valid.
+                    AssertionError: Physics tensor entity is not valid.
+        
+                Example:
+        
+                .. code-block:: python
+        
+                    >>> # get the nodal rotations of all prims
+                    >>> simulation_rotations = prims.get_nodal_rotations()  # doctest: +NO_CHECK
+                    >>> simulation_rotations.shape
+                    (3, 1, 4)
+                    >>>
+                    >>> # get the nodal rotations of the first and last prims
+                    >>> simulation_rotations = prims.get_nodal_rotations(indices=[0, 2])  # doctest: +NO_CHECK
+                    >>> simulation_rotations.shape
+                    (2, 1, 4)
+                
+        """
+    def get_nodal_stresses(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> wp.array:
+        """
+        Get the nodal (tetrahedrons) stresses of the simulation mesh of the prims.
+        
+                Backends: :guilabel:`tensor`. |br|
+                Deformable type: :guilabel:`volume`.
+        
+                Args:
+                    indices: Indices of prims to process (shape ``(N,)``). If not defined, all wrapped prims are processed.
+        
+                Returns:
+                    The simulation mesh's nodal stresses (shape ``(N, num_elements_per_body)``, where items are 3x3 matrices).
+        
+                Raises:
+                    AssertionError: When the deformable body is not a volume.
+                    AssertionError: Wrapped prims are not valid.
+                    AssertionError: Physics tensor entity is not valid.
+        
+                Example:
+        
+                .. code-block:: python
+        
+                    >>> # get the nodal stresses of all prims
+                    >>> simulation_stresses = prims.get_nodal_stresses()  # doctest: +SKIP
+                    >>> simulation_stresses.shape  # doctest: +SKIP
+                    (3, 1)
+                    >>>
+                    >>> # get the nodal stresses of the first and last prims
+                    >>> simulation_stresses = prims.get_nodal_stresses(indices=[0, 2])  # doctest: +SKIP
+                    >>> simulation_stresses.shape  # doctest: +SKIP
+                    (2, 1)
+                
+        """
+    def get_nodal_velocities(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> wp.array:
         """
         Get the nodal (mesh points) velocities of the simulation mesh of the prims.
         
@@ -322,16 +418,12 @@ class DeformablePrim(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim)
                     Whether the physics tensor entity is valid.
                 
         """
-    def set_nodal_kinematic_position_targets(self, positions: list | np.ndarray | wp.array | None = None, enabled: list | np.ndarray | wp.array | None = None, *, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def set_nodal_kinematic_position_targets(self, positions: list | np.ndarray | wp.array | None = None, enabled: bool | list | np.ndarray | wp.array | None = None, *, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Set the nodal (mesh points) kinematic position targets of the simulation mesh of the prims.
         
                 Backends: :guilabel:`tensor`. |br|
                 Deformable type: :guilabel:`volume`.
-        
-                .. note::
-        
-                    This method is only supported for volume deformable bodies.
         
                 Args:
                     positions: Nodal positions (shape ``(N, num_nodes_per_body, 3)``).
@@ -353,7 +445,7 @@ class DeformablePrim(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim)
                     >>> prims.set_nodal_kinematic_position_targets(positions, enabled=[True], indices=[0, 2])
                 
         """
-    def set_nodal_positions(self, positions: list | np.ndarray | wp.array | None = None, *, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def set_nodal_positions(self, positions: list | np.ndarray | wp.array | None = None, *, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Set the nodal (mesh points) positions of the simulation mesh of the prims.
         
@@ -378,7 +470,7 @@ class DeformablePrim(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim)
                     >>> prims.set_nodal_positions(positions)
                 
         """
-    def set_nodal_velocities(self, velocities: list | np.ndarray | wp.array | None = None, *, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def set_nodal_velocities(self, velocities: list | np.ndarray | wp.array | None = None, *, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Set the nodal (mesh points) velocities of the simulation mesh of the prims.
         
@@ -532,3 +624,11 @@ def _check_or_apply_deformable_schema(stage: Usd.Stage, path: str, deformable_ty
     ...
 _MSG_PHYSICS_TENSOR_ENTITY_NOT_VALID: str = "Instance's physics tensor entity is not valid. Play the simulation/timeline to re-initialize it"
 _MSG_PRIM_NOT_VALID: str = 'Instance is not valid. This is most likely because some of the wrapped prims have been removed from the stage, or because the instance has been deleted'
+_wf_compute_deformation_gradient: warp.context.Function  # value = <Function _wf_compute_deformation_gradient(Q_inverse: mat33(f), rotation: quatf, indices: array(ndim=3, dtype=uint32), positions: array(ndim=3, dtype=float32), body_index: int, tetrahedron_index: int)>
+_wf_compute_deformation_matrix: warp.context.Function  # value = <Function _wf_compute_deformation_matrix(indices: array(ndim=3, dtype=uint32), positions: array(ndim=3, dtype=float32), body_index: int, tetrahedron_index: int, inverse: bool)>
+_wf_extract_rotation: warp.context.Function  # value = <Function _wf_extract_rotation(A: mat33(f), q: quatf, max_iterations: int, eps: float)>
+_wf_get_matrix_column: warp.context.Function  # value = <Function _wf_get_matrix_column(m: mat33(f), i: int)>
+_wf_quaternion_from_axis_angle: warp.context.Function  # value = <Function _wf_quaternion_from_axis_angle(angle_radians: float, axis: vec3f)>
+_wk_compute_deformable_gradient: warp.context.Kernel  # value = <warp.context.Kernel object>
+_wk_compute_deformable_rotation: warp.context.Kernel  # value = <warp.context.Kernel object>
+_wk_compute_deformable_stress: warp.context.Kernel  # value = <warp.context.Kernel object>

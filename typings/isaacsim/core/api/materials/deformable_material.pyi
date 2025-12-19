@@ -8,8 +8,8 @@ import omni as omni
 from pxr import PhysxSchema
 from pxr import Usd
 import pxr.Usd
-from pxr import UsdShade
 import pxr.UsdShade
+from pxr import UsdShade
 __all__: list[str] = ['DeformableMaterial', 'DeformableMaterialView', 'PhysxSchema', 'SimulationContext', 'Usd', 'UsdShade', 'carb', 'omni', 'prim_utils', 'stage_utils']
 class DeformableMaterial:
     """

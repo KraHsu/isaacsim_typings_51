@@ -91,9 +91,9 @@ class SurfaceDeformableMaterial(isaacsim.core.experimental.materials.impl.physic
                      [ True]]
                 
         """
-    def __init__(self, paths: str | list[str], *, static_frictions: list | np.ndarray | wp.array | None = None, dynamic_frictions: list | np.ndarray | wp.array | None = None, youngs_moduli: list | np.ndarray | wp.array | None = None, poissons_ratios: list | np.ndarray | wp.array | None = None, densities: list | np.ndarray | wp.array | None = None) -> None:
+    def __init__(self, paths: str | list[str], *, static_frictions: float | list | np.ndarray | wp.array | None = None, dynamic_frictions: float | list | np.ndarray | wp.array | None = None, youngs_moduli: float | list | np.ndarray | wp.array | None = None, poissons_ratios: float | list | np.ndarray | wp.array | None = None, densities: float | list | np.ndarray | wp.array | None = None) -> None:
         ...
-    def get_densities(self, *, indices: list | np.ndarray | wp.array | None = None) -> wp.array:
+    def get_densities(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> wp.array:
         """
         Get the densities of the prims.
         
@@ -123,7 +123,7 @@ class SurfaceDeformableMaterial(isaacsim.core.experimental.materials.impl.physic
                     (2, 1)
                 
         """
-    def get_friction_coefficients(self, *, indices: list | np.ndarray | wp.array | None = None) -> tuple[wp.array, wp.array]:
+    def get_friction_coefficients(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> tuple[wp.array, wp.array]:
         """
         Get the friction coefficients of the prims.
         
@@ -154,7 +154,7 @@ class SurfaceDeformableMaterial(isaacsim.core.experimental.materials.impl.physic
                     ((2, 1), (2, 1))
                 
         """
-    def get_poissons_ratios(self, *, indices: list | np.ndarray | wp.array | None = None) -> wp.array:
+    def get_poissons_ratios(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> wp.array:
         """
         Get the Poisson's ratios of the prims.
         
@@ -184,7 +184,7 @@ class SurfaceDeformableMaterial(isaacsim.core.experimental.materials.impl.physic
                     (2, 1)
                 
         """
-    def get_surface_stiffnesses(self, *, indices: list | np.ndarray | wp.array | None = None) -> tuple[wp.array, wp.array, wp.array]:
+    def get_surface_stiffnesses(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> tuple[wp.array, wp.array, wp.array]:
         """
         Get the surface stretch, shear and bend stiffnesses of the prims.
         
@@ -215,7 +215,7 @@ class SurfaceDeformableMaterial(isaacsim.core.experimental.materials.impl.physic
                     ((1, 1), (1, 1), (1, 1))
                 
         """
-    def get_surface_thicknesses(self, *, indices: list | np.ndarray | wp.array | None = None) -> wp.array:
+    def get_surface_thicknesses(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> wp.array:
         """
         Get the surface thicknesses of the prims.
         
@@ -245,7 +245,7 @@ class SurfaceDeformableMaterial(isaacsim.core.experimental.materials.impl.physic
                     (2, 1)
                 
         """
-    def get_youngs_moduli(self, *, indices: list | np.ndarray | wp.array | None = None) -> wp.array:
+    def get_youngs_moduli(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> wp.array:
         """
         Get the Young's moduli of the prims.
         
@@ -275,7 +275,7 @@ class SurfaceDeformableMaterial(isaacsim.core.experimental.materials.impl.physic
                     (2, 1)
                 
         """
-    def set_densities(self, densities: list | np.ndarray | wp.array, *, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def set_densities(self, densities: float | list | np.ndarray | wp.array, *, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Set the densities of the prims.
         
@@ -300,7 +300,7 @@ class SurfaceDeformableMaterial(isaacsim.core.experimental.materials.impl.physic
                     >>> prims.set_densities(densities=[1500], indices=[1])
                 
         """
-    def set_friction_coefficients(self, static_frictions: list | np.ndarray | wp.array = None, dynamic_frictions: list | np.ndarray | wp.array = None, *, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def set_friction_coefficients(self, static_frictions: float | list | np.ndarray | wp.array = None, dynamic_frictions: float | list | np.ndarray | wp.array = None, *, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Set the friction coefficients of the prims.
         
@@ -328,7 +328,7 @@ class SurfaceDeformableMaterial(isaacsim.core.experimental.materials.impl.physic
                     >>> prims.set_friction_coefficients(dynamic_frictions=[0.3], indices=[1])
                 
         """
-    def set_poissons_ratios(self, poissons_ratios: list | np.ndarray | wp.array, *, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def set_poissons_ratios(self, poissons_ratios: float | list | np.ndarray | wp.array, *, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Set the Poisson's ratio of the prims.
         
@@ -353,7 +353,7 @@ class SurfaceDeformableMaterial(isaacsim.core.experimental.materials.impl.physic
                     >>> prims.set_poissons_ratios(poissons_ratios=[0.4], indices=[1])
                 
         """
-    def set_surface_stiffnesses(self, stretch_stiffnesses: list | np.ndarray | wp.array | None = None, shear_stiffnesses: list | np.ndarray | wp.array | None = None, bend_stiffnesses: list | np.ndarray | wp.array | None = None, *, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def set_surface_stiffnesses(self, stretch_stiffnesses: float | list | np.ndarray | wp.array | None = None, shear_stiffnesses: float | list | np.ndarray | wp.array | None = None, bend_stiffnesses: float | list | np.ndarray | wp.array | None = None, *, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Set the surface stretch, shear and bend stiffness of the prims.
         
@@ -385,7 +385,7 @@ class SurfaceDeformableMaterial(isaacsim.core.experimental.materials.impl.physic
                     ... )
                 
         """
-    def set_surface_thicknesses(self, surface_thicknesses: list | np.ndarray | wp.array, *, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def set_surface_thicknesses(self, surface_thicknesses: float | list | np.ndarray | wp.array, *, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Set the surface thicknesses of the prims.
         
@@ -410,7 +410,7 @@ class SurfaceDeformableMaterial(isaacsim.core.experimental.materials.impl.physic
                     >>> prims.set_surface_thicknesses(surface_thicknesses=[0.002], indices=[1])
                 
         """
-    def set_youngs_moduli(self, youngs_moduli: list | np.ndarray | wp.array, *, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def set_youngs_moduli(self, youngs_moduli: float | list | np.ndarray | wp.array, *, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Set the Young's modulus of the prims.
         

@@ -91,7 +91,7 @@ class Light(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim, abc.ABC)
         """
     def __init__(self, paths: str | list[str], *, resolve_paths: bool = True, positions: list | np.ndarray | wp.array | None = None, translations: list | np.ndarray | wp.array | None = None, orientations: list | np.ndarray | wp.array | None = None, scales: list | np.ndarray | wp.array | None = None, reset_xform_op_properties: bool = False) -> None:
         ...
-    def get_color_temperatures(self, *, indices: list | np.ndarray | wp.array | None = None) -> wp.array:
+    def get_color_temperatures(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> wp.array:
         """
         Get the color temperatures (in degrees Kelvin) of the prims.
         
@@ -125,7 +125,7 @@ class Light(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim, abc.ABC)
                     (2, 1)
                 
         """
-    def get_colors(self, *, indices: list | np.ndarray | wp.array | None = None) -> wp.array:
+    def get_colors(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> wp.array:
         """
         Get the color (normalized RGB) of emitted light (in energy-linear terms) of the prims.
         
@@ -155,7 +155,7 @@ class Light(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim, abc.ABC)
                     (2, 3)
                 
         """
-    def get_enabled_color_temperatures(self, *, indices: list | np.ndarray | wp.array | None = None) -> wp.array:
+    def get_enabled_color_temperatures(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> wp.array:
         """
         Get the enabled state of the use of color temperatures (in degrees Kelvin) of the prims.
         
@@ -182,7 +182,7 @@ class Light(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim, abc.ABC)
                      [False]]
                 
         """
-    def get_enabled_normalizations(self, *, indices: list | np.ndarray | wp.array | None = None) -> wp.array:
+    def get_enabled_normalizations(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> wp.array:
         """
         Get the enabled state of the power normalization (by the surface area of the light) of the prims.
         
@@ -209,7 +209,7 @@ class Light(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim, abc.ABC)
                      [False]]
                 
         """
-    def get_exposures(self, *, indices: list | np.ndarray | wp.array | None = None) -> wp.array:
+    def get_exposures(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> wp.array:
         """
         Get the exposures (scale light power exponentially as a power of 2) of the prims.
         
@@ -241,7 +241,7 @@ class Light(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim, abc.ABC)
                     (2, 1)
                 
         """
-    def get_intensities(self, *, indices: list | np.ndarray | wp.array | None = None) -> wp.array:
+    def get_intensities(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> wp.array:
         """
         Get the intensities (scale light power linearly) of the prims.
         
@@ -271,7 +271,7 @@ class Light(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim, abc.ABC)
                     (2, 1)
                 
         """
-    def get_multipliers(self, *, indices: list | np.ndarray | wp.array | None = None) -> tuple[wp.array, wp.array]:
+    def get_multipliers(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> tuple[wp.array, wp.array]:
         """
         Get the multipliers (for the effect on the diffuse and specular response of materials) of the prims.
         
@@ -302,7 +302,7 @@ class Light(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim, abc.ABC)
                     ((2, 1), (2, 1))
                 
         """
-    def set_color_temperatures(self, color_temperatures: list | np.ndarray | wp.array, *, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def set_color_temperatures(self, color_temperatures: float | list | np.ndarray | wp.array, *, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Set the color temperatures (in degrees Kelvin) of the prims.
         
@@ -331,7 +331,7 @@ class Light(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim, abc.ABC)
                     >>> prims.set_color_temperatures([5000], indices=[1])
                 
         """
-    def set_colors(self, colors: list | np.ndarray | wp.array, *, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def set_colors(self, colors: list | np.ndarray | wp.array, *, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Set the color (normalized RGB) of emitted light (in energy-linear terms) of the prims.
         
@@ -356,7 +356,7 @@ class Light(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim, abc.ABC)
                     >>> prims.set_colors([0.0, 1.0, 0.0], indices=[1])
                 
         """
-    def set_enabled_color_temperatures(self, enabled: list | np.ndarray | wp.array, *, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def set_enabled_color_temperatures(self, enabled: bool | list | np.ndarray | wp.array, *, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Enable or disable the use of color temperatures (in degrees Kelvin) of the prims.
         
@@ -381,7 +381,7 @@ class Light(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim, abc.ABC)
                     >>> prims.set_enabled_color_temperatures([False], indices=[0, 2])
                 
         """
-    def set_enabled_normalizations(self, enabled: list | np.ndarray | wp.array, *, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def set_enabled_normalizations(self, enabled: bool | list | np.ndarray | wp.array, *, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Enable or disable the power normalization (by the surface area of the light) of the prims.
         
@@ -406,7 +406,7 @@ class Light(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim, abc.ABC)
                     >>> prims.set_enabled_normalizations([False], indices=[0, 2])
                 
         """
-    def set_exposures(self, exposures: list | np.ndarray | wp.array, *, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def set_exposures(self, exposures: float | list | np.ndarray | wp.array, *, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Set the exposures (scale light power exponentially as a power of 2) of the prims.
         
@@ -433,7 +433,7 @@ class Light(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim, abc.ABC)
                     >>> prims.set_exposures(exposures=[100], indices=[1])
                 
         """
-    def set_intensities(self, intensities: list | np.ndarray | wp.array, *, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def set_intensities(self, intensities: float | list | np.ndarray | wp.array, *, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Set the intensities (scale light power linearly) of the prims.
         
@@ -458,7 +458,7 @@ class Light(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim, abc.ABC)
                     >>> prims.set_intensities(intensities=[1500], indices=[1])
                 
         """
-    def set_multipliers(self, diffuse_multipliers: list | np.ndarray | wp.array = None, specular_multipliers: list | np.ndarray | wp.array = None, *, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def set_multipliers(self, diffuse_multipliers: float | list | np.ndarray | wp.array = None, specular_multipliers: float | list | np.ndarray | wp.array = None, *, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Set the multipliers (for the effect on the diffuse and specular response of materials) of the prims.
         

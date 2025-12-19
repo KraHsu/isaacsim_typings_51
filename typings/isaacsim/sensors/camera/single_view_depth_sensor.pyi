@@ -1,8 +1,8 @@
 from __future__ import annotations
 import carb as carb
+from isaacsim.core.prims.impl.single_xform_prim import SingleXFormPrim
 from isaacsim.core.utils.prims import get_prim_at_path
 from isaacsim.core.utils.stage import add_reference_to_stage
-from isaacsim.core.utils.xforms import reset_and_set_xform_ops
 import isaacsim.sensors.camera.camera
 from isaacsim.sensors.camera.camera import Camera
 import numpy as np
@@ -10,7 +10,7 @@ import omni as omni
 from pxr import Gf
 from pxr import Usd
 import pxr.Usd
-__all__: list[str] = ['Camera', 'Gf', 'SingleViewDepthSensor', 'SingleViewDepthSensorAsset', 'Usd', 'add_reference_to_stage', 'carb', 'get_prim_at_path', 'np', 'omni', 'reset_and_set_xform_ops']
+__all__: list[str] = ['Camera', 'Gf', 'SingleViewDepthSensor', 'SingleViewDepthSensorAsset', 'SingleXFormPrim', 'Usd', 'add_reference_to_stage', 'carb', 'get_prim_at_path', 'np', 'omni']
 class SingleViewDepthSensor(isaacsim.sensors.camera.camera.Camera):
     _render_product_prim = None
     def get_baseline_mm(self) -> float:

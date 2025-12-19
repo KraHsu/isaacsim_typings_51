@@ -6,9 +6,9 @@ from pathlib import Path
 __all__: list[str] = ['CURRENT_PATH', 'ICON_COMMON_PATH', 'ICON_PATH', 'ICON_ROOT', 'Path', 'THEME', 'THUMBNAIL_PATH', 'carb', 'get_style', 'ui']
 def get_style():
     ...
-CURRENT_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.window.filepicker-2.13.3+8131b85d/omni/kit/window/filepicker')
-ICON_COMMON_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.window.filepicker-2.13.3+8131b85d/icons/common')
-ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.window.filepicker-2.13.3+8131b85d/icons/NvidiaDark')
-ICON_ROOT: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.window.filepicker-2.13.3+8131b85d/icons')
+CURRENT_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.window.filepicker-2.13.4+69cbf6ad/omni/kit/window/filepicker')
+ICON_COMMON_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.window.filepicker-2.13.4+69cbf6ad/icons/common')
+ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.window.filepicker-2.13.4+69cbf6ad/icons/NvidiaDark')
+ICON_ROOT: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.window.filepicker-2.13.4+69cbf6ad/icons')
 THEME: str = 'NvidiaDark'
-THUMBNAIL_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.window.filepicker-2.13.3+8131b85d/data/thumbnails')
+THUMBNAIL_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.window.filepicker-2.13.4+69cbf6ad/data/thumbnails')

@@ -71,7 +71,7 @@ class XformPrim(isaacsim.core.experimental.prims.impl.prim.Prim):
         """
         Get the IFabricHierarchy interface.
         """
-    def apply_visual_materials(self, materials: type['VisualMaterial'] | list[type['VisualMaterial']], *, weaker_than_descendants: list | np.ndarray | wp.array | None = None, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def apply_visual_materials(self, materials: type['VisualMaterial'] | list[type['VisualMaterial']], *, weaker_than_descendants: bool | list | np.ndarray | wp.array | None = None, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Apply visual materials to the prims, and optionally, to their descendants.
         
@@ -103,7 +103,7 @@ class XformPrim(isaacsim.core.experimental.prims.impl.prim.Prim):
                     >>> prims.apply_visual_materials(material)
                 
         """
-    def get_applied_visual_materials(self, *, indices: list | np.ndarray | wp.array | None = None) -> list[type['VisualMaterial'] | None]:
+    def get_applied_visual_materials(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> list[type['VisualMaterial'] | None]:
         """
         Get the applied visual materials.
         
@@ -127,7 +127,7 @@ class XformPrim(isaacsim.core.experimental.prims.impl.prim.Prim):
                     <isaacsim.core.experimental.materials.impl.visual_materials.omni_glass.OmniGlassMaterial object at 0x...>
                 
         """
-    def get_default_state(self, *, indices: list | np.ndarray | wp.array | None = None) -> tuple[wp.array | None, wp.array | None]:
+    def get_default_state(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> tuple[wp.array | None, wp.array | None]:
         """
         Get the default state (positions and orientations) of the prims.
         
@@ -146,7 +146,7 @@ class XformPrim(isaacsim.core.experimental.prims.impl.prim.Prim):
                     AssertionError: If prims are non-root articulation links.
                 
         """
-    def get_local_poses(self, *, indices: list | np.ndarray | wp.array | None = None) -> tuple[wp.array, wp.array]:
+    def get_local_poses(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> tuple[wp.array, wp.array]:
         """
         Get the poses (translations and orientations) in the local frame of the prims.
         
@@ -177,7 +177,7 @@ class XformPrim(isaacsim.core.experimental.prims.impl.prim.Prim):
                     ((1, 3), (1, 4))
                 
         """
-    def get_local_scales(self, *, indices: list | np.ndarray | wp.array | None = None) -> wp.array:
+    def get_local_scales(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> wp.array:
         """
         Get the local scales of the prims.
         
@@ -202,7 +202,7 @@ class XformPrim(isaacsim.core.experimental.prims.impl.prim.Prim):
                     (3, 3)
                 
         """
-    def get_visibilities(self, *, indices: list | np.ndarray | wp.array | None = None) -> wp.array:
+    def get_visibilities(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> wp.array:
         """
         Get the visibility state (whether prims are visible or invisible during rendering) of the prims.
         
@@ -232,7 +232,7 @@ class XformPrim(isaacsim.core.experimental.prims.impl.prim.Prim):
                     [True, True]
                 
         """
-    def get_world_poses(self, *, indices: list | np.ndarray | wp.array | None = None) -> tuple[wp.array, wp.array]:
+    def get_world_poses(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> tuple[wp.array, wp.array]:
         """
         Get the poses (positions and orientations) in the world frame of the prims.
         
@@ -340,7 +340,7 @@ class XformPrim(isaacsim.core.experimental.prims.impl.prim.Prim):
                     [... 'xformOp:orient', 'xformOp:scale', 'xformOp:translate', 'xformOpOrder']
                 
         """
-    def set_default_state(self, positions: list | np.ndarray | wp.array | None = None, orientations: list | np.ndarray | wp.array | None = None, *, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def set_default_state(self, positions: list | np.ndarray | wp.array | None = None, orientations: list | np.ndarray | wp.array | None = None, *, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Set the default state (positions and orientations) of the prims.
         
@@ -363,7 +363,7 @@ class XformPrim(isaacsim.core.experimental.prims.impl.prim.Prim):
                     AssertionError: If prims are non-root articulation links.
                 
         """
-    def set_local_poses(self, translations: list | np.ndarray | wp.array | None = None, orientations: list | np.ndarray | wp.array | None = None, *, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def set_local_poses(self, translations: list | np.ndarray | wp.array | None = None, orientations: list | np.ndarray | wp.array | None = None, *, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Set the poses (translations and orientations) in the local frame of the prims.
         
@@ -395,7 +395,7 @@ class XformPrim(isaacsim.core.experimental.prims.impl.prim.Prim):
                     >>> prims.set_local_poses(translations, orientations)
                 
         """
-    def set_local_scales(self, scales: list | np.ndarray | wp.array | None = None, *, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def set_local_scales(self, scales: list | np.ndarray | wp.array | None = None, *, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Set the local scales of the prims.
         
@@ -418,7 +418,7 @@ class XformPrim(isaacsim.core.experimental.prims.impl.prim.Prim):
                     >>> prims.set_local_scales(scales)
                 
         """
-    def set_visibilities(self, visibilities: list | np.ndarray | wp.array, *, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def set_visibilities(self, visibilities: bool | list | np.ndarray | wp.array, *, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Set the visibility state (whether prims are visible or invisible during rendering) of the prims.
         
@@ -444,7 +444,7 @@ class XformPrim(isaacsim.core.experimental.prims.impl.prim.Prim):
                     >>> prims.set_visibilities([False], indices=[0, 2])
                 
         """
-    def set_world_poses(self, positions: list | np.ndarray | wp.array | None = None, orientations: list | np.ndarray | wp.array | None = None, *, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def set_world_poses(self, positions: list | np.ndarray | wp.array | None = None, orientations: list | np.ndarray | wp.array | None = None, *, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Set the poses (positions and orientations) in the world frame of the prims.
         

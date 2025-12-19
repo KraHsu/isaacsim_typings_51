@@ -87,4 +87,4 @@ class BrowserToolBarButtonDesc:
     """
     def __init__(self, image_url: typing.Optional[str], clicked_fn: callable = None, tooltips: typing.Optional[str] = None):
         ...
-ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.browser.folder.core-1.10.9/data/icons')
+ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.browser.folder.core-1.10.9/data/icons')

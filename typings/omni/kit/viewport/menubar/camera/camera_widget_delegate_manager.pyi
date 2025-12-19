@@ -1,8 +1,8 @@
 from __future__ import annotations
 from omni.kit.viewport.menubar.camera.abstract_camera_widget_delegate import AbstractCameraButtonDelegate
 from omni.kit.viewport.menubar.camera.abstract_camera_widget_delegate import AbstractCameraMenuItemDelegate
-import pxr.Sdf
 from pxr import Sdf
+import pxr.Sdf
 __all__: list[str] = ['AbstractCameraButtonDelegate', 'AbstractCameraMenuItemDelegate', 'CameraWidgetDelegateManager', 'Sdf']
 class CameraWidgetDelegateManager:
     def _CameraWidgetDelegateManager__get_all_delegates(self, camera_button_or_menu_item: bool):

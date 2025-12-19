@@ -22,8 +22,7 @@ from . import mdl_node_tree_delegate
 from . import mdl_node_tree_model
 from . import shader_registry
 from . import svg_picker
-from . import tests
 from . import usdshade_commands
 from . import usdshade_graph_model
 from . import utils
-__all__: list[str] = ['ConnectUsdShadeToSourceCommand', 'CreateInputPortCommand', 'CreateOutputPortCommand', 'GraphExtension', 'ImportCompoundCommand', 'NewUsdShadeMaterialCommand', 'NewUsdShadeNodeCommand', 'NewUsdShadeNodeGraphCommand', 'UsdShadeDisconnectSourceCommand', 'compound_node_delegate', 'compound_registry', 'export_utils', 'graph_actions', 'graph_extension', 'graph_hotkeys', 'graph_view', 'graph_widget', 'graph_window', 'graphnode_delegate', 'mdl_node_tree_delegate', 'mdl_node_tree_model', 'shader_registry', 'svg_picker', 'tests', 'usdshade_commands', 'usdshade_graph_model', 'utils']
+__all__: list[str] = ['ConnectUsdShadeToSourceCommand', 'CreateInputPortCommand', 'CreateOutputPortCommand', 'GraphExtension', 'ImportCompoundCommand', 'NewUsdShadeMaterialCommand', 'NewUsdShadeNodeCommand', 'NewUsdShadeNodeGraphCommand', 'UsdShadeDisconnectSourceCommand', 'compound_node_delegate', 'compound_registry', 'export_utils', 'graph_actions', 'graph_extension', 'graph_hotkeys', 'graph_view', 'graph_widget', 'graph_window', 'graphnode_delegate', 'mdl_node_tree_delegate', 'mdl_node_tree_model', 'shader_registry', 'svg_picker', 'usdshade_commands', 'usdshade_graph_model', 'utils']

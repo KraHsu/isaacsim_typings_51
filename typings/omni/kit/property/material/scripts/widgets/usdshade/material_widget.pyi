@@ -14,8 +14,8 @@ from omni.kit.property.usd.usd_property_widget import UiDisplayGroup
 from omni.kit.property.usd.usd_property_widget import UsdPropertyUiEntry
 from omni.kit.property.usd.usd_property_widget_builder import UsdPropertiesWidgetBuilder
 from omni import ui
-import pxr.Sdf
 from pxr import Sdf
+import pxr.Sdf
 from pxr import Usd
 import pxr.Usd
 from pxr import UsdShade

@@ -84,4 +84,4 @@ def rebuild_menus():
     """
 PERSISTENT_SETTINGS_PREFIX: str = '/persistent'
 _extension_instance: CreateMenuExtension  # value = <omni.kit.menu.create.create.CreateMenuExtension object>
-_extension_path: str = '/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.menu.create-2.0.1+8131b85d'
+_extension_path: str = '/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.menu.create-2.0.1+69cbf6ad'

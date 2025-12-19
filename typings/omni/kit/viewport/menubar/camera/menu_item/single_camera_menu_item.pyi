@@ -8,9 +8,10 @@ from omni.kit.viewport.menubar.core.delegate.label_menu_delegate import LabelMen
 from omni.kit.viewport.menubar.core.delegate.viewport_menu_delegate import ViewportMenuDelegate
 from omni import ui
 import omni.ui._ui
-import pxr.Sdf
 from pxr import Sdf
-__all__: list[str] = ['CameraWidgetDelegateManager', 'LabelMenuDelegate', 'NoCameraMenuItem', 'Sdf', 'SingleCameraMenuItem', 'SingleCameraMenuItemBase', 'ViewportMenuDelegate', 'abc', 'carb', 'get_camera_display', 'ui']
+import pxr.Sdf
+import weakref as weakref
+__all__: list[str] = ['CameraWidgetDelegateManager', 'LabelMenuDelegate', 'NoCameraMenuItem', 'Sdf', 'SingleCameraMenuItem', 'SingleCameraMenuItemBase', 'ViewportMenuDelegate', 'abc', 'carb', 'get_camera_display', 'ui', 'weakref']
 class NoCameraMenuItem(omni.ui._ui.MenuItem):
     """
     

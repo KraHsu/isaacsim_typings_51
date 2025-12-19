@@ -3,8 +3,8 @@ import math as math
 import omni as omni
 from omni.kit.viewport.menubar.core.model.usd_object_model import USDObjectModel
 from pxr import Gf
-import pxr.Sdf
 from pxr import Sdf
+import pxr.Sdf
 from pxr import Usd
 import pxr.Usd
 from pxr import UsdUtils

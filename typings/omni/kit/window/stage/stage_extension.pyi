@@ -12,7 +12,7 @@ class StageExtension(omni.ext._extensions.IExt, omni.kit.menu.utils.extension_wi
     """
     MENU_GROUP: typing.ClassVar[str] = 'Window'
     WINDOW_NAME: typing.ClassVar[str] = 'Stage'
-    def _destroy_window_async(self):
+    async def _destroy_window_async(self):
         ...
     def _visiblity_changed_fn(self, visible):
         ...

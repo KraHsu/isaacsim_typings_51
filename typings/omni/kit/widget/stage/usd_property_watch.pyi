@@ -7,8 +7,8 @@ import omni as omni
 from omni.kit.async_engine.async_engine import run_coroutine
 from omni.kit.widget.stage.stage_helper import UsdStageHelper
 from omni import ui
-import pxr.Sdf
 from pxr import Sdf
+import pxr.Sdf
 from pxr import Tf
 from pxr import Trace
 from pxr import Usd

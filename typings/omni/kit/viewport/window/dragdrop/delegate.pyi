@@ -3,7 +3,7 @@ import typing
 import weakref as weakref
 __all__: list = ['DragDropDelegate']
 class DragDropDelegate:
-    _DragDropDelegate__g_registered: typing.ClassVar[list]  # value = [<weakref at 0x7032e41671f0; to 'UsdFileDropDelegate' at 0x703302feb350>, <weakref at 0x7032e41671a0; to 'UsdShadeDropDelegate' at 0x70332417d190>, <weakref at 0x7032e4167150; to 'MaterialFileDropDelegate' at 0x70332417a690>, <weakref at 0x7032e4167100; to 'AudioFileDropDelegate' at 0x7032e41052d0>]
+    _DragDropDelegate__g_registered: typing.ClassVar[list]  # value = [<weakref at 0x7b704038e4d0; to 'UsdFileDropDelegate' at 0x7b70435c06d0>, <weakref at 0x7b704038e480; to 'UsdShadeDropDelegate' at 0x7b7057f0cbd0>, <weakref at 0x7b704038e430; to 'MaterialFileDropDelegate' at 0x7b704357cbd0>, <weakref at 0x7b704038e3e0; to 'AudioFileDropDelegate' at 0x7b7089784650>]
     @classmethod
     def get_instances(cls):
         ...

@@ -41,7 +41,7 @@ class Shape(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim, abc.ABC)
             ValueError: If resulting paths are mixed (existing and non-existing prims) or invalid.
         
     """
-    __abstractmethods__: typing.ClassVar[frozenset]  # value = frozenset({'update_extents', 'are_of_type'})
+    __abstractmethods__: typing.ClassVar[frozenset]  # value = frozenset({'are_of_type', 'update_extents'})
     _abc_impl: typing.ClassVar[_abc._abc_data]  # value = <_abc._abc_data object>
     @staticmethod
     def are_of_type(paths: str | Usd.Prim | list[str | Usd.Prim]) -> wp.array:

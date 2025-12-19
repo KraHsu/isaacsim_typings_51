@@ -46,11 +46,11 @@ class AbstractBrowserFolder:
         """
     def _init_data(self) -> None:
         ...
-    def _on_file_found_async(self, url: str) -> typing.Optional[omni.kit.browser.folder.core.models.folder_browser_data.BrowserFile]:
+    async def _on_file_found_async(self, url: str) -> typing.Optional[omni.kit.browser.folder.core.models.folder_browser_data.BrowserFile]:
         """
         Function when a new file found during traversing.
         """
-    def _on_sub_folder_found_async(self, url: str, entry) -> typing.Optional[ForwardRef('AbstractBrowserFolder')]:
+    async def _on_sub_folder_found_async(self, url: str, entry) -> typing.Optional[ForwardRef('AbstractBrowserFolder')]:
         """
         Function when a new sub folder found during traversing.
         """
@@ -158,7 +158,7 @@ class FileSystemFolder(AbstractBrowserFolder):
                 Changes in either files or sub folder means updated.
                 
         """
-    def _list_folder_async(self, url: str) -> typing.Optional[typing.Tuple[omni.client.impl._omniclient.ListEntry]]:
+    async def _list_folder_async(self, url: str) -> typing.Optional[typing.Tuple[omni.client.impl._omniclient.ListEntry]]:
         """
         List files on a omniverse server folder
         """
@@ -168,7 +168,7 @@ class FileSystemFolder(AbstractBrowserFolder):
         """
         Callback when folder traverse done
         """
-    def _traverse_folder_async(self, url: str, recurse: bool = True):
+    async def _traverse_folder_async(self, url: str, recurse: bool = True):
         """
         
                 Traverse folder to list files with thumbnail and sub folders

@@ -6,8 +6,8 @@ from isaacsim.core.utils.prims import get_prim_parent
 from isaacsim.core.utils.prims import get_prim_path
 from isaacsim.core.utils.prims import is_prim_path_valid
 import numpy as np
-import pxr.Gf
 from pxr import Gf
+import pxr.Gf
 from pxr import Usd
 import pxr.Usd
 from pxr import UsdGeom

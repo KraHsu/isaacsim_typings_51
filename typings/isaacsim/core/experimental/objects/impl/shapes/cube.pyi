@@ -94,9 +94,9 @@ class Cube(isaacsim.core.experimental.objects.impl.shapes.shape.Shape):
                     geoms: Geoms to process.
                 
         """
-    def __init__(self, paths: str | list[str], *, sizes: list | np.ndarray | wp.array | None = None, positions: list | np.ndarray | wp.array | None = None, translations: list | np.ndarray | wp.array | None = None, orientations: list | np.ndarray | wp.array | None = None, scales: list | np.ndarray | wp.array | None = None, reset_xform_op_properties: bool = False) -> None:
+    def __init__(self, paths: str | list[str], *, sizes: float | list | np.ndarray | wp.array | None = None, positions: list | np.ndarray | wp.array | None = None, translations: list | np.ndarray | wp.array | None = None, orientations: list | np.ndarray | wp.array | None = None, scales: list | np.ndarray | wp.array | None = None, reset_xform_op_properties: bool = False) -> None:
         ...
-    def get_sizes(self, *, indices: list | np.ndarray | wp.array | None = None) -> wp.array:
+    def get_sizes(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> wp.array:
         """
         Get the sizes (cube's edge length) of the prims.
         
@@ -126,7 +126,7 @@ class Cube(isaacsim.core.experimental.objects.impl.shapes.shape.Shape):
                     (2, 1)
                 
         """
-    def set_sizes(self, sizes: list | np.ndarray | wp.array, *, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def set_sizes(self, sizes: float | list | np.ndarray | wp.array, *, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Set the sizes (cube's edge length) of the prims.
         

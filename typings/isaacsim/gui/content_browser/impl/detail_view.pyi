@@ -51,10 +51,10 @@ class ExtendedFileInfo(omni.kit.window.filepicker.detail_view.DetailFrameControl
             """
             Return a new MockListEntry object replacing specified fields with new values
             """
-    _empty_list_entry: typing.ClassVar[MockListEntry]  # value = MockListEntry(relative_path='File info', modified_time=datetime.datetime(2025, 8, 13, 15, 56, 56, 737563), created_by='', modified_by='', size=0)
+    _empty_list_entry: typing.ClassVar[MockListEntry]  # value = MockListEntry(relative_path='File info', modified_time=datetime.datetime(2025, 12, 20, 3, 30, 8, 873047), created_by='', modified_by='', size=0)
     def __init__(self):
         ...
-    def _build_ui_async(self, selected: typing.List[str] = list()):
+    async def _build_ui_async(self, selected: typing.List[str] = list()):
         ...
     def _build_ui_impl(self, selected: typing.List[str] = list()):
         ...
@@ -73,8 +73,8 @@ class ExtendedFileInfo(omni.kit.window.filepicker.detail_view.DetailFrameControl
                     title (str): title of the header to be shown.
                 
         """
-EXTENSION_FOLDER_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/exts/isaacsim.gui.content_browser')
-ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/exts/isaacsim.gui.content_browser/icons')
+EXTENSION_FOLDER_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/exts/isaacsim.gui.content_browser')
+ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/exts/isaacsim.gui.content_browser/icons')
 IMPORTER_FILETYPES: tuple = ('.urdf', '.mjcf')
 TXT_FILETYPES: tuple = ('.json', '.yaml', '.yml', '.pt', '.txt', '.log')
 USD_FILETYPES: tuple = ('.usd', '.usda', '.usdc', '.usdz')

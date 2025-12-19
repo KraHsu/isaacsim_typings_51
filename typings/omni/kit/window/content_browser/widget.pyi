@@ -65,7 +65,7 @@ class ContentBrowserWidget(omni.kit.window.filepicker.widget.FilePickerWidget):
     def destroy(self):
         ...
 FILE_TYPE_USD: int = 1
-ICON_COMMON_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.window.content_browser-3.1.1+8131b85d/icons/common')
+ICON_COMMON_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.window.content_browser-3.1.3+69cbf6ad/icons/common')
 LISTVIEW_PANE: int = 2
 SETTING_PERSISTENT_CURRENT_DIRECTORY: str = '/persistent/exts/omni.kit.window.content_browser/current_directory'
 SETTING_ROOT: str = '/exts/omni.kit.window.content_browser/'

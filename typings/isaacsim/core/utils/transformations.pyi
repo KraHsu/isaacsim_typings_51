@@ -1,7 +1,7 @@
 from __future__ import annotations
 from isaacsim.core.utils.rotations import gf_quat_to_np_array
-import numpy as np
 import numpy
+import numpy as np
 from pxr import Gf
 from pxr import Usd
 import pxr.Usd

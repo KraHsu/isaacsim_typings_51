@@ -36,7 +36,7 @@ class FilePickerModel:
         """
          Destructor 
         """
-    def find_item_async(self, url: str, callback: typing.Callable = None) -> omni.kit.widget.filebrowser.model.FileBrowserItem:
+    async def find_item_async(self, url: str, callback: typing.Callable = None) -> omni.kit.widget.filebrowser.model.FileBrowserItem:
         """
         
                 Searches model for the given path and executes callback on found item.
@@ -48,7 +48,7 @@ class FilePickerModel:
         
                 
         """
-    def find_item_in_subtree_async(self, root: omni.kit.widget.filebrowser.model.FileBrowserItem, path: str) -> omni.kit.widget.filebrowser.model.FileBrowserItem:
+    async def find_item_in_subtree_async(self, root: omni.kit.widget.filebrowser.model.FileBrowserItem, path: str) -> omni.kit.widget.filebrowser.model.FileBrowserItem:
         """
         
                 Finds the given item in the current model recursively asynchronously.
@@ -135,5 +135,5 @@ class FilePickerModel:
     @collections.setter
     def collections(self, collections: dict):
         ...
-ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.window.filepicker-2.13.3+8131b85d/icons/NvidiaDark')
-THUMBNAIL_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.window.filepicker-2.13.3+8131b85d/data/thumbnails')
+ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.window.filepicker-2.13.4+69cbf6ad/icons/NvidiaDark')
+THUMBNAIL_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.window.filepicker-2.13.4+69cbf6ad/data/thumbnails')

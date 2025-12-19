@@ -2,8 +2,8 @@ from __future__ import annotations
 import carb as carb
 import omni as omni
 from pathlib import Path
-import pxr.Sdf
 from pxr import Sdf
+import pxr.Sdf
 from pxr import Usd
 import pxr.Usd
 from pxr import UsdGeom

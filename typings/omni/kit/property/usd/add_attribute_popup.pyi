@@ -3,8 +3,8 @@ import carb as carb
 import omni as omni
 from omni.kit.property.usd.prim_selection_payload import PrimSelectionPayload
 from omni import ui
-import pxr.Sdf
 from pxr import Sdf
+import pxr.Sdf
 import weakref as weakref
 __all__: list = list()
 class AddAttributePopup:

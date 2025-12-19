@@ -6,8 +6,8 @@ from functools import lru_cache
 import omni as omni
 from omni.kit.async_engine.async_engine import run_coroutine
 from pxr import Gf
-import pxr.Sdf
 from pxr import Sdf
+import pxr.Sdf
 from pxr import Tf
 from pxr import Trace
 from pxr import Usd

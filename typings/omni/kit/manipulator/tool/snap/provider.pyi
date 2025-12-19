@@ -108,7 +108,7 @@ class SnapProvider(abc.ABC):
         """
         Cleans up any resources or state held by the provider.
         """
-    def on_began(self, excluded_paths: typing.List[typing.Union[pxr.Sdf.Path, str]], **kwargs):
+    def on_began(self, excluded_paths: typing.List[typing.Union[str, pxr.Sdf.Path]], **kwargs):
         """
         Initializes the snap operation with a list of paths to exclude from snapping.
         

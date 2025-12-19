@@ -1,9 +1,31 @@
 from __future__ import annotations
+from isaacsim.core.experimental.utils.impl import foundation as foundation_utils
 from isaacsim.core.experimental.utils.impl import stage as stage_utils
+from pxr import Sdf
 from pxr import Usd
 import typing
 import usdrt as usdrt
-__all__: list[str] = ['Usd', 'get_all_matching_child_prims', 'get_first_matching_child_prim', 'get_first_matching_parent_prim', 'get_prim_at_path', 'get_prim_path', 'get_prim_variant_collection', 'get_prim_variants', 'has_api', 'set_prim_variants', 'stage_utils', 'usdrt']
+__all__: list[str] = ['Sdf', 'Usd', 'create_prim_attribute', 'foundation_utils', 'get_all_matching_child_prims', 'get_first_matching_child_prim', 'get_first_matching_parent_prim', 'get_prim_at_path', 'get_prim_path', 'get_prim_variant_collection', 'get_prim_variants', 'has_api', 'set_prim_variants', 'stage_utils', 'usdrt']
+def create_prim_attribute(prim: str | Usd.Prim | usdrt.Usd.Prim, *, name: str, type_name: Sdf.ValueTypeName | usdrt.Sdf.ValueTypeName, exist_ok: bool = True) -> Usd.Attribute | usdrt.Usd.Attribute:
+    """
+    Create a new attribute on a USD prim.
+    
+        Backends: :guilabel:`usd`.
+    
+        Args:
+            prim: Prim path or prim instance.
+            name: Name of the attribute to create.
+            type_name: Type of the attribute to create.
+            exist_ok: Whether to do not raise an error if the attribute already exists.
+    
+        Returns:
+            Created attribute, or the existing attribute if it already exists (and ``exist_ok`` is ``True``).
+    
+        Raises:
+            RuntimeError: If the attribute already exists and ``exist_ok`` is ``False``.
+            ValueError: If the attribute already exists with a different type name (and ``exist_ok`` is ``True``).
+        
+    """
 def get_all_matching_child_prims(prim: str | Usd.Prim | usdrt.Usd.Prim, *, predicate: typing.Callable[[Usd.Prim | usdrt.Usd.Prim, str], bool], include_self: bool = False, max_depth: int | None = None) -> list[Usd.Prim | usdrt.Usd.Prim]:
     """
     Get all prim children of the given prim (excluding itself by default) that pass the predicate.
@@ -192,7 +214,7 @@ def get_prim_variant_collection(prim: str | Usd.Prim) -> dict[str, list[str]]:
             ... )  # doctest: +NO_CHECK
             >>>
             >>> prim_utils.get_prim_variant_collection("/panda")
-            {'Mesh': ['Performance', 'Quality'], 'Gripper': ['AlternateFinger', 'Default']}
+            {'Mesh': ['Performance', 'Quality'], 'Gripper': ['AlternateFinger', 'Default', 'None', 'Robotiq_2F_85']}
         
     """
 def get_prim_variants(prim: str | Usd.Prim) -> list[tuple[str, str]]:

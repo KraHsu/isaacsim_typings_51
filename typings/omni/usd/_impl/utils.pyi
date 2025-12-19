@@ -12,8 +12,8 @@ from pxr import Sdf
 import pxr.Sdf
 from pxr import Tf
 from pxr import Trace
-from pxr import Usd
 import pxr.Usd
+from pxr import Usd
 from pxr import UsdGeom
 from pxr import UsdLux
 from pxr import UsdShade

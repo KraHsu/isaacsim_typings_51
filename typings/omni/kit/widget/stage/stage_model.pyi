@@ -16,8 +16,8 @@ from pxr import Sdf
 import pxr.Sdf
 from pxr import Tf
 from pxr import Trace
-from pxr import Usd
 import pxr.Usd
+from pxr import Usd
 from pxr import UsdGeom
 import typing
 __all__: list = ['StageModel', 'StageItemSortPolicy']

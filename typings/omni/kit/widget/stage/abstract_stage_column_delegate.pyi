@@ -2,8 +2,8 @@ from __future__ import annotations
 import abc as abc
 from omni.kit.widget.stage.stage_item import StageItem
 from omni import ui
-import pxr.Sdf
 from pxr import Sdf
+import pxr.Sdf
 from pxr import Usd
 import pxr.Usd
 import typing

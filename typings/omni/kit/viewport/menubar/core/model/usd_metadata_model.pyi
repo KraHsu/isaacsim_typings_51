@@ -1,8 +1,8 @@
 from __future__ import annotations
 import omni as omni
 from omni.kit.viewport.menubar.core.model.usd_object_model import USDObjectModel
-import pxr.Sdf
 from pxr import Sdf
+import pxr.Sdf
 from pxr import Usd
 import pxr.Usd
 import typing

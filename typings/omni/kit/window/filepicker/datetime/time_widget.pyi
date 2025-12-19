@@ -18,7 +18,7 @@ class TimeWidget:
                 style (dict): Widget style.
                 
         """
-    def _destroy_window_async(self):
+    async def _destroy_window_async(self):
         ...
     def _on_begin_edit(self, model):
         ...

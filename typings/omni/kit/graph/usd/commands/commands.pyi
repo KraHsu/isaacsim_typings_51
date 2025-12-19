@@ -2,8 +2,8 @@ from __future__ import annotations
 import omni as omni
 from omni.usd.commands.stage_helper import UsdStageHelper
 from omni.usd.commands.usd_commands import DeletePrimsCommand
-import pxr.Sdf
 from pxr import Sdf
+import pxr.Sdf
 from pxr import Usd
 import pxr.Usd
 from pxr import UsdUI

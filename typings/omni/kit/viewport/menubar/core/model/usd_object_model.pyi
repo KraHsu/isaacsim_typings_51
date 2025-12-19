@@ -2,8 +2,8 @@ from __future__ import annotations
 import omni as omni
 from omni.kit.viewport.menubar.core.utils.usd_watch import subscribe as usd_watch_subscribe
 from omni import ui
-import pxr.Sdf
 from pxr import Sdf
+import pxr.Sdf
 from pxr import Usd
 import pxr.Usd
 import typing

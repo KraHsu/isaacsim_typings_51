@@ -213,7 +213,7 @@ class FilePickerAPI:
         """
         Destructor.
         """
-    def find_subdirs_async(self, url: str, callback: typing.Callable) -> typing.List[str]:
+    async def find_subdirs_async(self, url: str, callback: typing.Callable) -> typing.List[str]:
         """
         
                 Asynchronously executes callback on list of subdirectories at given url.
@@ -285,7 +285,7 @@ class FilePickerAPI:
         
                 
         """
-    def navigate_to_async(self, url: str, callback: typing.Callable = None):
+    async def navigate_to_async(self, url: str, callback: typing.Callable = None):
         """
         
                 Asynchronously navigates to the given url, expanding the all parent directories in the path.
@@ -334,7 +334,7 @@ class FilePickerAPI:
         
                 
         """
-    def select_items_async(self, url: str, filenames: typing.List[str] = list()) -> typing.List[omni.kit.widget.filebrowser.model.FileBrowserItem]:
+    async def select_items_async(self, url: str, filenames: typing.List[str] = list()) -> typing.List[omni.kit.widget.filebrowser.model.FileBrowserItem]:
         """
         
                 Asynchronously select one or more items in the content view.

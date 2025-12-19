@@ -3,11 +3,12 @@ import math as math
 import numpy as np
 import os as os
 import re as re
+import typing
 import warp as wp
 from warp.sim.model import Mesh
 from xml.etree import ElementTree as ET
 __all__: list[str] = ['ET', 'Mesh', 'math', 'np', 'os', 'parse_mjcf', 're', 'wp']
-def parse_mjcf(mjcf_filename, builder, xform = None, floating = False, base_joint: typing.Union[dict, str, NoneType] = None, density = 1000.0, stiffness = 100.0, damping = 10.0, armature = 0.0, armature_scale = 1.0, contact_ke = 10000.0, contact_kd = 1000.0, contact_kf = 100.0, contact_ka = 0.0, contact_mu = 0.25, contact_restitution = 0.5, contact_thickness = 0.0, limit_ke = 100.0, limit_kd = 10.0, joint_limit_lower = -1000000.0, joint_limit_upper = 1000000.0, scale = 1.0, hide_visuals = False, parse_visuals_as_colliders = False, parse_meshes = True, up_axis = 'Z', ignore_names = tuple(), ignore_classes = None, visual_classes = ('visual'), collider_classes = ('collision'), no_class_as_colliders = True, force_show_colliders = False, enable_self_collisions = False, ignore_inertial_definitions = True, ensure_nonstatic_links = True, static_link_mass = 0.01, collapse_fixed_joints = False, verbose = False):
+def parse_mjcf(mjcf_filename, builder, xform = None, floating = False, base_joint: dict | str | None = None, density = 1000.0, stiffness = 100.0, damping = 10.0, armature = 0.0, armature_scale = 1.0, contact_ke = 10000.0, contact_kd = 1000.0, contact_kf = 100.0, contact_ka = 0.0, contact_mu = 0.25, contact_restitution = 0.5, contact_thickness = 0.0, limit_ke = 100.0, limit_kd = 10.0, joint_limit_lower = -1000000.0, joint_limit_upper = 1000000.0, scale = 1.0, hide_visuals = False, parse_visuals_as_colliders = False, parse_meshes = True, up_axis = 'Z', ignore_names = tuple(), ignore_classes = None, visual_classes = ('visual'), collider_classes = ('collision'), no_class_as_colliders = True, force_show_colliders = False, enable_self_collisions = False, ignore_inertial_definitions = True, ensure_nonstatic_links = True, static_link_mass = 0.01, collapse_fixed_joints = False, verbose = False):
     """
     
         Parses MuJoCo XML (MJCF) file and adds the bodies and joints to the given ModelBuilder.

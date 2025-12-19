@@ -67,6 +67,6 @@ class SnapButtonGroup(omni.kit.widget.toolbar.widget_group.WidgetGroup):
                 Returns:
                     dict: A dictionary representing the style of the snap button.
         """
-ICON_FOLDER_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.manipulator.tool.snap-1.5.13+8131b85d/data/icons')
+ICON_FOLDER_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.manipulator.tool.snap-1.5.13+69cbf6ad/data/icons')
 SNAP_ENABLED_SETTING: str = '/app/viewport/snapEnabled'
 SNAP_TOOL_NAME: str = 'Snap'

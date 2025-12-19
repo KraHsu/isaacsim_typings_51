@@ -8,8 +8,8 @@ from pathlib import Path
 from pxr import Sdf
 from pxr import Usd
 import pxr.Usd
-from pxr import UsdShade
 import pxr.UsdShade
+from pxr import UsdShade
 from pxr import UsdUI
 from pxr import UsdUtils
 __all__: list = ['export', 'Export']

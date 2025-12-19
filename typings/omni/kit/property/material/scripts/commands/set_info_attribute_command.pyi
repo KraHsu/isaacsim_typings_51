@@ -5,8 +5,8 @@ from __future__ import annotations
 import omni as omni
 from omni.kit.property.material.scripts.widgets.usdshade.utils import remove_properties_and_connections
 from omni.usd.commands.usd_commands import ChangePropertyCommand
-import pxr.Sdf
 from pxr import Sdf
+import pxr.Sdf
 from pxr import Usd
 import typing
 from typing import Any

@@ -20,7 +20,7 @@ class IsaacCollection(omni.kit.window.filepicker.collections.collection_item.Col
         ...
     def create_child_item(self, name: str, path: str, is_folder: bool = True) -> typing.Optional[isaacsim.gui.content_browser.impl.isaac_collection.IsaacConnectionItem]:
         ...
-    def populate_children_async(self) -> typing.Any:
+    async def populate_children_async(self) -> typing.Any:
         ...
 class IsaacConnectionItem(omni.kit.widget.filebrowser.nucleus_model.NucleusItem):
     """
@@ -35,6 +35,6 @@ class IsaacConnectionItem(omni.kit.widget.filebrowser.nucleus_model.NucleusItem)
     """
     def __init__(self, name: str, path: str):
         ...
-CURRENT_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/exts/isaacsim.gui.content_browser/isaacsim/gui/content_browser/impl')
-ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/exts/isaacsim.gui.content_browser/icons')
+CURRENT_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/exts/isaacsim.gui.content_browser/isaacsim/gui/content_browser/impl')
+ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/exts/isaacsim.gui.content_browser/icons')
 SETTING_FOLDER: str = '/exts/isaacsim.gui.content_browser/folders'

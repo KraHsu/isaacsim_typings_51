@@ -67,7 +67,7 @@ class FileBrowserItem(omni.ui._ui.AbstractItem):
         
                 
         """
-    def get_custom_thumbnails_for_folder_async(self) -> dict:
+    async def get_custom_thumbnails_for_folder_async(self) -> dict:
         """
         
                 Return the thumbnail dictionary for this (folder) item.
@@ -107,7 +107,7 @@ class FileBrowserItem(omni.ui._ui.AbstractItem):
         
                 
         """
-    def on_populated_async(self, result = None, children: dict[str, FileBrowserItem] | None = None, callback: typing.Callable[[dict[str, FileBrowserItem]], None] | None = None):
+    async def on_populated_async(self, result = None, children: dict[str, FileBrowserItem] | None = None, callback: typing.Callable[[dict[str, FileBrowserItem]], None] | None = None):
         """
         
                 async callback after finish populating the item.
@@ -120,7 +120,7 @@ class FileBrowserItem(omni.ui._ui.AbstractItem):
         
                 
         """
-    def populate_async(self, callback_async: typing.Callable = None, timeout: float = 10.0) -> typing.Any:
+    async def populate_async(self, callback_async: typing.Callable = None, timeout: float = 10.0) -> typing.Any:
         """
         
                 Populate current item asynchronously if not already. Override this method to customize for specific
@@ -136,7 +136,7 @@ class FileBrowserItem(omni.ui._ui.AbstractItem):
         
                 
         """
-    def populate_children_async(self):
+    async def populate_children_async(self):
         ...
     def populate_with_callback(self, callback: typing.Callable, timeout: float = 10.0):
         """

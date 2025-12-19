@@ -16,8 +16,8 @@ import carb as carb
 import isaacsim.core.nodes.ogn.python.nodes.OgnIsaacCreateRenderProduct
 from omni.graph import core as og
 import omni.graph.core._impl.database
-from omni.graph.core import _omni_graph_core as _og
 import omni.graph.core._omni_graph_core
+from omni.graph.core import _omni_graph_core as _og
 from omni.graph.tools import ogn
 import sys as sys
 import traceback as traceback
@@ -44,7 +44,7 @@ class OgnIsaacCreateRenderProductDatabase(omni.graph.core._impl.database.Databas
         
     """
     class ValuesForInputs(omni.graph.core._impl.database.DynamicAttributeAccess):
-        LOCAL_PROPERTY_NAMES: typing.ClassVar[set] = {'_batchedReadValues', '_batchedReadAttributes', 'enabled', '_setting_locked', 'width', 'height', 'execIn'}
+        LOCAL_PROPERTY_NAMES: typing.ClassVar[set] = {'width', '_setting_locked', '_batchedReadAttributes', 'height', 'execIn', '_batchedReadValues', 'enabled'}
         cameraPrim = ...
         enabled = ...
         execIn = ...
@@ -61,7 +61,7 @@ class OgnIsaacCreateRenderProductDatabase(omni.graph.core._impl.database.Databas
         def _prefetch(self):
             ...
     class ValuesForOutputs(omni.graph.core._impl.database.DynamicAttributeAccess):
-        LOCAL_PROPERTY_NAMES: typing.ClassVar[set] = {'execOut', '_batchedWriteValues', 'renderProductPath'}
+        LOCAL_PROPERTY_NAMES: typing.ClassVar[set] = {'renderProductPath', 'execOut', '_batchedWriteValues'}
         execOut = ...
         renderProductPath = ...
         def __getattr__(self, item: str):
@@ -119,7 +119,7 @@ class OgnIsaacCreateRenderProductDatabase(omni.graph.core._impl.database.Databas
     GENERATOR_VERSION: typing.ClassVar[tuple] = (1, 79, 2)
     INTERFACE: typing.ClassVar[omni.graph.core._impl.database._AllAttributeDefinitions]  # value = <omni.graph.core._impl.database._AllAttributeDefinitions object>
     PER_NODE_DATA: typing.ClassVar[dict] = {}
-    TARGET_VERSION: typing.ClassVar[tuple] = (2, 184, 3)
+    TARGET_VERSION: typing.ClassVar[tuple] = (2, 184, 5)
     NODE_TYPE_CLASS = isaacsim.core.nodes.ogn.python.nodes.OgnIsaacCreateRenderProduct.OgnIsaacCreateRenderProduct
     @staticmethod
     def deregister():

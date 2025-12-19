@@ -118,7 +118,7 @@ class SimulationContext:
         ...
     def _init_stage(self, physics_dt: float | None = None, rendering_dt: float | None = None, stage_units_in_meters: float | None = None, physics_prim_path: str = '/physicsScene', sim_params: dict = None, set_defaults: bool = True, backend: str = 'numpy', device: str | None = None) -> Usd.Stage:
         ...
-    def _initialize_stage_async(self, physics_dt: float | None = None, rendering_dt: float | None = None, stage_units_in_meters: float | None = None, physics_prim_path: str = '/physicsScene', sim_params: dict = None, set_defaults: bool = True, device: str | None = None) -> Usd.Stage:
+    async def _initialize_stage_async(self, physics_dt: float | None = None, rendering_dt: float | None = None, stage_units_in_meters: float | None = None, physics_prim_path: str = '/physicsScene', sim_params: dict = None, set_defaults: bool = True, device: str | None = None) -> Usd.Stage:
         ...
     def _on_post_physics_ready(self, event):
         ...
@@ -356,7 +356,7 @@ class SimulationContext:
                     >>> simulation_context.initialize_physics()
                 
         """
-    def initialize_simulation_context_async(self) -> None:
+    async def initialize_simulation_context_async(self) -> None:
         """
         Initialize the simulation context
         
@@ -442,7 +442,7 @@ class SimulationContext:
                     >>> simulation_context.pause()
                 
         """
-    def pause_async(self) -> None:
+    async def pause_async(self) -> None:
         """
         Pause the physics simulation
         
@@ -492,7 +492,7 @@ class SimulationContext:
                     >>> simulation_context.play()
                 
         """
-    def play_async(self) -> None:
+    async def play_async(self) -> None:
         """
         Start playing simulation
         
@@ -584,7 +584,7 @@ class SimulationContext:
                     >>> simulation_context.render()
                 
         """
-    def render_async(self) -> None:
+    async def render_async(self) -> None:
         """
         Refresh the Isaac Sim app rendering components including UI elements, viewports and others
         
@@ -643,7 +643,7 @@ class SimulationContext:
                     >>> simulation_context.reset()
                 
         """
-    def reset_async(self, soft: bool = False) -> None:
+    async def reset_async(self, soft: bool = False) -> None:
         """
         Reset the physics simulation view (asynchronous version).
         
@@ -724,7 +724,7 @@ class SimulationContext:
                     True
                 
         """
-    def step(self, render: bool = True) -> None:
+    def step(self, render: bool = True, update_fabric: bool = False) -> None:
         """
         Steps the physics simulation while rendering or without.
         
@@ -737,6 +737,10 @@ class SimulationContext:
                     render (bool, optional): Set to False to only do a physics simulation without rendering. Note:
                                              app UI will be frozen (since its not rendering) in this case.
                                              Defaults to True.
+                    update_fabric (bool): Whether to force the update of the physics data to fabric when performing a physics-only
+                                          step (without rendering). This flag should be enabled when it is desired to read updated
+                                          data using the fabric interface after performing a physics-only step
+                                          (e.g., XFormPrim's world transform).
         
                 Raises:
                     Exception: if there is no stage currently opened
@@ -759,7 +763,7 @@ class SimulationContext:
                     >>> simulation_context.stop()
                 
         """
-    def stop_async(self) -> None:
+    async def stop_async(self) -> None:
         """
         Stop the physics simulation
         

@@ -25,8 +25,8 @@ from omni import ui
 from pxr import Sdf
 import pxr.Sdf
 from pxr import Tf
-from pxr import Usd
 import pxr.Usd
+from pxr import Usd
 from pxr import UsdGeom
 from pxr import UsdSkel
 import weakref as weakref

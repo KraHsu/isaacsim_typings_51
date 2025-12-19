@@ -4,8 +4,8 @@ import carb as carb
 import omni.kit.viewport.window.dragdrop.usd_prim_drop_delegate
 from omni.kit.viewport.window.dragdrop.usd_prim_drop_delegate import UsdShadeDropDelegate
 import os as os
-import pxr.Sdf
 from pxr import Sdf
+import pxr.Sdf
 from pxr import Usd
 import pxr.Usd
 from pxr import UsdGeom

@@ -116,7 +116,7 @@ class FilePickerWidget:
         """
         Initialize the view, runs after the view is ready.
         """
-    def _initial_navigation_async(self, current_directory: str, current_filename: str):
+    async def _initial_navigation_async(self, current_directory: str, current_filename: str):
         ...
     def _item_filter_handler(self, item: omni.kit.widget.filebrowser.model.FileBrowserItem) -> bool:
         """
@@ -207,7 +207,7 @@ class FilePickerWidget:
 DETAIL_WIDTH_INIT: str = '/exts/omni.kit.window.filepicker/detail_width_init'
 DETAIL_WIDTH_MAX: str = '/exts/omni.kit.window.filepicker/detail_width_max'
 DETAIL_WIDTH_MIN: str = '/exts/omni.kit.window.filepicker/detail_width_min'
-ICON_COMMON_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.window.filepicker-2.13.3+8131b85d/icons/common')
+ICON_COMMON_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.window.filepicker-2.13.4+69cbf6ad/icons/common')
 LAYOUT_SPLIT_PANES: int = 3
 LISTVIEW_PANE: int = 2
 SETTING_ROOT: str = '/exts/omni.kit.window.filepicker/'

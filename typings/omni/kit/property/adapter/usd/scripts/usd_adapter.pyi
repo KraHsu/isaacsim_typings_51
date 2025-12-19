@@ -6,8 +6,8 @@ from omni.kit.property.adapter.core.scripts.core_adapter import PrimAdapter
 from omni.kit.property.adapter.core.scripts.core_adapter import PropertyType
 from omni.kit.property.adapter.core.scripts.core_adapter import StageAdapter
 from omni.kit.property.adapter.usd.scripts.notice_wrapper import TfNoticeWrapper
-import pxr.Sdf
 from pxr import Sdf
+import pxr.Sdf
 from pxr import Usd
 import pxr.Usd
 import typing

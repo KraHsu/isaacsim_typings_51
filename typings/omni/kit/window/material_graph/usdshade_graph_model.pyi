@@ -15,8 +15,8 @@ from pathlib import Path
 from pxr import Sdf
 from pxr import Tf
 from pxr import Trace
-from pxr import Usd
 import pxr.Usd
+from pxr import Usd
 from pxr import UsdShade
 from pxr import UsdUI
 import tempfile as tempfile
@@ -214,5 +214,5 @@ def handle_exception(func):
         
     """
 ATTRIBUTE_EMBEDDED_ICON: str = 'ui:nodegraph:node:embeddedIcon'
-CURRENT_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.window.material_graph-1.8.23/omni/kit/window/material_graph')
-ICONS_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.window.material_graph-1.8.23/icons')
+CURRENT_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.window.material_graph-1.9.1/omni/kit/window/material_graph')
+ICONS_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.window.material_graph-1.9.1/icons')

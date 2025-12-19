@@ -86,9 +86,9 @@ class DomeLight(isaacsim.core.experimental.objects.impl.lights.light.Light):
                     [False  True]
                 
         """
-    def __init__(self, paths: str | list[str], *, radii: list | np.ndarray | wp.array | None = None, texture_files: str | list[str] | None = None, texture_formats: typing.Literal['automatic', 'latlong', 'mirroredBall', 'angular', 'cubeMapVerticalCross'] | list[typing.Literal['automatic', 'latlong', 'mirroredBall', 'angular', 'cubeMapVerticalCross']] | None = None, positions: list | np.ndarray | wp.array | None = None, translations: list | np.ndarray | wp.array | None = None, orientations: list | np.ndarray | wp.array | None = None, scales: list | np.ndarray | wp.array | None = None, reset_xform_op_properties: bool = False) -> None:
+    def __init__(self, paths: str | list[str], *, radii: float | list | np.ndarray | wp.array | None = None, texture_files: str | list[str] | None = None, texture_formats: typing.Literal['automatic', 'latlong', 'mirroredBall', 'angular', 'cubeMapVerticalCross'] | list[typing.Literal['automatic', 'latlong', 'mirroredBall', 'angular', 'cubeMapVerticalCross']] | None = None, positions: list | np.ndarray | wp.array | None = None, translations: list | np.ndarray | wp.array | None = None, orientations: list | np.ndarray | wp.array | None = None, scales: list | np.ndarray | wp.array | None = None, reset_xform_op_properties: bool = False) -> None:
         ...
-    def get_guide_radii(self, *, indices: list | np.ndarray | wp.array | None = None) -> wp.array:
+    def get_guide_radii(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> wp.array:
         """
         Get the guide radii (use to visualize the dome light) of the prims.
         
@@ -118,7 +118,7 @@ class DomeLight(isaacsim.core.experimental.objects.impl.lights.light.Light):
                     (2, 1)
                 
         """
-    def get_texture_files(self, *, indices: list | np.ndarray | wp.array | None = None) -> list[str]:
+    def get_texture_files(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> list[str]:
         """
         Get the color texture files (e.g.: High Dynamic Range (HDR) texture intended for Image Based Lighting (IBL)) of the prims.
         
@@ -145,7 +145,7 @@ class DomeLight(isaacsim.core.experimental.objects.impl.lights.light.Light):
                     [None, '/local/path/to/texture_1', None]
                 
         """
-    def get_texture_formats(self, *, indices: list | np.ndarray | wp.array | None = None) -> list[typing.Literal['automatic', 'latlong', 'mirroredBall', 'angular', 'cubeMapVerticalCross']]:
+    def get_texture_formats(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> list[typing.Literal['automatic', 'latlong', 'mirroredBall', 'angular', 'cubeMapVerticalCross']]:
         """
         Get the texture formats (parameterization of the color map file) of the prims.
         
@@ -169,7 +169,7 @@ class DomeLight(isaacsim.core.experimental.objects.impl.lights.light.Light):
                     ['automatic', 'automatic', 'automatic']
                 
         """
-    def set_guide_radii(self, radii: list | np.ndarray | wp.array, *, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def set_guide_radii(self, radii: float | list | np.ndarray | wp.array, *, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Set the guide radii (use to visualize the dome light) of the prims.
         
@@ -194,7 +194,7 @@ class DomeLight(isaacsim.core.experimental.objects.impl.lights.light.Light):
                     >>> prims.set_guide_radii(radii=[0.2], indices=[1])
                 
         """
-    def set_texture_files(self, texture_files: str | list[str], *, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def set_texture_files(self, texture_files: str | list[str], *, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Set the color texture files (e.g.: High Dynamic Range (HDR) texture intended for Image Based Lighting (IBL)) of the prims.
         
@@ -220,7 +220,7 @@ class DomeLight(isaacsim.core.experimental.objects.impl.lights.light.Light):
                     ... ])
                 
         """
-    def set_texture_formats(self, texture_formats: typing.Literal['automatic', 'latlong', 'mirroredBall', 'angular', 'cubeMapVerticalCross'] | list[typing.Literal['automatic', 'latlong', 'mirroredBall', 'angular', 'cubeMapVerticalCross']], *, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def set_texture_formats(self, texture_formats: typing.Literal['automatic', 'latlong', 'mirroredBall', 'angular', 'cubeMapVerticalCross'] | list[typing.Literal['automatic', 'latlong', 'mirroredBall', 'angular', 'cubeMapVerticalCross']], *, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Set the texture formats (parameterization of the color map file) of the prims.
         

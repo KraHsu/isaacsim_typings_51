@@ -16,8 +16,8 @@ import isaacsim.robot.wheeled_robots.ogn.python.nodes.OgnStanleyControlPID
 import numpy as numpy
 from omni.graph import core as og
 import omni.graph.core._impl.database
-from omni.graph.core import _omni_graph_core as _og
 import omni.graph.core._omni_graph_core
+from omni.graph.core import _omni_graph_core as _og
 from omni.graph.tools import ogn
 import sys as sys
 import traceback as traceback
@@ -53,7 +53,7 @@ class OgnStanleyControlPIDDatabase(omni.graph.core._impl.database.Database):
         
     """
     class ValuesForInputs(omni.graph.core._impl.database.DynamicAttributeAccess):
-        LOCAL_PROPERTY_NAMES: typing.ClassVar[set] = {'targetChanged', 'gains', 'target', 'currentPosition', '_batchedReadValues', 'wheelBase', 'currentOrientation', 'execIn', 'thresholds', '_batchedReadAttributes', '_setting_locked', 'currentSpeed', 'maxVelocity', 'step', 'drawPath'}
+        LOCAL_PROPERTY_NAMES: typing.ClassVar[set] = {'currentSpeed', 'thresholds', 'target', 'targetChanged', '_batchedReadAttributes', 'gains', 'currentOrientation', 'drawPath', 'wheelBase', 'step', '_setting_locked', 'currentPosition', 'maxVelocity', 'execIn', '_batchedReadValues'}
         currentOrientation = ...
         currentPosition = ...
         currentSpeed = ...
@@ -79,7 +79,7 @@ class OgnStanleyControlPIDDatabase(omni.graph.core._impl.database.Database):
         def _prefetch(self):
             ...
     class ValuesForOutputs(omni.graph.core._impl.database.DynamicAttributeAccess):
-        LOCAL_PROPERTY_NAMES: typing.ClassVar[set] = {'execOut', 'angularVelocity', 'linearVelocity', '_batchedWriteValues'}
+        LOCAL_PROPERTY_NAMES: typing.ClassVar[set] = {'linearVelocity', 'angularVelocity', 'execOut', '_batchedWriteValues'}
         angularVelocity = ...
         execOut = ...
         linearVelocity = ...
@@ -138,7 +138,7 @@ class OgnStanleyControlPIDDatabase(omni.graph.core._impl.database.Database):
     GENERATOR_VERSION: typing.ClassVar[tuple] = (1, 79, 2)
     INTERFACE: typing.ClassVar[omni.graph.core._impl.database._AllAttributeDefinitions]  # value = <omni.graph.core._impl.database._AllAttributeDefinitions object>
     PER_NODE_DATA: typing.ClassVar[dict] = {}
-    TARGET_VERSION: typing.ClassVar[tuple] = (2, 184, 3)
+    TARGET_VERSION: typing.ClassVar[tuple] = (2, 184, 5)
     NODE_TYPE_CLASS = isaacsim.robot.wheeled_robots.ogn.python.nodes.OgnStanleyControlPID.OgnStanleyControlPID
     @staticmethod
     def deregister():

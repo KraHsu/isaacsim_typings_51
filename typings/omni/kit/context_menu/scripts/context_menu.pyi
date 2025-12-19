@@ -24,8 +24,8 @@ from pxr import Gf
 from pxr import Kind
 from pxr import Sdf
 import pxr.Sdf
-from pxr import Tf
 import pxr.Tf
+from pxr import Tf
 from pxr import Trace
 from pxr import Usd
 from pxr import UsdGeom
@@ -249,7 +249,7 @@ class ContextMenuExtension(omni.ext._extensions.IExt):
                 Builds "Create" context sub-menu items
                 
         """
-    def can_assign_material_async(self, objects: dict, menu_item: omni.ui._ui.Widget):
+    async def can_assign_material_async(self, objects: dict, menu_item: omni.ui._ui.Widget):
         """
         
                 async show function. The `menu_item` is created but not visible, if this item is shown then `menu_item.visible = True`
@@ -700,5 +700,5 @@ def post_notification(message: str, info: bool = False, duration: int = 3):
         
     """
 SETTING_HIDE_CREATE_MENU: str = '/exts/omni.kit.context_menu/hideCreateMenu'
-TEST_DATA_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.context_menu-1.8.6+8131b85d/data/tests')
+TEST_DATA_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.context_menu-1.8.6+69cbf6ad/data/tests')
 _extension_instance: ContextMenuExtension  # value = <omni.kit.context_menu.scripts.context_menu.ContextMenuExtension object>

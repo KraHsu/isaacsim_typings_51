@@ -61,6 +61,19 @@ class GripperView(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim):
                     Exception: If a value in indices is larger then the number of encapsulated prims in the view.
                 
         """
+    def get_gripped_objects(self, indices: list | np.ndarray | wp.array | None = None) -> list[str]:
+        """
+        Get the gripped objects for the surface grippers.
+        
+                Args:
+                    indices: Specific surface gripper to update. Shape (M,). Where M <= size of the encapsulated prims in the view.
+                             Defaults to None (i.e: all prims in the view).
+        
+                Returns:
+                    list[str]: List of gripped object paths for each gripper. Shape (M,).
+        
+                
+        """
     def get_surface_gripper_properties(self, indices: list | np.ndarray | wp.array | None = None) -> tuple[list[float], list[float], list[float], list[float]]:
         """
         Get the properties for the surface grippers.

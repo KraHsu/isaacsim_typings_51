@@ -16,5 +16,5 @@ def copy_property(property: pxr.Usd.Object, stage_to: pxr.Usd.Stage, context_nam
     """
     Copies property to the given stage
     """
-CURRENT_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.widget.material_preview-1.0.16/omni/kit/widget/material_preview')
-DATA_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.widget.material_preview-1.0.16/data')
+CURRENT_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.widget.material_preview-1.0.16/omni/kit/widget/material_preview')
+DATA_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.widget.material_preview-1.0.16/data')

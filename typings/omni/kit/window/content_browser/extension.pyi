@@ -30,7 +30,7 @@ class ContentBrowser(omni.kit.menu.utils.extension_window_helper.MenuHelperExten
         """
     def _destroy(self):
         ...
-    def _destroy_window_async(self):
+    async def _destroy_window_async(self):
         ...
     def _is_visible(self) -> bool:
         ...
@@ -270,7 +270,7 @@ class ContentBrowser(omni.kit.menu.utils.extension_window_helper.MenuHelperExten
         
                 
         """
-    def navigate_to_async(self, url: str):
+    async def navigate_to_async(self, url: str):
         """
         
                 Asynchronously navigates to the given url, expanding all parent directories along the path.
@@ -291,7 +291,7 @@ class ContentBrowser(omni.kit.menu.utils.extension_window_helper.MenuHelperExten
                 Args:
                     collection_id (str): Identifier of the collection to remove.
         """
-    def select_items_async(self, url: str, filenames: typing.List[str] = list()) -> typing.List[omni.kit.widget.filebrowser.model.FileBrowserItem]:
+    async def select_items_async(self, url: str, filenames: typing.List[str] = list()) -> typing.List[omni.kit.widget.filebrowser.model.FileBrowserItem]:
         """
         
                 Asynchronously selects display items by their names.

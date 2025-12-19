@@ -31,7 +31,7 @@ class Control:
         should generally be created using the :func:`Model.control()` function.
         
     """
-    def __init__(self, model: Model = None):
+    def __init__(self, model: Model | None = None):
         ...
     def clear(self) -> None:
         """
@@ -301,7 +301,8 @@ class Model:
             joint_dof_count (int): Total number of velocity degrees of freedom of all joints in the system
             joint_coord_count (int): Total number of position degrees of freedom of all joints in the system
     
-            particle_coloring (list of array): The coloring of all the particles, used for VBD's Gauss-Seidel iteration.
+            particle_color_groups (list of array): The coloring of all the particles, used for VBD's Gauss-Seidel iteration. Each array contains indices of particles sharing the same color.
+            particle_colors (array): Contains the color assignment for every particle
     
             device (wp.Device): Device on which the Model was allocated
     
@@ -435,9 +436,9 @@ class ModelBuilder:
     default_tri_lift: typing.ClassVar[float] = 0.0
     def __init__(self, up_vector = (0.0, 1.0, 0.0), gravity = -9.80665):
         ...
-    def _add_shape(self, body, pos, rot, type, scale, src = None, density = None, ke = None, kd = None, kf = None, ka = None, mu = None, restitution = None, thickness = None, is_solid = True, collision_group = -1, collision_filter_parent = True, has_ground_collision = True, has_shape_collision = True, is_visible = True):
+    def _add_shape(self, body, pos, rot, type, scale, src = None, density = None, ke = None, kd = None, kf = None, ka = None, mu = None, restitution = None, thickness = None, is_solid = True, collision_group = -1, collision_filter_parent = True, has_ground_collision = True, has_shape_collision = True, is_visible: bool = True) -> int:
         ...
-    def _create_ground_plane(self):
+    def _create_ground_plane(self) -> None:
         ...
     def _shape_radius(self, type, scale, src):
         """
@@ -449,7 +450,7 @@ class ModelBuilder:
         ...
     def add_articulation(self):
         ...
-    def add_body(self, origin: Transform | None = None, armature: float = 0.0, com: Vec3 | None = None, I_m: Mat33 | None = None, m: float = 0.0, name: str = None) -> int:
+    def add_body(self, origin: Transform | None = None, armature: float = 0.0, com: Vec3 | None = None, I_m: Mat33 | None = None, m: float = 0.0, name: str | None = None) -> int:
         """
         Adds a rigid body to the model.
         
@@ -469,7 +470,7 @@ class ModelBuilder:
         
                 
         """
-    def add_builder(self, builder, xform = None, update_num_env_count = True, separate_collision_group = True):
+    def add_builder(self, builder: ModelBuilder, xform: Transform | None = None, update_num_env_count: bool = True, separate_collision_group: bool = True):
         """
         Copies the data from `builder`, another `ModelBuilder` to this `ModelBuilder`.
         
@@ -480,7 +481,7 @@ class ModelBuilder:
                     separate_collision_group (bool): if True, the shapes from the articulations in `builder` will all be put into a single new collision group, otherwise, only the shapes in collision group > -1 will be moved to a new group.
                 
         """
-    def add_cloth_grid(self, pos: Vec3, rot: Quat, vel: Vec3, dim_x: int, dim_y: int, cell_x: float, cell_y: float, mass: float, reverse_winding: bool = False, fix_left: bool = False, fix_right: bool = False, fix_top: bool = False, fix_bottom: bool = False, tri_ke: float = None, tri_ka: float = None, tri_kd: float = None, tri_drag: float = None, tri_lift: float = None, edge_ke: float = None, edge_kd: float = None, add_springs: bool = False, spring_ke: float = None, spring_kd: float = None, particle_radius: float = None):
+    def add_cloth_grid(self, pos: Vec3, rot: Quat, vel: Vec3, dim_x: int, dim_y: int, cell_x: float, cell_y: float, mass: float, reverse_winding: bool = False, fix_left: bool = False, fix_right: bool = False, fix_top: bool = False, fix_bottom: bool = False, tri_ke: float | None = None, tri_ka: float | None = None, tri_kd: float | None = None, tri_drag: float | None = None, tri_lift: float | None = None, edge_ke: float | None = None, edge_kd: float | None = None, add_springs: bool = False, spring_ke: float | None = None, spring_kd: float | None = None, particle_radius: float | None = None) -> None:
         """
         Helper to create a regular planar cloth grid
         
@@ -503,7 +504,7 @@ class ModelBuilder:
                     fix_bottom: Make the bottom-most edge of particles kinematic
                 
         """
-    def add_cloth_mesh(self, pos: Vec3, rot: Quat, scale: float, vel: Vec3, vertices: list[Vec3], indices: list[int], density: float, edge_callback = None, face_callback = None, tri_ke: float = None, tri_ka: float = None, tri_kd: float = None, tri_drag: float = None, tri_lift: float = None, edge_ke: float = None, edge_kd: float = None, add_springs: bool = False, spring_ke: float = None, spring_kd: float = None, particle_radius: float = None):
+    def add_cloth_mesh(self, pos: Vec3, rot: Quat, scale: float, vel: Vec3, vertices: list[Vec3], indices: list[int], density: float, edge_callback = None, face_callback = None, tri_ke: float | None = None, tri_ka: float | None = None, tri_kd: float | None = None, tri_drag: float | None = None, tri_lift: float | None = None, edge_ke: float | None = None, edge_kd: float | None = None, add_springs: bool = False, spring_ke: float | None = None, spring_kd: float | None = None, particle_radius: float | None = None) -> None:
         """
         Helper to create a cloth model from a regular triangle mesh
         
@@ -525,7 +526,7 @@ class ModelBuilder:
                     The mesh should be two manifold.
                 
         """
-    def add_edge(self, i: int, j: int, k: int, l: int, rest: float = None, edge_ke: float = None, edge_kd: float = None):
+    def add_edge(self, i: int, j: int, k: int, l: int, rest: float | None = None, edge_ke: float | None = None, edge_kd: float | None = None) -> None:
         """
         Adds a bending edge element between four particles in the system.
         
@@ -547,7 +548,7 @@ class ModelBuilder:
         
                 
         """
-    def add_edges(self, i, j, k, l, rest: list[float] | None = None, edge_ke: list[float] | None = None, edge_kd: list[float] | None = None):
+    def add_edges(self, i, j, k, l, rest: list[float] | None = None, edge_ke: list[float] | None = None, edge_kd: list[float] | None = None) -> None:
         """
         Adds bending edge elements between groups of four particles in the system.
         
@@ -569,7 +570,7 @@ class ModelBuilder:
         
                 
         """
-    def add_joint(self, joint_type: wp.constant, parent: int, child: int, linear_axes: list[JointAxis] | None = None, angular_axes: list[JointAxis] | None = None, name: str = None, parent_xform: wp.transform | None = None, child_xform: wp.transform | None = None, linear_compliance: float = 0.0, angular_compliance: float = 0.0, armature: float = 0.01, collision_filter_parent: bool = True, enabled: bool = True) -> int:
+    def add_joint(self, joint_type: wp.constant, parent: int, child: int, linear_axes: list[JointAxis] | None = None, angular_axes: list[JointAxis] | None = None, name: str | None = None, parent_xform: wp.transform | None = None, child_xform: wp.transform | None = None, linear_compliance: float = 0.0, angular_compliance: float = 0.0, armature: float = 0.01, collision_filter_parent: bool = True, enabled: bool = True) -> int:
         """
         
                 Generic method to add any type of joint to this ModelBuilder.
@@ -593,7 +594,7 @@ class ModelBuilder:
                     The index of the added joint
                 
         """
-    def add_joint_ball(self, parent: int, child: int, parent_xform: wp.transform | None = None, child_xform: wp.transform | None = None, linear_compliance: float = 0.0, angular_compliance: float = 0.0, armature: float = 0.01, name: str = None, collision_filter_parent: bool = True, enabled: bool = True) -> int:
+    def add_joint_ball(self, parent: int, child: int, parent_xform: wp.transform | None = None, child_xform: wp.transform | None = None, linear_compliance: float = 0.0, angular_compliance: float = 0.0, armature: float = 0.01, name: str | None = None, collision_filter_parent: bool = True, enabled: bool = True) -> int:
         """
         Adds a ball (spherical) joint to the model. Its position is defined by a 4D quaternion (xyzw) and its velocity is a 3D vector.
         
@@ -614,7 +615,7 @@ class ModelBuilder:
         
                 
         """
-    def add_joint_compound(self, parent: int, child: int, axis_0: JointAxis, axis_1: JointAxis, axis_2: JointAxis, parent_xform: wp.transform | None = None, child_xform: wp.transform | None = None, linear_compliance: float = 0.0, angular_compliance: float = 0.0, armature: float = 0.01, name: str = None, collision_filter_parent: bool = True, enabled: bool = True) -> int:
+    def add_joint_compound(self, parent: int, child: int, axis_0: JointAxis, axis_1: JointAxis, axis_2: JointAxis, parent_xform: wp.transform | None = None, child_xform: wp.transform | None = None, linear_compliance: float = 0.0, angular_compliance: float = 0.0, armature: float = 0.01, name: str | None = None, collision_filter_parent: bool = True, enabled: bool = True) -> int:
         """
         Adds a compound joint to the model, which has 3 degrees of freedom, one for each axis.
                 Similar to the ball joint (see :meth:`add_ball_joint`), the compound joint allows bodies to move in a 3D rotation relative to each other,
@@ -641,7 +642,7 @@ class ModelBuilder:
         
                 
         """
-    def add_joint_d6(self, parent: int, child: int, linear_axes: list[JointAxis] | None = None, angular_axes: list[JointAxis] | None = None, name: str = None, parent_xform: wp.transform | None = None, child_xform: wp.transform | None = None, linear_compliance: float = 0.0, angular_compliance: float = 0.0, armature: float = 0.01, collision_filter_parent: bool = True, enabled: bool = True):
+    def add_joint_d6(self, parent: int, child: int, linear_axes: list[JointAxis] | None = None, angular_axes: list[JointAxis] | None = None, name: str | None = None, parent_xform: wp.transform | None = None, child_xform: wp.transform | None = None, linear_compliance: float = 0.0, angular_compliance: float = 0.0, armature: float = 0.01, collision_filter_parent: bool = True, enabled: bool = True):
         """
         Adds a generic joint with custom linear and angular axes. The number of axes determines the number of degrees of freedom of the joint.
         
@@ -687,7 +688,7 @@ class ModelBuilder:
         
                 
         """
-    def add_joint_fixed(self, parent: int, child: int, parent_xform: wp.transform | None = None, child_xform: wp.transform | None = None, linear_compliance: float = 0.0, angular_compliance: float = 0.0, armature: float = 0.01, name: str = None, collision_filter_parent: bool = True, enabled: bool = True) -> int:
+    def add_joint_fixed(self, parent: int, child: int, parent_xform: wp.transform | None = None, child_xform: wp.transform | None = None, linear_compliance: float = 0.0, angular_compliance: float = 0.0, armature: float = 0.01, name: str | None = None, collision_filter_parent: bool = True, enabled: bool = True) -> int:
         """
         Adds a fixed (static) joint to the model. It has no degrees of freedom.
                 See :meth:`collapse_fixed_joints` for a helper function that removes these fixed joints and merges the connecting bodies to simplify the model and improve stability.
@@ -709,7 +710,7 @@ class ModelBuilder:
         
                 
         """
-    def add_joint_free(self, child: int, parent_xform: wp.transform | None = None, child_xform: wp.transform | None = None, armature: float = 0.0, parent: int = -1, name: str = None, collision_filter_parent: bool = True, enabled: bool = True) -> int:
+    def add_joint_free(self, child: int, parent_xform: wp.transform | None = None, child_xform: wp.transform | None = None, armature: float = 0.0, parent: int = -1, name: str | None = None, collision_filter_parent: bool = True, enabled: bool = True) -> int:
         """
         Adds a free joint to the model.
                 It has 7 positional degrees of freedom (first 3 linear and then 4 angular dimensions for the orientation quaternion in `xyzw` notation) and 6 velocity degrees of freedom (first 3 angular and then 3 linear velocity dimensions).
@@ -729,7 +730,7 @@ class ModelBuilder:
         
                 
         """
-    def add_joint_prismatic(self, parent: int, child: int, parent_xform: wp.transform | None = None, child_xform: wp.transform | None = None, axis: Vec3 = (1.0, 0.0, 0.0), target: float = None, target_ke: float = 0.0, target_kd: float = 0.0, mode: int = 0, limit_lower: float = -10000.0, limit_upper: float = 10000.0, limit_ke: float = None, limit_kd: float = None, linear_compliance: float = 0.0, angular_compliance: float = 0.0, armature: float = 0.01, name: str = None, collision_filter_parent: bool = True, enabled: bool = True) -> int:
+    def add_joint_prismatic(self, parent: int, child: int, parent_xform: wp.transform | None = None, child_xform: wp.transform | None = None, axis: Vec3 = (1.0, 0.0, 0.0), target: float | None = None, target_ke: float = 0.0, target_kd: float = 0.0, mode: int = 0, limit_lower: float = -10000.0, limit_upper: float = 10000.0, limit_ke: float | None = None, limit_kd: float | None = None, linear_compliance: float = 0.0, angular_compliance: float = 0.0, armature: float = 0.01, name: str | None = None, collision_filter_parent: bool = True, enabled: bool = True) -> int:
         """
         Adds a prismatic (sliding) joint to the model. It has one degree of freedom.
         
@@ -758,7 +759,7 @@ class ModelBuilder:
         
                 
         """
-    def add_joint_revolute(self, parent: int, child: int, parent_xform: wp.transform | None = None, child_xform: wp.transform | None = None, axis: Vec3 = (1.0, 0.0, 0.0), target: float = None, target_ke: float = 0.0, target_kd: float = 0.0, mode: int = 0, limit_lower: float = -6.283185307179586, limit_upper: float = 6.283185307179586, limit_ke: float = None, limit_kd: float = None, linear_compliance: float = 0.0, angular_compliance: float = 0.0, armature: float = 0.01, name: str = None, collision_filter_parent: bool = True, enabled: bool = True) -> int:
+    def add_joint_revolute(self, parent: int, child: int, parent_xform: wp.transform | None = None, child_xform: wp.transform | None = None, axis: Vec3 = (1.0, 0.0, 0.0), target: float | None = None, target_ke: float = 0.0, target_kd: float = 0.0, mode: int = 0, limit_lower: float = -6.283185307179586, limit_upper: float = 6.283185307179586, limit_ke: float | None = None, limit_kd: float | None = None, linear_compliance: float = 0.0, angular_compliance: float = 0.0, armature: float = 0.01, name: str | None = None, collision_filter_parent: bool = True, enabled: bool = True) -> int:
         """
         Adds a revolute (hinge) joint to the model. It has one degree of freedom.
         
@@ -787,7 +788,7 @@ class ModelBuilder:
         
                 
         """
-    def add_joint_universal(self, parent: int, child: int, axis_0: JointAxis, axis_1: JointAxis, parent_xform: wp.transform | None = None, child_xform: wp.transform | None = None, linear_compliance: float = 0.0, angular_compliance: float = 0.0, armature: float = 0.01, name: str = None, collision_filter_parent: bool = True, enabled: bool = True) -> int:
+    def add_joint_universal(self, parent: int, child: int, axis_0: JointAxis, axis_1: JointAxis, parent_xform: wp.transform | None = None, child_xform: wp.transform | None = None, linear_compliance: float = 0.0, angular_compliance: float = 0.0, armature: float = 0.01, name: str | None = None, collision_filter_parent: bool = True, enabled: bool = True) -> int:
         """
         Adds a universal joint to the model. U-joints have two degrees of freedom, one for each axis.
         
@@ -829,7 +830,7 @@ class ModelBuilder:
         
                 
         """
-    def add_particle(self, pos: Vec3, vel: Vec3, mass: float, radius: float = None, flags: wp.uint32 = ...) -> int:
+    def add_particle(self, pos: Vec3, vel: Vec3, mass: float, radius: float | None = None, flags: wp.uint32 = ...) -> int:
         """
         Adds a single particle to the model
         
@@ -847,11 +848,11 @@ class ModelBuilder:
                     The index of the particle in the system
                 
         """
-    def add_particle_grid(self, pos: Vec3, rot: Quat, vel: Vec3, dim_x: int, dim_y: int, dim_z: int, cell_x: float, cell_y: float, cell_z: float, mass: float, jitter: float, radius_mean: float = None, radius_std: float = 0.0):
+    def add_particle_grid(self, pos: Vec3, rot: Quat, vel: Vec3, dim_x: int, dim_y: int, dim_z: int, cell_x: float, cell_y: float, cell_z: float, mass: float, jitter: float, radius_mean: float | None = None, radius_std: float = 0.0) -> None:
         ...
-    def add_shape_box(self, body: int, pos: Vec3 = (0.0, 0.0, 0.0), rot: Quat = (0.0, 0.0, 0.0, 1.0), hx: float = 0.5, hy: float = 0.5, hz: float = 0.5, density: float = None, ke: float = None, kd: float = None, kf: float = None, ka: float = None, mu: float = None, restitution: float = None, is_solid: bool = True, thickness: float = None, has_ground_collision: bool = True, has_shape_collision: bool = True, collision_group: int = -1, is_visible: bool = True):
+    def add_shape_box(self, body: int, pos: Vec3 | tuple[float, float, float] = (0.0, 0.0, 0.0), rot: Quat | tuple[float, float, float, float] = (0.0, 0.0, 0.0, 1.0), hx: float = 0.5, hy: float = 0.5, hz: float = 0.5, density: float | None = None, ke: float | None = None, kd: float | None = None, kf: float | None = None, ka: float | None = None, mu: float | None = None, restitution: float | None = None, is_solid: bool = True, thickness: float | None = None, has_ground_collision: bool = True, has_shape_collision: bool = True, collision_group: int = -1, is_visible: bool = True) -> int:
         """
-        Adds a box collision shape to a body.
+        Add a box collision shape to a body.
         
                 Args:
                     body: The index of the parent body this shape belongs to (use -1 for static shapes)
@@ -876,12 +877,11 @@ class ModelBuilder:
         
                 Returns:
                     The index of the added shape
-        
                 
         """
-    def add_shape_capsule(self, body: int, pos: Vec3 = (0.0, 0.0, 0.0), rot: Quat = (0.0, 0.0, 0.0, 1.0), radius: float = 1.0, half_height: float = 0.5, up_axis: int = 1, density: float = None, ke: float = None, kd: float = None, kf: float = None, ka: float = None, mu: float = None, restitution: float = None, is_solid: bool = True, thickness: float = None, has_ground_collision: bool = True, has_shape_collision: bool = True, collision_group: int = -1, is_visible: bool = True):
+    def add_shape_capsule(self, body: int, pos: Vec3 | tuple[float, float, float] = (0.0, 0.0, 0.0), rot: Quat | tuple[float, float, float, float] = (0.0, 0.0, 0.0, 1.0), radius: float = 1.0, half_height: float = 0.5, up_axis: int = 1, density: float | None = None, ke: float | None = None, kd: float | None = None, kf: float | None = None, ka: float | None = None, mu: float | None = None, restitution: float | None = None, is_solid: bool = True, thickness: float | None = None, has_ground_collision: bool = True, has_shape_collision: bool = True, collision_group: int = -1, is_visible: bool = True) -> int:
         """
-        Adds a capsule collision shape to a body.
+        Add a capsule collision shape to a body.
         
                 Args:
                     body: The index of the parent body this shape belongs to (use -1 for static shapes)
@@ -909,9 +909,9 @@ class ModelBuilder:
         
                 
         """
-    def add_shape_cone(self, body: int, pos: Vec3 = (0.0, 0.0, 0.0), rot: Quat = (0.0, 0.0, 0.0, 1.0), radius: float = 1.0, half_height: float = 0.5, up_axis: int = 1, density: float = None, ke: float = None, kd: float = None, kf: float = None, ka: float = None, mu: float = None, restitution: float = None, is_solid: bool = True, thickness: float = None, has_ground_collision: bool = True, has_shape_collision: bool = True, collision_group: int = -1, is_visible: bool = True):
+    def add_shape_cone(self, body: int, pos: Vec3 | tuple[float, float, float] = (0.0, 0.0, 0.0), rot: Quat | tuple[float, float, float, float] = (0.0, 0.0, 0.0, 1.0), radius: float = 1.0, half_height: float = 0.5, up_axis: int = 1, density: float | None = None, ke: float | None = None, kd: float | None = None, kf: float | None = None, ka: float | None = None, mu: float | None = None, restitution: float | None = None, is_solid: bool = True, thickness: float | None = None, has_ground_collision: bool = True, has_shape_collision: bool = True, collision_group: int = -1, is_visible: bool = True) -> int:
         """
-        Adds a cone collision shape to a body.
+        Add a cone collision shape to a body.
         
                 Args:
                     body: The index of the parent body this shape belongs to (use -1 for static shapes)
@@ -942,9 +942,9 @@ class ModelBuilder:
         
                 
         """
-    def add_shape_cylinder(self, body: int, pos: Vec3 = (0.0, 0.0, 0.0), rot: Quat = (0.0, 0.0, 0.0, 1.0), radius: float = 1.0, half_height: float = 0.5, up_axis: int = 1, density: float = None, ke: float = None, kd: float = None, kf: float = None, ka: float = None, mu: float = None, restitution: float = None, is_solid: bool = True, thickness: float = None, has_ground_collision: bool = True, has_shape_collision: bool = True, collision_group: int = -1, is_visible: bool = True):
+    def add_shape_cylinder(self, body: int, pos: Vec3 | tuple[float, float, float] = (0.0, 0.0, 0.0), rot: Quat | tuple[float, float, float, float] = (0.0, 0.0, 0.0, 1.0), radius: float = 1.0, half_height: float = 0.5, up_axis: int = 1, density: float | None = None, ke: float | None = None, kd: float | None = None, kf: float | None = None, ka: float | None = None, mu: float | None = None, restitution: float | None = None, is_solid: bool = True, thickness: float | None = None, has_ground_collision: bool = True, has_shape_collision: bool = True, collision_group: int = -1, is_visible: bool = True) -> int:
         """
-        Adds a cylinder collision shape to a body.
+        Add a cylinder collision shape to a body.
         
                 Args:
                     body: The index of the parent body this shape belongs to (use -1 for static shapes)
@@ -975,9 +975,9 @@ class ModelBuilder:
         
                 
         """
-    def add_shape_mesh(self, body: int, pos: Vec3 | None = None, rot: Quat | None = None, mesh: Mesh | None = None, scale: Vec3 | None = None, density: float = None, ke: float = None, kd: float = None, kf: float = None, ka: float = None, mu: float = None, restitution: float = None, is_solid: bool = True, thickness: float = None, has_ground_collision: bool = True, has_shape_collision: bool = True, collision_group: int = -1, is_visible: bool = True):
+    def add_shape_mesh(self, body: int, pos: Vec3 | None = None, rot: Quat | None = None, mesh: Mesh | None = None, scale: Vec3 | None = None, density: float | None = None, ke: float | None = None, kd: float | None = None, kf: float | None = None, ka: float | None = None, mu: float | None = None, restitution: float | None = None, is_solid: bool = True, thickness: float | None = None, has_ground_collision: bool = True, has_shape_collision: bool = True, collision_group: int = -1, is_visible: bool = True) -> int:
         """
-        Adds a triangle mesh collision shape to a body.
+        Add a triangle mesh collision shape to a body.
         
                 Args:
                     body: The index of the parent body this shape belongs to (use -1 for static shapes)
@@ -1006,12 +1006,12 @@ class ModelBuilder:
         
                 
         """
-    def add_shape_plane(self, plane: Vec4 = (0.0, 1.0, 0.0, 0.0), pos: Vec3 = None, rot: Quat = None, width: float = 10.0, length: float = 10.0, body: int = -1, ke: float = None, kd: float = None, kf: float = None, ka: float = None, mu: float = None, restitution: float = None, thickness: float = None, has_ground_collision: bool = False, has_shape_collision: bool = True, is_visible: bool = True, collision_group: int = -1):
+    def add_shape_plane(self, plane: Vec4 | tuple[float, float, float, float] = (0.0, 1.0, 0.0, 0.0), pos: Vec3 | None = None, rot: Quat | None = None, width: float = 10.0, length: float = 10.0, body: int = -1, ke: float | None = None, kd: float | None = None, kf: float | None = None, ka: float | None = None, mu: float | None = None, restitution: float | None = None, thickness: float | None = None, has_ground_collision: bool = False, has_shape_collision: bool = True, is_visible: bool = True, collision_group: int = -1) -> int:
         """
+        Add a plane collision shape.
         
-                Adds a plane collision shape.
-                If pos and rot are defined, the plane is assumed to have its normal as (0, 1, 0).
-                Otherwise, the plane equation defined through the `plane` argument is used.
+                If ``pos`` and ``rot`` are defined, the plane is assumed to have its normal as (0, 1, 0).
+                Otherwise, the plane equation defined through the ``plane`` argument is used.
         
                 Args:
                     plane: The plane equation in form a*x + b*y + c*z + d = 0
@@ -1037,9 +1037,9 @@ class ModelBuilder:
         
                 
         """
-    def add_shape_sdf(self, body: int, pos: Vec3 = (0.0, 0.0, 0.0), rot: Quat = (0.0, 0.0, 0.0, 1.0), sdf: SDF = None, scale: Vec3 = (1.0, 1.0, 1.0), density: float = None, ke: float = None, kd: float = None, kf: float = None, ka: float = None, mu: float = None, restitution: float = None, is_solid: bool = True, thickness: float = None, has_ground_collision: bool = True, has_shape_collision: bool = True, collision_group: int = -1, is_visible: bool = True):
+    def add_shape_sdf(self, body: int, pos: Vec3 | tuple[float, float, float] = (0.0, 0.0, 0.0), rot: Quat | tuple[float, float, float, float] = (0.0, 0.0, 0.0, 1.0), sdf: SDF | None = None, scale: Vec3 | tuple[float, float, float] = (1.0, 1.0, 1.0), density: float | None = None, ke: float | None = None, kd: float | None = None, kf: float | None = None, ka: float | None = None, mu: float | None = None, restitution: float | None = None, is_solid: bool = True, thickness: float | None = None, has_ground_collision: bool = True, has_shape_collision: bool = True, collision_group: int = -1, is_visible: bool = True) -> int:
         """
-        Adds SDF collision shape to a body.
+        Add a SDF collision shape to a body.
         
                 Args:
                     body: The index of the parent body this shape belongs to (use -1 for static shapes)
@@ -1066,9 +1066,9 @@ class ModelBuilder:
         
                 
         """
-    def add_shape_sphere(self, body, pos: Vec3 = (0.0, 0.0, 0.0), rot: Quat = (0.0, 0.0, 0.0, 1.0), radius: float = 1.0, density: float = None, ke: float = None, kd: float = None, kf: float = None, ka: float = None, mu: float = None, restitution: float = None, is_solid: bool = True, thickness: float = None, has_ground_collision: bool = True, has_shape_collision: bool = True, collision_group: int = -1, is_visible: bool = True):
+    def add_shape_sphere(self, body, pos: Vec3 | tuple[float, float, float] = (0.0, 0.0, 0.0), rot: Quat | tuple[float, float, float, float] = (0.0, 0.0, 0.0, 1.0), radius: float = 1.0, density: float | None = None, ke: float | None = None, kd: float | None = None, kf: float | None = None, ka: float | None = None, mu: float | None = None, restitution: float | None = None, is_solid: bool = True, thickness: float | None = None, has_ground_collision: bool = True, has_shape_collision: bool = True, collision_group: int = -1, is_visible: bool = True) -> int:
         """
-        Adds a sphere collision shape to a body.
+        Add a sphere collision shape to a body.
         
                 Args:
                     body: The index of the parent body this shape belongs to (use -1 for static shapes)
@@ -1094,7 +1094,7 @@ class ModelBuilder:
         
                 
         """
-    def add_soft_grid(self, pos: Vec3, rot: Quat, vel: Vec3, dim_x: int, dim_y: int, dim_z: int, cell_x: float, cell_y: float, cell_z: float, density: float, k_mu: float, k_lambda: float, k_damp: float, fix_left: bool = False, fix_right: bool = False, fix_top: bool = False, fix_bottom: bool = False, tri_ke: float = None, tri_ka: float = None, tri_kd: float = None, tri_drag: float = None, tri_lift: float = None):
+    def add_soft_grid(self, pos: Vec3, rot: Quat, vel: Vec3, dim_x: int, dim_y: int, dim_z: int, cell_x: float, cell_y: float, cell_z: float, density: float, k_mu: float, k_lambda: float, k_damp: float, fix_left: bool = False, fix_right: bool = False, fix_top: bool = False, fix_bottom: bool = False, tri_ke: float | None = None, tri_ka: float | None = None, tri_kd: float | None = None, tri_drag: float | None = None, tri_lift: float | None = None) -> None:
         """
         Helper to create a rectangular tetrahedral FEM grid
         
@@ -1122,7 +1122,7 @@ class ModelBuilder:
                     fix_bottom: Make the bottom-most edge of particles kinematic
                 
         """
-    def add_soft_mesh(self, pos: Vec3, rot: Quat, scale: float, vel: Vec3, vertices: list[Vec3], indices: list[int], density: float, k_mu: float, k_lambda: float, k_damp: float, tri_ke: float = None, tri_ka: float = None, tri_kd: float = None, tri_drag: float = None, tri_lift: float = None):
+    def add_soft_mesh(self, pos: Vec3, rot: Quat, scale: float, vel: Vec3, vertices: list[Vec3], indices: list[int], density: float, k_mu: float, k_lambda: float, k_damp: float, tri_ke: float | None = None, tri_ka: float | None = None, tri_kd: float | None = None, tri_drag: float | None = None, tri_lift: float | None = None) -> None:
         """
         Helper to create a tetrahedral model from an input tetrahedral mesh
         
@@ -1179,7 +1179,7 @@ class ModelBuilder:
         
                 
         """
-    def add_triangle(self, i: int, j: int, k: int, tri_ke: float = None, tri_ka: float = None, tri_kd: float = None, tri_drag: float = None, tri_lift: float = None) -> float:
+    def add_triangle(self, i: int, j: int, k: int, tri_ke: float | None = None, tri_ka: float | None = None, tri_kd: float | None = None, tri_drag: float | None = None, tri_lift: float | None = None) -> float:
         """
         Adds a triangular FEM element between three particles in the system.
         
@@ -1224,10 +1224,9 @@ class ModelBuilder:
         """
         Removes fixed joints from the model and merges the bodies they connect. This is useful for simplifying the model for faster and more stable simulation.
         """
-    def color(self, include_bending = False, balance_colors = True, target_max_min_color_ratio = 1.1, coloring_algorithm = ...):
+    def color(self, include_bending = False, balance_colors = True, target_max_min_color_ratio = 1.1, coloring_algorithm = ...) -> None:
         """
-        
-                Run coloring algorithm to generate coloring information.
+        Run coloring algorithm to generate coloring information.
         
                 Args:
                     include_bending_energy: Whether to consider bending energy for trimeshes in the coloring process. If set to `True`, the generated
@@ -1283,21 +1282,20 @@ class ModelBuilder:
                     show_legend (bool): Whether to show a legend
                 
         """
-    def set_coloring(self, particle_coloring):
+    def set_coloring(self, particle_color_groups):
         """
-        
-                Set coloring information with user-provided coloring.
+        Set coloring information with user-provided coloring.
         
                 Args:
-                    particle_coloring: A list of list or `np.array` with `dtype`=`int`. The length of the list is the number of colors
-                     and each list or `np.array` contains the indices of vertices with this color.
+                    particle_color_groups: A list of list or `np.array` with `dtype`=`int`. The length of the list is the number of colors
+                        and each list or `np.array` contains the indices of vertices with this color.
                 
         """
-    def set_ground_plane(self, normal = None, offset = 0.0, ke: float = None, kd: float = None, kf: float = None, mu: float = None, restitution: float = None):
+    def set_ground_plane(self, normal = None, offset = 0.0, ke: float | None = None, kd: float | None = None, kf: float | None = None, mu: float | None = None, restitution: float | None = None) -> None:
         """
+        Create a ground plane for the world.
         
-                Creates a ground plane for the world. If the normal is not specified,
-                the up_vector of the ModelBuilder is used.
+                If the normal is not specified, the ``up_vector`` of the :class:`ModelBuilder` is used.
                 
         """
     @property

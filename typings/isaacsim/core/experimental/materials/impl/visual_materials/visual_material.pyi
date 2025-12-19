@@ -91,15 +91,15 @@ class VisualMaterial(isaacsim.core.experimental.prims.impl.prim.Prim, abc.ABC):
         """
     def __init__(self, paths: str | list[str], *, resolve_paths: bool = True) -> None:
         ...
-    def _get_input_values(self, *, name: str, type_name: str | Sdf.ValueTypeName, indices: list | np.ndarray | wp.array | None = None) -> list | wp.array:
+    def _get_input_values(self, *, name: str, type_name: str | Sdf.ValueTypeName, indices: int | list | np.ndarray | wp.array | None = None) -> list | wp.array:
         """
         Get shader input values.
         """
-    def _set_input_values(self, *, name: str, values: list | np.ndarray | wp.array, type_name: str | Sdf.ValueTypeName, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def _set_input_values(self, *, name: str, values: str | bool | int | float | list | np.ndarray | wp.array, type_name: str | Sdf.ValueTypeName, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Set shader input values.
         """
-    def get_input_values(self, name: str, *, indices: list | np.ndarray | wp.array | None = None) -> wp.array:
+    def get_input_values(self, name: str, *, indices: int | list | np.ndarray | wp.array | None = None) -> wp.array:
         """
         Get shaders' input values.
         
@@ -141,7 +141,7 @@ class VisualMaterial(isaacsim.core.experimental.prims.impl.prim.Prim, abc.ABC):
                     ...     opacity = prims.get_input_values(name="opacity")
                 
         """
-    def set_input_values(self, name: str, values: list | np.ndarray | wp.array, *, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def set_input_values(self, name: str, values: str | bool | int | float | list | np.ndarray | wp.array, *, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Set shaders' input values.
         

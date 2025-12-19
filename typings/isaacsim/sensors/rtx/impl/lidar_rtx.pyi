@@ -2,11 +2,12 @@ from __future__ import annotations
 import carb as carb
 import isaacsim.core.api.sensors.base_sensor
 from isaacsim.core.api.sensors.base_sensor import BaseSensor
-from isaacsim.core.nodes.bindings import _isaacsim_core_nodes
+from isaacsim.core.simulation_manager import _simulation_manager
 from isaacsim.core.utils.prims import get_prim_at_path
 from isaacsim.core.utils.prims import get_prim_type_name
 from isaacsim.core.utils.prims import is_prim_path_valid
 import numpy as np
+import numpy
 import omni as omni
 from omni.graph import core as og
 from omni.replicator import core as rep
@@ -23,6 +24,33 @@ class LidarRtx(isaacsim.core.api.sensors.base_sensor.BaseSensor):
         
     """
     @staticmethod
+    def decode_stable_id_mapping(stable_id_mapping_raw: bytes):
+        """
+        Decode the StableIdMap buffer into a dictionary of stable IDs to labels.
+                The buffer is a sequence of 6-byte entries, each containing:
+                - 4 bytes for the stable ID (uint32)
+                - 1 byte for the label length (uint8)
+                - 1 byte for the label offset (uint8)
+                The label is a UTF-8 string of the specified length, starting at the offset.
+                
+        """
+    @staticmethod
+    def get_object_ids(obj_ids: numpy.ndarray) -> typing.List[int]:
+        """
+        Get Object IDs from the GenericModelOutput object ID buffer.
+                The buffer is an array of dtype uint8 that must be converted
+                to a list of dtype uint128 (stride 16). Each uint128 is a unique stable
+                ID for a prim in the scene, which can be used to look up the prim
+                path in the map provided by the StableIdMap annotator (see above).
+        
+                Args:
+                    obj_ids (np.ndarray): The GenericModelOutput object ID buffer.
+        
+                Returns:
+                    List[int]: The object IDs as a list of uint128.
+                
+        """
+    @staticmethod
     def make_add_remove_deprecated_attr(deprecated_attr: str):
         """
         Creates deprecated add/remove attribute methods.
@@ -36,7 +64,7 @@ class LidarRtx(isaacsim.core.api.sensors.base_sensor.BaseSensor):
         """
     def __del__(self):
         ...
-    def __init__(self, prim_path: str, name: str = 'lidar_rtx', position: typing.Optional[numpy.ndarray] = None, translation: typing.Optional[numpy.ndarray] = None, orientation: typing.Optional[numpy.ndarray] = ..., config_file_name: typing.Optional[str] = None, **kwargs) -> None:
+    def __init__(self, prim_path: str, name: str = 'lidar_rtx', position: typing.Optional[numpy.ndarray] = None, translation: typing.Optional[numpy.ndarray] = None, orientation: typing.Optional[numpy.ndarray] = None, config_file_name: typing.Optional[str] = None, **kwargs) -> None:
         """
         Initialize the RTX Lidar sensor.
         
@@ -57,14 +85,14 @@ class LidarRtx(isaacsim.core.api.sensors.base_sensor.BaseSensor):
         """
         Create a flat scan graph node for the Lidar sensor.
         
-                This method is deprecated as of Isaac Sim 5.0. Use attach_annotator('IsaacComputeRTXLidarFlatScanSimulationTime') instead.
+                This method is deprecated as of Isaac Sim 5.0. Use attach_annotator('IsaacComputeRTXLidarFlatScan') instead.
                 
         """
     def _create_point_cloud_graph_node(self):
         """
         Create a point cloud graph node for the Lidar sensor.
         
-                This method is deprecated as of Isaac Sim 5.0. Use attach_annotator('IsaacExtractRTXSensorPointCloud') instead.
+                This method is deprecated as of Isaac Sim 5.0. Use attach_annotator('IsaacExtractRTXSensorPointCloudNoAccumulator') instead.
                 
         """
     def _data_acquisition_callback(self, event: carb.events._events.IEvent):
@@ -102,7 +130,7 @@ class LidarRtx(isaacsim.core.api.sensors.base_sensor.BaseSensor):
         """
         Add azimuth range data to the current frame.
         
-                This method is deprecated as of Isaac Sim 5.0. Use attach_annotator('IsaacComputeRTXLidarFlatScanSimulationTime') instead.
+                This method is deprecated as of Isaac Sim 5.0. Use attach_annotator('IsaacComputeRTXLidarFlatScan') instead.
                 
         """
     def add_elevation_data_to_frame(self):
@@ -116,28 +144,28 @@ class LidarRtx(isaacsim.core.api.sensors.base_sensor.BaseSensor):
         """
         Add horizontal resolution data to the current frame.
         
-                This method is deprecated as of Isaac Sim 5.0. Use attach_annotator('IsaacComputeRTXLidarFlatScanSimulationTime') instead.
+                This method is deprecated as of Isaac Sim 5.0. Use attach_annotator('IsaacComputeRTXLidarFlatScan') instead.
                 
         """
     def add_intensities_data_to_frame(self):
         """
         Add intensities data to the current frame.
         
-                This method is deprecated as of Isaac Sim 5.0. Use attach_annotator('IsaacComputeRTXLidarFlatScanSimulationTime') instead.
+                This method is deprecated as of Isaac Sim 5.0. Use attach_annotator('IsaacComputeRTXLidarFlatScan') instead.
                 
         """
     def add_linear_depth_data_to_frame(self):
         """
         Add linear depth data to the current frame.
         
-                This method is deprecated as of Isaac Sim 5.0. Use attach_annotator('IsaacComputeRTXLidarFlatScanSimulationTime') instead.
+                This method is deprecated as of Isaac Sim 5.0. Use attach_annotator('IsaacComputeRTXLidarFlatScan') instead.
                 
         """
     def add_point_cloud_data_to_frame(self):
         """
         Add point cloud data to the current frame.
         
-                This method is deprecated as of Isaac Sim 5.0. Use attach_annotator('IsaacComputeRTXLidarFlatScanSimulationTime') instead.
+                This method is deprecated as of Isaac Sim 5.0. Use attach_annotator('IsaacComputeRTXLidarFlatScan') instead.
                 
         """
     def add_range_data_to_frame(self):
@@ -147,7 +175,7 @@ class LidarRtx(isaacsim.core.api.sensors.base_sensor.BaseSensor):
                 This method is deprecated as of Isaac Sim 5.0 and will be removed in a future release.
                 
         """
-    def attach_annotator(self, annotator_name: typing.Literal['IsaacComputeRTXLidarFlatScan', 'IsaacExtractRTXSensorPointCloudNoAccumulator', 'IsaacCreateRTXLidarScanBuffer']) -> None:
+    def attach_annotator(self, annotator_name: typing.Literal['IsaacComputeRTXLidarFlatScan', 'IsaacExtractRTXSensorPointCloudNoAccumulator', 'IsaacCreateRTXLidarScanBuffer', 'StableIdMap', 'GenericModelOutput'], **kwargs) -> None:
         """
         Attach an annotator to the Lidar sensor.
         
@@ -156,14 +184,18 @@ class LidarRtx(isaacsim.core.api.sensors.base_sensor.BaseSensor):
                         - "IsaacComputeRTXLidarFlatScan"
                         - "IsaacExtractRTXSensorPointCloudNoAccumulator"
                         - "IsaacCreateRTXLidarScanBuffer"
+                        - "StableIdMap"
+                        - "GenericModelOutput"
+                    **kwargs: Additional arguments to pass to the annotator on initialization.
                 
         """
-    def attach_writer(self, writer_name: str) -> None:
+    def attach_writer(self, writer_name: str, **kwargs) -> None:
         """
         Attach a writer to the Lidar sensor.
         
                 Args:
                     param writer_name (str): Name of the writer to attach.
+                    **kwargs: Additional arguments to pass to the writer on initialization.
                 
         """
     def detach_all_annotators(self) -> None:
@@ -336,7 +368,7 @@ class LidarRtx(isaacsim.core.api.sensors.base_sensor.BaseSensor):
         """
         Remove azimuth range data from the current frame.
         
-                This method is deprecated as of Isaac Sim 5.0. Use detach_annotator('IsaacComputeRTXLidarFlatScanSimulationTime') instead.
+                This method is deprecated as of Isaac Sim 5.0. Use detach_annotator('IsaacComputeRTXLidarFlatScan') instead.
                 
         """
     def remove_elevation_data_to_frame(self):
@@ -350,28 +382,28 @@ class LidarRtx(isaacsim.core.api.sensors.base_sensor.BaseSensor):
         """
         Remove horizontal resolution data from the current frame.
         
-                This method is deprecated as of Isaac Sim 5.0. Use detach_annotator('IsaacComputeRTXLidarFlatScanSimulationTime') instead.
+                This method is deprecated as of Isaac Sim 5.0. Use detach_annotator('IsaacComputeRTXLidarFlatScan') instead.
                 
         """
     def remove_intensities_data_to_frame(self):
         """
         Remove intensities data from the current frame.
         
-                This method is deprecated as of Isaac Sim 5.0. Use detach_annotator('IsaacComputeRTXLidarFlatScanSimulationTime') instead.
+                This method is deprecated as of Isaac Sim 5.0. Use detach_annotator('IsaacComputeRTXLidarFlatScan') instead.
                 
         """
     def remove_linear_depth_data_to_frame(self):
         """
         Remove linear depth data from the current frame.
         
-                This method is deprecated as of Isaac Sim 5.0. Use detach_annotator('IsaacComputeRTXLidarFlatScanSimulationTime') instead.
+                This method is deprecated as of Isaac Sim 5.0. Use detach_annotator('IsaacComputeRTXLidarFlatScan') instead.
                 
         """
     def remove_point_cloud_data_to_frame(self):
         """
         Remove point cloud data from the current frame.
         
-                This method is deprecated as of Isaac Sim 5.0. Use detach_annotator('IsaacComputeRTXLidarFlatScanSimulationTime') instead.
+                This method is deprecated as of Isaac Sim 5.0. Use detach_annotator('IsaacComputeRTXLidarFlatScan') instead.
                 
         """
     def remove_range_data_to_frame(self):

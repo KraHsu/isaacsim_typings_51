@@ -26,8 +26,8 @@ class KeyboardLayoutDelegate(abc.ABC):
         Whenever an instance of this class is created, it is automatically registered.
         
     """
-    _KeyboardLayoutDelegate__g_registered: typing.ClassVar[list]  # value = [<weakref at 0x7031499722a0; to 'USKeyboardLayout' at 0x7031491aa910>, <weakref at 0x703147e18900; to 'GermanKeyboardLayout' at 0x7031491876d0>, <weakref at 0x703147e19490; to 'FrenchKeyboardLayout' at 0x7031491aba50>]
-    __abstractmethods__: typing.ClassVar[frozenset]  # value = frozenset({'get_name', 'get_maps'})
+    _KeyboardLayoutDelegate__g_registered: typing.ClassVar[list]  # value = [<weakref at 0x7b6ee777a430; to 'USKeyboardLayout' at 0x7b6eedc1f3d0>, <weakref at 0x7b6ee777a480; to 'GermanKeyboardLayout' at 0x7b6ee7771110>, <weakref at 0x7b6eed701e40; to 'FrenchKeyboardLayout' at 0x7b6eec73ff10>]
+    __abstractmethods__: typing.ClassVar[frozenset]  # value = frozenset({'get_maps', 'get_name'})
     _abc_impl: typing.ClassVar[_abc._abc_data]  # value = <_abc._abc_data object>
     @classmethod
     def get_instance(cls, name: str) -> typing.Optional[ForwardRef('KeyboardLayoutDelegate')]:

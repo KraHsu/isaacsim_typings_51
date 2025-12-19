@@ -16,8 +16,8 @@ import isaacsim.robot.wheeled_robots.ogn.python.nodes.OgnAckermannControllerDepr
 import numpy as numpy
 from omni.graph import core as og
 import omni.graph.core._impl.database
-from omni.graph.core import _omni_graph_core as _og
 import omni.graph.core._omni_graph_core
+from omni.graph.core import _omni_graph_core as _og
 from omni.graph.tools import ogn
 import sys as sys
 import traceback as traceback
@@ -53,7 +53,7 @@ class OgnAckermannControllerDeprecatedDatabase(omni.graph.core._impl.database.Da
         
     """
     class ValuesForInputs(omni.graph.core._impl.database.DynamicAttributeAccess):
-        LOCAL_PROPERTY_NAMES: typing.ClassVar[set] = {'DT', 'execIn', 'turningWheelRadius', '_setting_locked', 'acceleration', 'trackWidth', 'currentLinearVelocity', 'maxWheelRotation', '_batchedReadValues', 'wheelBase', 'maxWheelVelocity', 'speed', 'steeringAngle', 'useAcceleration', '_batchedReadAttributes', 'invertSteeringAngle'}
+        LOCAL_PROPERTY_NAMES: typing.ClassVar[set] = {'useAcceleration', 'steeringAngle', 'maxWheelVelocity', 'speed', '_batchedReadAttributes', 'trackWidth', 'currentLinearVelocity', '_batchedReadValues', 'DT', 'acceleration', 'turningWheelRadius', 'maxWheelRotation', 'wheelBase', '_setting_locked', 'execIn', 'invertSteeringAngle'}
         DT = ...
         acceleration = ...
         currentLinearVelocity = ...
@@ -78,7 +78,7 @@ class OgnAckermannControllerDeprecatedDatabase(omni.graph.core._impl.database.Da
         def _prefetch(self):
             ...
     class ValuesForOutputs(omni.graph.core._impl.database.DynamicAttributeAccess):
-        LOCAL_PROPERTY_NAMES: typing.ClassVar[set] = {'_batchedWriteValues', 'execOut', 'rightWheelAngle', 'wheelRotationVelocity', 'leftWheelAngle'}
+        LOCAL_PROPERTY_NAMES: typing.ClassVar[set] = {'_batchedWriteValues', 'rightWheelAngle', 'wheelRotationVelocity', 'leftWheelAngle', 'execOut'}
         execOut = ...
         leftWheelAngle = ...
         rightWheelAngle = ...
@@ -138,7 +138,7 @@ class OgnAckermannControllerDeprecatedDatabase(omni.graph.core._impl.database.Da
     GENERATOR_VERSION: typing.ClassVar[tuple] = (1, 79, 2)
     INTERFACE: typing.ClassVar[omni.graph.core._impl.database._AllAttributeDefinitions]  # value = <omni.graph.core._impl.database._AllAttributeDefinitions object>
     PER_NODE_DATA: typing.ClassVar[dict] = {}
-    TARGET_VERSION: typing.ClassVar[tuple] = (2, 184, 3)
+    TARGET_VERSION: typing.ClassVar[tuple] = (2, 184, 5)
     NODE_TYPE_CLASS = isaacsim.robot.wheeled_robots.ogn.python.nodes.OgnAckermannControllerDeprecated.OgnAckermannControllerDeprecated
     @staticmethod
     def deregister():

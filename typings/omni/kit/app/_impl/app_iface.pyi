@@ -10,15 +10,15 @@ from omni.kit.app._app import crash
 from omni.kit.app._app import queue_event
 from omni.kit.app._app import register_event_alias
 __all__: list[str] = ['APP_SCRIPTING_EVENT_COMMAND', 'APP_SCRIPTING_EVENT_STDERR', 'APP_SCRIPTING_EVENT_STDOUT', 'EVENT_APP_READY', 'EVENT_APP_STARTED', 'EVENT_ORDER_DEFAULT', 'GLOBAL_EVENT_APP_READY', 'GLOBAL_EVENT_APP_STARTED', 'GLOBAL_EVENT_ERROR_LOG', 'GLOBAL_EVENT_ERROR_LOG_IMMEDIATE', 'GLOBAL_EVENT_POST_QUIT', 'GLOBAL_EVENT_POST_UPDATE', 'GLOBAL_EVENT_PRE_SHUTDOWN', 'GLOBAL_EVENT_PRE_UPDATE', 'GLOBAL_EVENT_SCRIPT_COMMAND', 'GLOBAL_EVENT_SCRIPT_COMMAND_IMMEDIATE', 'GLOBAL_EVENT_SCRIPT_STDERR', 'GLOBAL_EVENT_SCRIPT_STDERR_IMMEDIATE', 'GLOBAL_EVENT_SCRIPT_STDOUT', 'GLOBAL_EVENT_SCRIPT_STDOUT_IMMEDIATE', 'GLOBAL_EVENT_UPDATE', 'GLOBAL_MESSAGE_BUS', 'IApp', 'IAppScripting', 'POST_QUIT_EVENT_TYPE', 'POST_UPDATE_ORDER_PYTHON_ASYNC_FUTURE', 'POST_UPDATE_ORDER_PYTHON_EXEC', 'PRE_SHUTDOWN_EVENT_TYPE', 'RUN_LOOP_DEFAULT', 'RUN_LOOP_RENDERING', 'RUN_LOOP_SIMULATION', 'RUN_LOOP_UI', 'UPDATE_ORDER_FABRIC_FLUSH', 'UPDATE_ORDER_HYDRA_RENDER', 'UPDATE_ORDER_PYTHON_ASYNC_FUTURE_BEGIN_UPDATE', 'UPDATE_ORDER_PYTHON_ASYNC_FUTURE_END_UPDATE', 'UPDATE_ORDER_PYTHON_EXEC_BEGIN_UPDATE', 'UPDATE_ORDER_PYTHON_EXEC_END_UPDATE', 'UPDATE_ORDER_UI_RENDER', 'UPDATE_ORDER_UNSPECIFIED', 'UPDATE_ORDER_USD', 'acquire_app_interface', 'asyncio', 'carb', 'crash', 'get_app', 'get_app_interface', 'lru_cache', 'queue_event', 'register_event_alias']
-def _next_update_async(self, name = 'omni.kit.app.next_update_async', order = 50) -> float:
+async def _next_update_async(self, name = 'omni.kit.app.next_update_async', order = 50) -> float:
     """
     Wait for next frame's update of Omniverse Kit. Return delta time in seconds
     """
-def _post_update_async(self, name = 'omni.kit.app.post_update_async', order = -25) -> float:
+async def _post_update_async(self, name = 'omni.kit.app.post_update_async', order = -25) -> float:
     """
     Wait for next frame's post-update of Omniverse Kit. Return delta time in seconds
     """
-def _pre_update_async(self, name = 'omni.kit.app.pre_update_async', order = -50) -> float:
+async def _pre_update_async(self, name = 'omni.kit.app.pre_update_async', order = -50) -> float:
     """
     Wait for next frame's pre-update of Omniverse Kit. Return delta time in seconds
     """

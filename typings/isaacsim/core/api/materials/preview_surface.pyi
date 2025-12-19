@@ -3,8 +3,8 @@ import carb as carb
 import isaacsim.core.api.materials.visual_material
 from isaacsim.core.api.materials.visual_material import VisualMaterial
 from isaacsim.core.utils import stage as stage_utils
-import numpy as np
 import numpy
+import numpy as np
 import omni as omni
 from pxr import Gf
 from pxr import Sdf

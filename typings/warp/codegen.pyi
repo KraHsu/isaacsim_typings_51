@@ -26,17 +26,12 @@ from warp.fabric import fabricarray
 from warp.fabric import indexedfabricarray
 from warp.types import Array
 from warp.types import Bvh
+from warp.types import BvhQuery
+from warp.types import HashGridQuery
 from warp.types import Matrix
+from warp.types import MeshQueryAABB
 from warp.types import Quaternion
 from warp.types import Tile
-from warp.types import TileBinaryMap
-from warp.types import TileConstant
-from warp.types import TileLoad
-from warp.types import TileOnes
-from warp.types import TileRange
-from warp.types import TileShared
-from warp.types import TileUnaryMap
-from warp.types import TileZeros
 from warp.types import Transformation
 from warp.types import Vector
 from warp.types import array
@@ -48,8 +43,6 @@ from warp.types import array_ctype_from_interface
 from warp.types import array_t
 from warp.types import array_type_id
 from warp.types import bool
-from warp.types import bvh_query_t as BvhQuery
-from warp.types import bvh_query_t
 from warp.types import check_array_shape
 from warp.types import check_index_array
 from warp.types import constant
@@ -63,8 +56,6 @@ from warp.types import float_to_half_bits
 from warp.types import from_ipc_handle
 from warp.types import from_ptr
 from warp.types import half_bits_to_float
-from warp.types import hash_grid_query_t as HashGridQuery
-from warp.types import hash_grid_query_t
 from warp.types import indexedarray
 from warp.types import indexedarray1d
 from warp.types import indexedarray2d
@@ -80,48 +71,52 @@ from warp.types import is_array
 from warp.types import is_float
 from warp.types import is_int
 from warp.types import is_tile
+from warp.types import is_tuple
 from warp.types import is_value
 from warp.types import launch_bounds_t
 from warp.types import mat22d
-from warp.types import mat22f as mat22
 from warp.types import mat22f
+from warp.types import mat22f as mat22
 from warp.types import mat22h
 from warp.types import mat33d
 from warp.types import mat33f as mat33
 from warp.types import mat33f
 from warp.types import mat33h
 from warp.types import mat44d
-from warp.types import mat44f
 from warp.types import mat44f as mat44
+from warp.types import mat44f
 from warp.types import mat44h
 from warp.types import matrix
-from warp.types import mesh_query_aabb_t
-from warp.types import mesh_query_aabb_t as MeshQueryAABB
 from warp.types import noncontiguous_array_base
+from warp.types import np_dtype_is_compatible
 from warp.types import quatd
 from warp.types import quaternion
-from warp.types import quatf as quat
 from warp.types import quatf
+from warp.types import quatf as quat
 from warp.types import quath
 from warp.types import range_t
+from warp.types import safe_len
 from warp.types import scalar_base
 from warp.types import scalar_short_name
 from warp.types import scalars_equal
+from warp.types import seq_match_ellipsis
 from warp.types import shape_t
 from warp.types import spatial_matrixd
-from warp.types import spatial_matrixf
 from warp.types import spatial_matrixf as spatial_matrix
+from warp.types import spatial_matrixf
 from warp.types import spatial_matrixh
 from warp.types import spatial_vectord
 from warp.types import spatial_vectorf as spatial_vector
 from warp.types import spatial_vectorf
 from warp.types import spatial_vectorh
 from warp.types import strides_from_shape
+from warp.types import tile
 from warp.types import transformation
 from warp.types import transformd
 from warp.types import transformf as transform
 from warp.types import transformf
 from warp.types import transformh
+from warp.types import tuple_t
 from warp.types import type_ctype
 from warp.types import type_is_float
 from warp.types import type_is_int
@@ -133,6 +128,7 @@ from warp.types import type_is_vector
 from warp.types import type_length
 from warp.types import type_repr
 from warp.types import type_scalar_type
+from warp.types import type_size
 from warp.types import type_size_in_bytes
 from warp.types import type_to_warp
 from warp.types import type_typestr
@@ -143,8 +139,8 @@ from warp.types import uint64
 from warp.types import uint8
 from warp.types import vec2b
 from warp.types import vec2d
-from warp.types import vec2f
 from warp.types import vec2f as vec2
+from warp.types import vec2f
 from warp.types import vec2h
 from warp.types import vec2i
 from warp.types import vec2l
@@ -180,11 +176,11 @@ from warp.types import vec4us
 from warp.types import vector
 from warp.types import void
 import zlib as zlib
-__all__: list[str] = ['ARRAY_MAX_DIMS', 'ARRAY_TYPE_FABRIC', 'ARRAY_TYPE_FABRIC_INDEXED', 'ARRAY_TYPE_INDEXED', 'ARRAY_TYPE_REGULAR', 'Adjoint', 'Any', 'Array', 'Block', 'Bvh', 'BvhQuery', 'Cols', 'DType', 'Float', 'Generic', 'HashGridQuery', 'Int', 'LAUNCH_MAX_DIMS', 'Length', 'Matrix', 'MeshQueryAABB', 'NamedTuple', 'Quaternion', 'Reference', 'Rows', 'Scalar', 'Struct', 'StructInstance', 'T', 'Tile', 'TileBinaryMap', 'TileConstant', 'TileLoad', 'TileOnes', 'TileRange', 'TileShared', 'TileUnaryMap', 'TileZeros', 'Transformation', 'TypeVar', 'Var', 'Vector', 'WarpCodegenAttributeError', 'WarpCodegenError', 'WarpCodegenKeyError', 'WarpCodegenTypeError', 'apply_defaults', 'array', 'array1d', 'array2d', 'array3d', 'array4d', 'array_ctype_from_interface', 'array_t', 'array_type_id', 'array_types', 'ast', 'bool', 'builtin_operators', 'builtins', 'bvh_constructor_values', 'bvh_query_t', 'check_array_shape', 'check_index_array', 'codegen_func', 'codegen_func_forward', 'codegen_func_reverse', 'codegen_kernel', 'codegen_module', 'codegen_snippet', 'codegen_struct', 'comparison_chain_strings', 'compute_type_str', 'constant', 'constant_str', 'cpu_forward_function_template', 'cpu_kernel_template_backward', 'cpu_kernel_template_forward', 'cpu_module_header', 'cpu_module_template_backward', 'cpu_module_template_forward', 'cpu_reverse_function_template', 'ctypes', 'cuda_forward_function_template', 'cuda_kernel_template_backward', 'cuda_kernel_template_forward', 'cuda_module_header', 'cuda_reverse_function_template', 'dtype_from_numpy', 'dtype_to_numpy', 'eval_annotations', 'fabricarray', 'float16', 'float32', 'float64', 'float_base', 'float_to_half_bits', 'float_types', 'from_ipc_handle', 'from_ptr', 'func_match_args', 'functools', 'get_annotations', 'get_arg_type', 'get_arg_value', 'get_args', 'get_closure_cell_contents', 'get_full_arg_spec', 'get_origin', 'half_bits_to_float', 'hash_grid_query_t', 'hashlib', 'indent', 'indexedarray', 'indexedarray1d', 'indexedarray2d', 'indexedarray3d', 'indexedarray4d', 'indexedarray_t', 'indexedfabricarray', 'inspect', 'int16', 'int32', 'int64', 'int8', 'int_base', 'int_tuple_type_hints', 'int_types', 'is_array', 'is_float', 'is_int', 'is_reference', 'is_tile', 'is_value', 'launch_bounds_t', 'make_full_qualified_name', 'mat22', 'mat22d', 'mat22f', 'mat22h', 'mat33', 'mat33d', 'mat33f', 'mat33h', 'mat44', 'mat44d', 'mat44f', 'mat44h', 'math', 'matrix', 'mesh_query_aabb_t', 'non_atomic_types', 'noncontiguous_array_base', 'np', 'np_dtype_to_warp_type', 'npt', 'op_str_is_chainable', 'options', 'quat', 'quatd', 'quaternion', 'quatf', 'quath', 'range_t', 're', 'scalar_and_bool_types', 'scalar_base', 'scalar_short_name', 'scalar_types', 'scalars_equal', 'shape_t', 'spatial_matrix', 'spatial_matrixd', 'spatial_matrixf', 'spatial_matrixh', 'spatial_vector', 'spatial_vectord', 'spatial_vectorf', 'spatial_vectorh', 'strides_from_shape', 'strip_reference', 'struct', 'struct_instance_repr_recursive', 'struct_template', 'sys', 'textwrap', 'transform', 'transformation', 'transformd', 'transformf', 'transformh', 'type_ctype', 'type_is_float', 'type_is_int', 'type_is_matrix', 'type_is_quaternion', 'type_is_transformation', 'type_is_value', 'type_is_vector', 'type_length', 'type_repr', 'type_scalar_type', 'type_size_in_bytes', 'type_to_warp', 'type_typestr', 'types', 'types_equal', 'uint16', 'uint32', 'uint64', 'uint8', 'value_types', 'values_check_equal', 'vec2', 'vec2b', 'vec2d', 'vec2f', 'vec2h', 'vec2i', 'vec2l', 'vec2s', 'vec2ub', 'vec2ui', 'vec2ul', 'vec2us', 'vec3', 'vec3b', 'vec3d', 'vec3f', 'vec3h', 'vec3i', 'vec3l', 'vec3s', 'vec3ub', 'vec3ui', 'vec3ul', 'vec3us', 'vec4', 'vec4b', 'vec4d', 'vec4f', 'vec4h', 'vec4i', 'vec4l', 'vec4s', 'vec4ub', 'vec4ui', 'vec4ul', 'vec4us', 'vector', 'vector_types', 'void', 'warp', 'warp_type_to_np_dtype', 'zlib']
+__all__: list[str] = ['ARRAY_MAX_DIMS', 'ARRAY_TYPE_FABRIC', 'ARRAY_TYPE_FABRIC_INDEXED', 'ARRAY_TYPE_INDEXED', 'ARRAY_TYPE_REGULAR', 'Adjoint', 'Any', 'Array', 'Block', 'Bvh', 'BvhQuery', 'Cols', 'DType', 'Float', 'Generic', 'HashGridQuery', 'Int', 'LAUNCH_MAX_DIMS', 'Length', 'Matrix', 'MeshQueryAABB', 'NamedTuple', 'Quaternion', 'Reference', 'Rows', 'Scalar', 'Shape', 'Struct', 'StructInstance', 'T', 'Tile', 'Transformation', 'TypeVar', 'Var', 'Vector', 'WarpCodegenAttributeError', 'WarpCodegenError', 'WarpCodegenKeyError', 'WarpCodegenTypeError', 'apply_defaults', 'array', 'array1d', 'array2d', 'array3d', 'array4d', 'array_ctype_from_interface', 'array_t', 'array_type_id', 'array_types', 'ast', 'bool', 'builtin_operators', 'builtins', 'bvh_constructor_values', 'check_array_shape', 'check_index_array', 'codegen_func', 'codegen_func_forward', 'codegen_func_reverse', 'codegen_kernel', 'codegen_module', 'codegen_snippet', 'codegen_struct', 'comparison_chain_strings', 'compute_type_str', 'constant', 'constant_str', 'cpu_forward_function_template', 'cpu_kernel_template_backward', 'cpu_kernel_template_forward', 'cpu_module_header', 'cpu_module_template_backward', 'cpu_module_template_forward', 'cpu_reverse_function_template', 'ctypes', 'cuda_forward_function_template', 'cuda_kernel_template_backward', 'cuda_kernel_template_forward', 'cuda_module_header', 'cuda_reverse_function_template', 'dtype_from_numpy', 'dtype_to_numpy', 'eval_annotations', 'fabricarray', 'float16', 'float32', 'float64', 'float_base', 'float_to_half_bits', 'float_types', 'from_ipc_handle', 'from_ptr', 'func_match_args', 'functools', 'get_annotations', 'get_arg_type', 'get_arg_value', 'get_args', 'get_closure_cell_contents', 'get_full_arg_spec', 'get_origin', 'half_bits_to_float', 'hashlib', 'indent', 'indexedarray', 'indexedarray1d', 'indexedarray2d', 'indexedarray3d', 'indexedarray4d', 'indexedarray_t', 'indexedfabricarray', 'inspect', 'int16', 'int32', 'int64', 'int8', 'int_base', 'int_types', 'is_array', 'is_float', 'is_int', 'is_reference', 'is_tile', 'is_tuple', 'is_value', 'launch_bounds_t', 'make_full_qualified_name', 'mat22', 'mat22d', 'mat22f', 'mat22h', 'mat33', 'mat33d', 'mat33f', 'mat33h', 'mat44', 'mat44d', 'mat44f', 'mat44h', 'math', 'matrix', 'non_atomic_types', 'noncontiguous_array_base', 'np', 'np_dtype_compatible_sets', 'np_dtype_is_compatible', 'np_dtype_to_warp_type', 'npt', 'op_str_is_chainable', 'options', 'quat', 'quatd', 'quaternion', 'quatf', 'quath', 'range_t', 're', 'safe_len', 'scalar_and_bool_types', 'scalar_base', 'scalar_short_name', 'scalar_types', 'scalars_equal', 'seq_match_ellipsis', 'shape_t', 'spatial_matrix', 'spatial_matrixd', 'spatial_matrixf', 'spatial_matrixh', 'spatial_vector', 'spatial_vectord', 'spatial_vectorf', 'spatial_vectorh', 'strides_from_shape', 'strip_reference', 'struct', 'struct_instance_repr_recursive', 'struct_template', 'sys', 'textwrap', 'tile', 'transform', 'transformation', 'transformd', 'transformf', 'transformh', 'tuple_t', 'type_ctype', 'type_is_float', 'type_is_int', 'type_is_matrix', 'type_is_quaternion', 'type_is_transformation', 'type_is_value', 'type_is_vector', 'type_length', 'type_repr', 'type_scalar_type', 'type_size', 'type_size_in_bytes', 'type_to_warp', 'type_typestr', 'types', 'types_equal', 'uint16', 'uint32', 'uint64', 'uint8', 'value_types', 'values_check_equal', 'vec2', 'vec2b', 'vec2d', 'vec2f', 'vec2h', 'vec2i', 'vec2l', 'vec2s', 'vec2ub', 'vec2ui', 'vec2ul', 'vec2us', 'vec3', 'vec3b', 'vec3d', 'vec3f', 'vec3h', 'vec3i', 'vec3l', 'vec3s', 'vec3ub', 'vec3ui', 'vec3ul', 'vec3us', 'vec4', 'vec4b', 'vec4d', 'vec4f', 'vec4h', 'vec4i', 'vec4l', 'vec4s', 'vec4ub', 'vec4ui', 'vec4ul', 'vec4us', 'vector', 'vector_types', 'void', 'warp', 'warp_type_to_np_dtype', 'zlib']
 class Adjoint:
-    node_visitors: typing.ClassVar[dict] = {ast.FunctionDef: Adjoint.emit_FunctionDef, ast.If: Adjoint.emit_If, ast.Compare: Adjoint.emit_Compare, ast.BoolOp: Adjoint.emit_BoolOp, ast.Name: Adjoint.emit_Name, ast.Attribute: Adjoint.emit_Attribute, ast.Constant: Adjoint.emit_Constant, ast.BinOp: Adjoint.emit_BinOp, ast.UnaryOp: Adjoint.emit_UnaryOp, ast.While: Adjoint.emit_While, ast.For: Adjoint.emit_For, ast.Break: Adjoint.emit_Break, ast.Continue: Adjoint.emit_Continue, ast.Expr: Adjoint.emit_Expr, ast.Call: Adjoint.emit_Call, ast.Index: Adjoint.emit_Index, ast.Subscript: Adjoint.emit_Subscript, ast.Assign: Adjoint.emit_Assign, ast.Return: Adjoint.emit_Return, ast.AugAssign: Adjoint.emit_AugAssign, ast.Tuple: Adjoint.emit_Tuple, ast.Pass: Adjoint.emit_Pass, ast.Assert: Adjoint.emit_Assert}
+    node_visitors: typing.ClassVar[dict] = {ast.FunctionDef: Adjoint.emit_FunctionDef, ast.If: Adjoint.emit_If, ast.IfExp: Adjoint.emit_IfExp, ast.Compare: Adjoint.emit_Compare, ast.BoolOp: Adjoint.emit_BoolOp, ast.Name: Adjoint.emit_Name, ast.Attribute: Adjoint.emit_Attribute, ast.Constant: Adjoint.emit_Constant, ast.BinOp: Adjoint.emit_BinOp, ast.UnaryOp: Adjoint.emit_UnaryOp, ast.While: Adjoint.emit_While, ast.For: Adjoint.emit_For, ast.Break: Adjoint.emit_Break, ast.Continue: Adjoint.emit_Continue, ast.Expr: Adjoint.emit_Expr, ast.Call: Adjoint.emit_Call, ast.Index: Adjoint.emit_Index, ast.Subscript: Adjoint.emit_Subscript, ast.Assign: Adjoint.emit_Assign, ast.Return: Adjoint.emit_Return, ast.AugAssign: Adjoint.emit_AugAssign, ast.Tuple: Adjoint.emit_Tuple, ast.Pass: Adjoint.emit_Pass, ast.Assert: Adjoint.emit_Assert}
     @staticmethod
-    def __init__(adj, func: typing.Callable[..., typing.Any], overload_annotations = None, is_user_function = False, skip_forward_codegen = False, skip_reverse_codegen = False, custom_reverse_mode = False, custom_reverse_num_input_args = -1, transformers: list[ast.NodeTransformer] | None = None):
+    def __init__(adj, func: typing.Callable[..., typing.Any], overload_annotations = None, is_user_function = False, skip_forward_codegen = False, skip_reverse_codegen = False, custom_reverse_mode = False, custom_reverse_num_input_args = -1, transformers: list[ast.NodeTransformer] | None = None, source: str | None = None):
         ...
     @staticmethod
     def add_bool_op(adj, op_string, exprs):
@@ -293,6 +289,9 @@ class Adjoint:
     def emit_If(adj, node):
         ...
     @staticmethod
+    def emit_IfExp(adj, node):
+        ...
+    @staticmethod
     def emit_Index(adj, node):
         ...
     @staticmethod
@@ -344,7 +343,16 @@ class Adjoint:
     def evaluate_static_expression(adj, node) -> tuple[typing.Any, str]:
         ...
     @staticmethod
+    def extract_function_source(func: typing.Callable) -> tuple[str, int]:
+        ...
+    @staticmethod
+    def extract_lambda_source(func, only_body = False) -> str | None:
+        ...
+    @staticmethod
     def extract_node_source(adj, node) -> str | None:
+        ...
+    @staticmethod
+    def extract_node_source_from_lines(source_lines, node) -> str | None:
         ...
     @staticmethod
     def format_args(adj, prefix, args):
@@ -437,6 +445,9 @@ class Adjoint:
     def set_lineno(adj, lineno):
         ...
     @staticmethod
+    def transform_component(adj, component):
+        ...
+    @staticmethod
     def vector_component_index(adj, component, vector_type):
         ...
     @staticmethod
@@ -454,18 +465,9 @@ class Struct:
         
                 This function returns s = StructInstance(self)
                 s uses self.cls as template.
-                To enable autocomplete on s, we inherit from self.cls.
-                For example,
-        
-                @wp.struct
-                class A:
-                    # annotations
-                    ...
-        
-                The type annotations are inherited in A(), allowing autocomplete in kernels
                 
         """
-    def __init__(self, cls: type, key: str, module: warp.context.Module):
+    def __init__(self, key: str, cls: type, module: warp.context.Module):
         ...
     def from_ptr(self, ptr):
         ...
@@ -499,6 +501,9 @@ class StructInstance:
                 
         """
 class Var:
+    @staticmethod
+    def dtype_to_ctype(t: type) -> str:
+        ...
     @staticmethod
     def type_to_ctype(t: type, value_type: builtins.bool = False) -> str:
         ...
@@ -601,6 +606,7 @@ LAUNCH_MAX_DIMS: int = 4
 Length: typing.TypeVar  # value = ~Length
 Rows: typing.TypeVar  # value = ~Rows
 Scalar: typing.TypeVar  # value = ~Scalar
+Shape: typing.TypeVar  # value = ~Shape
 T: typing.TypeVar  # value = ~T
 array_types: tuple = (warp.types.array, warp.types.indexedarray, warp.fabric.fabricarray, warp.fabric.indexedfabricarray)
 builtin_operators: dict = {ast.Add: 'add', ast.Sub: 'sub', ast.Mult: 'mul', ast.MatMult: 'mul', ast.Div: 'div', ast.FloorDiv: 'floordiv', ast.Pow: 'pow', ast.Mod: 'mod', ast.UAdd: 'pos', ast.USub: 'neg', ast.Not: 'unot', ast.Gt: '>', ast.Lt: '<', ast.GtE: '>=', ast.LtE: '<=', ast.Eq: '==', ast.NotEq: '!=', ast.BitAnd: 'bit_and', ast.BitOr: 'bit_or', ast.BitXor: 'bit_xor', ast.Invert: 'invert', ast.LShift: 'lshift', ast.RShift: 'rshift'}
@@ -609,21 +615,21 @@ comparison_chain_strings: list = ['>', '<', '<=', '>=', '==', '!=']
 cpu_forward_function_template: str = '\n// {filename}:{lineno}\nstatic {return_type} {name}(\n    {forward_args})\n{{\n{forward_body}}}\n\n'
 cpu_kernel_template_backward: str = '\n\nvoid {name}_cpu_kernel_backward(\n    {reverse_args})\n{{\n{reverse_body}}}\n\n'
 cpu_kernel_template_forward: str = '\n\nvoid {name}_cpu_kernel_forward(\n    {forward_args})\n{{\n{forward_body}}}\n\n'
-cpu_module_header: str = '\n#define WP_TILE_BLOCK_DIM {block_dim}\n#define WP_NO_CRT\n#include "builtin.h"\n\n// avoid namespacing of float type for casting to float type, this is to avoid wp::float(x), which is not valid in C++\n#define float(x) cast_float(x)\n#define adj_float(x, adj_x, adj_ret) adj_cast_float(x, adj_x, adj_ret)\n\n#define int(x) cast_int(x)\n#define adj_int(x, adj_x, adj_ret) adj_cast_int(x, adj_x, adj_ret)\n\n#define builtin_tid1d() wp::tid(task_index, dim)\n#define builtin_tid2d(x, y) wp::tid(x, y, task_index, dim)\n#define builtin_tid3d(x, y, z) wp::tid(x, y, z, task_index, dim)\n#define builtin_tid4d(x, y, z, w) wp::tid(x, y, z, w, task_index, dim)\n\n'
+cpu_module_header: str = '\n#define WP_TILE_BLOCK_DIM {block_dim}\n#define WP_NO_CRT\n#include "builtin.h"\n\n// avoid namespacing of float type for casting to float type, this is to avoid wp::float(x), which is not valid in C++\n#define float(x) cast_float(x)\n#define adj_float(x, adj_x, adj_ret) adj_cast_float(x, adj_x, adj_ret)\n\n#define int(x) cast_int(x)\n#define adj_int(x, adj_x, adj_ret) adj_cast_int(x, adj_x, adj_ret)\n\n#define builtin_tid1d() wp::tid(task_index, dim)\n#define builtin_tid2d(x, y) wp::tid(x, y, task_index, dim)\n#define builtin_tid3d(x, y, z) wp::tid(x, y, z, task_index, dim)\n#define builtin_tid4d(x, y, z, w) wp::tid(x, y, z, w, task_index, dim)\n\n#define builtin_block_dim() wp::block_dim()\n\n'
 cpu_module_template_backward: str = '\n\nextern "C" {{\n\nWP_API void {name}_cpu_backward(\n    {reverse_args})\n{{\n    for (size_t task_index = 0; task_index < dim.size; ++task_index)\n    {{\n        // initialize shared memory allocator\n        wp::tile_alloc_shared(0, true);\n\n        {name}_cpu_kernel_backward(\n            {reverse_params});\n\n        // check shared memory allocator\n        wp::tile_alloc_shared(0, false, true);\n    }}\n}}\n\n}} // extern C\n\n'
 cpu_module_template_forward: str = '\n\nextern "C" {{\n\n// Python CPU entry points\nWP_API void {name}_cpu_forward(\n    {forward_args})\n{{\nfor (size_t task_index = 0; task_index < dim.size; ++task_index)\n    {{\n        // init shared memory allocator\n        wp::tile_alloc_shared(0, true);\n\n        {name}_cpu_kernel_forward(\n            {forward_params});\n\n        // check shared memory allocator\n        wp::tile_alloc_shared(0, false, true);\n\n    }}\n}}\n\n}} // extern C\n\n'
 cpu_reverse_function_template: str = '\n// {filename}:{lineno}\nstatic void adj_{name}(\n    {reverse_args})\n{{\n{reverse_body}}}\n\n'
 cuda_forward_function_template: str = '\n// {filename}:{lineno}\n{line_directive}static CUDA_CALLABLE {return_type} {name}(\n    {forward_args})\n{{\n{forward_body}{line_directive}}}\n\n'
 cuda_kernel_template_backward: str = '\n\n{line_directive}extern "C" __global__ void {name}_cuda_kernel_backward(\n    {reverse_args})\n{{\n{line_directive}    for (size_t _idx = static_cast<size_t>(blockDim.x) * static_cast<size_t>(blockIdx.x) + static_cast<size_t>(threadIdx.x);\n{line_directive}         _idx < dim.size;\n{line_directive}         _idx += static_cast<size_t>(blockDim.x) * static_cast<size_t>(gridDim.x))\n    {{\n        // reset shared memory allocator\n{line_directive}        wp::tile_alloc_shared(0, true);\n\n{reverse_body}{line_directive}    }}\n{line_directive}}}\n\n'
 cuda_kernel_template_forward: str = '\n\n{line_directive}extern "C" __global__ void {name}_cuda_kernel_forward(\n    {forward_args})\n{{\n{line_directive}    for (size_t _idx = static_cast<size_t>(blockDim.x) * static_cast<size_t>(blockIdx.x) + static_cast<size_t>(threadIdx.x);\n{line_directive}         _idx < dim.size;\n{line_directive}         _idx += static_cast<size_t>(blockDim.x) * static_cast<size_t>(gridDim.x))\n    {{\n        // reset shared memory allocator\n{line_directive}        wp::tile_alloc_shared(0, true);\n\n{forward_body}{line_directive}    }}\n{line_directive}}}\n\n'
-cuda_module_header: str = '\n#define WP_TILE_BLOCK_DIM {block_dim}\n#define WP_NO_CRT\n#include "builtin.h"\n\n// avoid namespacing of float type for casting to float type, this is to avoid wp::float(x), which is not valid in C++\n#define float(x) cast_float(x)\n#define adj_float(x, adj_x, adj_ret) adj_cast_float(x, adj_x, adj_ret)\n\n#define int(x) cast_int(x)\n#define adj_int(x, adj_x, adj_ret) adj_cast_int(x, adj_x, adj_ret)\n\n#define builtin_tid1d() wp::tid(_idx, dim)\n#define builtin_tid2d(x, y) wp::tid(x, y, _idx, dim)\n#define builtin_tid3d(x, y, z) wp::tid(x, y, z, _idx, dim)\n#define builtin_tid4d(x, y, z, w) wp::tid(x, y, z, w, _idx, dim)\n\n'
+cuda_module_header: str = '\n#define WP_TILE_BLOCK_DIM {block_dim}\n#define WP_NO_CRT\n#include "builtin.h"\n\n// avoid namespacing of float type for casting to float type, this is to avoid wp::float(x), which is not valid in C++\n#define float(x) cast_float(x)\n#define adj_float(x, adj_x, adj_ret) adj_cast_float(x, adj_x, adj_ret)\n\n#define int(x) cast_int(x)\n#define adj_int(x, adj_x, adj_ret) adj_cast_int(x, adj_x, adj_ret)\n\n#define builtin_tid1d() wp::tid(_idx, dim)\n#define builtin_tid2d(x, y) wp::tid(x, y, _idx, dim)\n#define builtin_tid3d(x, y, z) wp::tid(x, y, z, _idx, dim)\n#define builtin_tid4d(x, y, z, w) wp::tid(x, y, z, w, _idx, dim)\n\n#define builtin_block_dim() wp::block_dim()\n\n'
 cuda_reverse_function_template: str = '\n// {filename}:{lineno}\n{line_directive}static CUDA_CALLABLE void adj_{name}(\n    {reverse_args})\n{{\n{reverse_body}{line_directive}}}\n\n'
 float_types: tuple = (warp.types.float16, warp.types.float32, warp.types.float64)
-int_tuple_type_hints: dict  # value = {typing.Tuple[int]: 1, typing.Tuple[int, int]: 2, typing.Tuple[int, int, int]: 3, typing.Tuple[int, int, int, int]: 4, typing.Tuple[int, ...]: -1}
 int_types: tuple = (warp.types.int8, warp.types.uint8, warp.types.int16, warp.types.uint16, warp.types.int32, warp.types.uint32, warp.types.int64, warp.types.uint64)
 non_atomic_types: tuple = (warp.types.int8, warp.types.uint8, warp.types.int16, warp.types.uint16, warp.types.int64)
+np_dtype_compatible_sets: dict  # value = {dtype('bool'): {warp.types.int8, warp.types.uint8, warp.types.bool}, dtype('int8'): {warp.types.int8, warp.types.uint8, warp.types.bool}, dtype('uint8'): {warp.types.int8, warp.types.uint8, warp.types.bool}, dtype('int16'): {warp.types.uint16, warp.types.int16}, dtype('uint16'): {warp.types.uint16, warp.types.int16}, dtype('int32'): {warp.types.int32, warp.types.uint32}, dtype('int64'): {warp.types.uint64, warp.types.int64}, dtype('uint32'): {warp.types.int32, warp.types.uint32}, dtype('uint64'): {warp.types.uint64, warp.types.int64}, dtype('float16'): {warp.types.float16}, dtype('float32'): {warp.types.float32}, dtype('float64'): {warp.types.float64}}
 np_dtype_to_warp_type: dict  # value = {numpy.bool_: warp.types.bool, numpy.int8: warp.types.int8, numpy.uint8: warp.types.uint8, numpy.int16: warp.types.int16, numpy.uint16: warp.types.uint16, numpy.int32: warp.types.int32, numpy.int64: warp.types.int64, numpy.uint32: warp.types.uint32, numpy.uint64: warp.types.uint64, numpy.float16: warp.types.float16, numpy.float32: warp.types.float32, numpy.float64: warp.types.float64, dtype('bool'): warp.types.bool, dtype('int8'): warp.types.int8, dtype('uint8'): warp.types.uint8, dtype('int16'): warp.types.int16, dtype('uint16'): warp.types.uint16, dtype('int32'): warp.types.int32, dtype('int64'): warp.types.int64, dtype('uint32'): warp.types.uint32, dtype('uint64'): warp.types.uint64, dtype('float16'): warp.types.float16, dtype('float32'): warp.types.float32, dtype('float64'): warp.types.float64}
-options: dict = {'max_unroll': 16, 'enable_backward': False, 'fast_math': False, 'fuse_fp': True, 'lineinfo': False, 'cuda_output': None, 'mode': 'release', 'block_dim': 256}
+options: dict = {'max_unroll': 16, 'enable_backward': False, 'fast_math': False, 'fuse_fp': True, 'lineinfo': False, 'cuda_output': None, 'mode': None, 'block_dim': 256, 'compile_time_trace': False}
 scalar_and_bool_types: tuple = (warp.types.int8, warp.types.uint8, warp.types.int16, warp.types.uint16, warp.types.int32, warp.types.uint32, warp.types.int64, warp.types.uint64, warp.types.float16, warp.types.float32, warp.types.float64, warp.types.bool)
 scalar_types: tuple = (warp.types.int8, warp.types.uint8, warp.types.int16, warp.types.uint16, warp.types.int32, warp.types.uint32, warp.types.int64, warp.types.uint64, warp.types.float16, warp.types.float32, warp.types.float64)
 struct_template: str = '\nstruct {name}\n{{\n{struct_body}\n\n    {defaulted_constructor_def}\n    CUDA_CALLABLE {name}({forward_args})\n    {forward_initializers}\n    {{\n    }}\n\n    CUDA_CALLABLE {name}& operator += (const {name}& rhs)\n    {{{prefix_add_body}\n        return *this;}}\n\n}};\n\nstatic CUDA_CALLABLE void adj_{name}({reverse_args})\n{{\n{reverse_body}}}\n\nCUDA_CALLABLE void adj_atomic_add({name}* p, {name} t)\n{{\n{atomic_add_body}}}\n\n\n'

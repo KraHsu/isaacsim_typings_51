@@ -5,8 +5,8 @@ from __future__ import annotations
 import asyncio as asyncio
 import carb as carb
 from pxr import Gf
-import pxr.Sdf
 from pxr import Sdf
+import pxr.Sdf
 import typing
 from . import camera_state
 __all__: list = ['frame_viewport_prims', 'frame_viewport_selection', 'get_viewport_from_window_name', 'get_active_viewport', 'get_active_viewport_window', 'get_active_viewport_and_window', 'get_viewport_window_camera_path', 'get_viewport_window_camera_string', 'get_active_viewport_camera_path', 'get_active_viewport_camera_string', 'get_num_viewports', 'capture_viewport_to_file', 'capture_viewport_to_buffer', 'post_viewport_message', 'toggle_global_visibility', 'create_drop_helper', 'disable_selection', 'get_ground_plane_info']
@@ -324,7 +324,7 @@ def get_viewport_window_camera_string(window_name: str = None) -> str:
             str: The camera path string for the viewport, or None if the viewport is not found.
         
     """
-def next_viewport_frame_async(viewport, n_frames: int = 0):
+async def next_viewport_frame_async(viewport, n_frames: int = 0):
     """
     
         Waits until frames have been delivered to the Viewport.

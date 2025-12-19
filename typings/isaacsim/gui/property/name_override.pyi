@@ -22,6 +22,6 @@ def Singleton(class_):
     A singleton decorator
     """
 HORIZONTAL_SPACING: int = 4
-ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.property.usd-4.5.11+8131b85d/data/icons')
+ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.property.usd-4.5.12+69cbf6ad/data/icons')
 LABEL_HEIGHT: int = 18
 LABEL_WIDTH: int = 160

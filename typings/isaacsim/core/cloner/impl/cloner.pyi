@@ -9,8 +9,8 @@ from omni.physx import get_physx_simulation_interface
 from pxr import Gf
 from pxr import PhysxSchema
 from pxr import Sdf
-from pxr import Usd
 import pxr.Usd
+from pxr import Usd
 from pxr import UsdGeom
 from pxr import UsdUtils
 from pxr import Vt

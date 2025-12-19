@@ -8,10 +8,10 @@ from isaacsim.replicator.domain_randomization.scripts import context
 from isaacsim.replicator.domain_randomization.scripts.context import trigger_randomization
 import numpy as np
 from omni.replicator.core.scripts import distribution
-from omni.replicator.core.scripts.utils import utils
 import omni.replicator.core.scripts.utils.utils
 from omni.replicator.core.scripts.utils.utils import ReplicatorItem
 from omni.replicator.core.scripts.utils.utils import ReplicatorWrapper
+from omni.replicator.core.utils import utils
 import torch as torch
 __all__: list[str] = ['Articulation', 'ReplicatorItem', 'ReplicatorWrapper', 'RigidPrim', 'TENDON_ATTRIBUTES', 'context', 'copy', 'distribution', 'isaacsim', 'np', 'quat_to_euler_numpy', 'quat_to_euler_torch', 'randomize_articulation_view', 'randomize_rigid_prim_view', 'randomize_simulation_context', 'register_articulation_view', 'register_rigid_prim_view', 'register_simulation_context', 'step_randomization', 'torch', 'trigger_randomization', 'utils']
 def register_articulation_view(articulation_view: isaacsim.core.prims.impl.articulation.Articulation) -> None:

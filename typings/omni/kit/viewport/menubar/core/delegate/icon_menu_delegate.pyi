@@ -1,6 +1,7 @@
 from __future__ import annotations
 from omni import ui
 import omni.ui._ui
+import weakref as weakref
 __all__: list = ['IconMenuDelegate']
 class IconMenuDelegate(omni.ui._ui.MenuDelegate):
     """

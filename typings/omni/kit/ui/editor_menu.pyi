@@ -9,8 +9,8 @@ class EditorMenu:
             ...
         def __init__(self, menu_path):
             ...
-    active_menus: typing.ClassVar[dict]  # value = {'Window/MDL Material Graph': (<MenuItemDescription name:'MDL Material Graph'>, <MenuItemDescription name:'MDL Material Graph'>)}
-    omni_kit_menu_utils_loaded: typing.ClassVar[bool] = True
+    active_menus: typing.ClassVar[dict] = {}
+    omni_kit_menu_utils_loaded: typing.ClassVar[bool] = False
     window_handler: typing.ClassVar[dict] = {}
     @staticmethod
     def add_action_to_menu(*args, **kwargs) -> None:

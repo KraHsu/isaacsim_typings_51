@@ -1,13 +1,14 @@
 from __future__ import annotations
-__all__: list[str] = ['cache_kernels', 'cuda_output', 'enable_backward', 'enable_graph_capture_module_load_by_default', 'enable_mempools_at_init', 'enable_vector_component_overwrites', 'kernel_cache_dir', 'line_directives', 'lineinfo', 'llvm_cuda', 'max_unroll', 'mode', 'print_launches', 'ptx_target_arch', 'quiet', 'verbose', 'verbose_warnings', 'verify_autograd_array_access', 'verify_cuda', 'verify_fp', 'version']
+__all__: list[str] = ['cache_kernels', 'compile_time_trace', 'cuda_output', 'enable_backward', 'enable_graph_capture_module_load_by_default', 'enable_mempools_at_init', 'enable_vector_component_overwrites', 'kernel_cache_dir', 'line_directives', 'lineinfo', 'llvm_cuda', 'max_unroll', 'mode', 'print_launches', 'ptx_target_arch', 'quiet', 'verbose', 'verbose_warnings', 'verify_autograd_array_access', 'verify_cuda', 'verify_fp', 'version']
 _git_commit_hash = None
 cache_kernels: bool = True
+compile_time_trace: bool = False
 cuda_output = None
 enable_backward: bool = False
 enable_graph_capture_module_load_by_default: bool = True
 enable_mempools_at_init: bool = True
 enable_vector_component_overwrites: bool = False
-kernel_cache_dir: str = '/home/chris/.cache/warp/1.7.1'
+kernel_cache_dir: str = '/home/charles/.cache/warp/1.8.2'
 line_directives: bool = True
 lineinfo: bool = False
 llvm_cuda: bool = False
@@ -21,4 +22,4 @@ verbose_warnings: bool = False
 verify_autograd_array_access: bool = False
 verify_cuda: bool = False
 verify_fp: bool = False
-version: str = '1.7.1'
+version: str = '1.8.2'

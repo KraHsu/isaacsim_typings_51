@@ -27,5 +27,5 @@ class FolderOptionsMenu(omni.kit.browser.folder.core.widgets.options_menu.Folder
         ...
     def set_add_collection_fn(self, on_add_collection_fn: callable) -> None:
         ...
-ASSETS_GUIDE_URL: str = 'https://docs.omniverse.nvidia.com/isaacsim/latest/installation/install_faq.html#setting-the-default-nuc-short-server'
-DOCS_URL: str = 'https://docs.omniverse.nvidia.com'
+ASSETS_GUIDE_URL: str = 'https://docs.isaacsim.omniverse.nvidia.com/latest/installation/install_faq.html#isaac-sim-setup-faq'
+DOCS_URL: str = 'https://docs.isaacsim.omniverse.nvidia.com'

@@ -7,7 +7,7 @@ It also manages USD notice handling to track stage changes.
 """
 from __future__ import annotations
 import typing
-__all__: list[str] = ['ISimulationManager', 'acquire_simulation_manager_interface', 'release_simulation_manager_interface']
+__all__: list[str] = ['ISimulationManager', 'RationalTime', 'TimeData', 'TimeSampleEntry', 'acquire_simulation_manager_interface', 'release_simulation_manager_interface']
 class ISimulationManager:
     def deregister_callback(self, arg0: int) -> bool:
         """
@@ -34,6 +34,24 @@ class ISimulationManager:
                         Args:
                             flag: True to enable the handler, False to disable.
         """
+    def get_all_samples(self) -> list[TimeSampleEntry]:
+        """
+                        Get all stored samples for testing and validation.
+                        
+                        Returns:
+                            list[TimeSampleEntry]: List of sample entries with structured data.
+                            Each entry has: 
+                                - time (RationalTime): rational time of this sample
+                                - data (TimeData): time data with sim_time, sim_time_monotonic, system_time
+                                - valid (bool): whether this entry is valid
+        """
+    def get_buffer_capacity(self) -> int:
+        """
+                        Get the maximum buffer capacity for time sample storage.
+                        
+                        Returns:
+                            int: Maximum number of samples that can be stored in the circular buffer.
+        """
     def get_callback_iter(self) -> int:
         """
                         Get the current callback iteration counter.
@@ -41,12 +59,40 @@ class ISimulationManager:
                         Returns:
                             int: The current callback iteration counter value.
         """
+    def get_current_time(self) -> RationalTime:
+        """
+                        Get the current frame time from best available source.
+                        
+                        This returns the current frame time using the same priority order as TimeSampleStorage:
+                        1. StageReaderWriter's getFrameTime() - provides FSD frame time
+                        2. Timeline interface - fallback for animation/UI time
+                        
+                        This is useful for testing to track exact frame times being written to storage.
+        
+                        Returns:
+                            RationalTime: Current rational time or kInvalidRationalTime if unavailable.
+        """
     def get_num_physics_steps(self) -> int:
         """
                         Get the current physics step count.
         
                         Returns:
                             int: The current physics step count.
+        """
+    def get_sample_count(self) -> int:
+        """
+                        Get the count of stored samples.
+                        
+                        Returns:
+                            int: Number of stored samples.
+        """
+    def get_sample_range(self) -> tuple[RationalTime, RationalTime] | None:
+        """
+                        Get the time range of stored samples.
+                        
+                        Returns:
+                            tuple[RationalTime, RationalTime] or None: Pair of (earliest_time, latest_time) or None if empty.
+                            Each time is a RationalTime object with numerator, denominator, and to_float() method.
         """
     def get_simulation_time(self) -> float:
         """
@@ -56,7 +102,7 @@ class ISimulationManager:
                             double: The current simulation time.
         """
     @typing.overload
-    def get_simulation_time_at_time(self, arg0: ...) -> float:
+    def get_simulation_time_at_time(self, arg0: RationalTime) -> float:
         """
                         Gets simulation time in seconds at a specific rational time.
         
@@ -85,7 +131,7 @@ class ISimulationManager:
                             double: The current simulation time.
         """
     @typing.overload
-    def get_simulation_time_monotonic_at_time(self, arg0: ...) -> float:
+    def get_simulation_time_monotonic_at_time(self, arg0: RationalTime) -> float:
         """
                         Gets monotonic simulation time in seconds at a specific rational time.
         
@@ -114,7 +160,7 @@ class ISimulationManager:
                             double: The current system time.
         """
     @typing.overload
-    def get_system_time_at_time(self, arg0: ...) -> float:
+    def get_system_time_at_time(self, arg0: RationalTime) -> float:
         """
                         Gets system (real-world) time in seconds at a specific rational time.
         
@@ -159,6 +205,10 @@ class ISimulationManager:
                         Returns:
                             bool: True if the simulation is paused, False otherwise.
         """
+    def log_statistics(self) -> None:
+        """
+                        Log sample storage statistics for debugging.
+        """
     def register_deletion_callback(self, arg0: typing.Callable[[str], None]) -> int:
         """
                         Register a callback for deletion events.
@@ -193,6 +243,59 @@ class ISimulationManager:
         
                         Args:
                             val: New value for the callback iteration counter.
+        """
+class RationalTime:
+    def __repr__(self) -> str:
+        ...
+    def to_float(self) -> float:
+        """
+        Convert to floating point seconds
+        """
+    @property
+    def denominator(self) -> int:
+        """
+        Denominator of the rational time
+        """
+    @property
+    def numerator(self) -> int:
+        """
+        Numerator of the rational time
+        """
+class TimeData:
+    def __repr__(self) -> str:
+        ...
+    @property
+    def sim_time(self) -> float:
+        """
+        Simulation time in seconds
+        """
+    @property
+    def sim_time_monotonic(self) -> float:
+        """
+        Monotonic simulation time in seconds
+        """
+    @property
+    def system_time(self) -> float:
+        """
+        System (real-world) time in seconds
+        """
+class TimeSampleEntry:
+    def __repr__(self) -> str:
+        ...
+    @property
+    def data(self) -> TimeData:
+        """
+        Time data for this sample
+        """
+    @property
+    def time(self) -> RationalTime:
+        """
+        Rational time of this sample
+        """
+    @property
+    def valid(self) -> bool:
+        """
+        Whether this entry is valid
         """
 def acquire_simulation_manager_interface(plugin_name: str = None, library_path: str = None) -> ISimulationManager:
     ...

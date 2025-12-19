@@ -51,7 +51,7 @@ class PhysicsContext:
         ...
     def _create_new_physics_scene(self, prim_path: str):
         ...
-    def _step(self, current_time: float) -> None:
+    def _step(self, current_time: float, update_fabric: bool = False) -> None:
         ...
     def enable_ccd(self, flag: bool) -> None:
         """
@@ -323,6 +323,18 @@ class PhysicsContext:
         
                 Returns:
                     Tuple[bool, bool, bool, bool]: [update_to_usd, update_velocities_to_usd, output_velocities_local_space]
+                
+        """
+    def get_solve_articulation_contact_last(self) -> bool:
+        """
+        Retrieves the ``solveArticulationContactLast`` state in PhysX scene.
+        
+                Raises:
+                    Exception: The physics scene path is invalid.
+        
+                Returns:
+                    bool: Whether the articulation contact constraints and the articulation joint maximum velocity constraints
+                    are ordered to be solved last.
                 
         """
     def get_solver_position_residual(self, report_max: bool = True):
@@ -611,6 +623,20 @@ class PhysicsContext:
                     update_to_usd (bool, optional): Updates to USD the transformations. Defaults to True.
                     update_velocities_to_usd (bool, optional): Updates Velocities to USD. Defaults to True.
                     output_velocities_local_space (bool, optional): Output the velocities in the local frame and not the world frame. Defaults to False.
+                
+        """
+    def set_solve_articulation_contact_last(self, solve_articulation_contact_last: bool) -> None:
+        """
+        Sets the ``solveArticulationContactLast`` state in PhysX scene.
+        
+                When enabled, the solver orders the articulation contact constraints and the articulation joint maximum
+                velocity constraints to be solved after all the other constraints.
+        
+                Args:
+                    solve_articulation_contact_last (bool): Whether to reorder the constraints to be solved last.
+        
+                Raises:
+                    Exception: The physics scene path is invalid.
                 
         """
     def set_solver_type(self, solver_type: str) -> None:

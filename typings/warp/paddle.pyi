@@ -74,10 +74,9 @@ def stream_from_paddle(stream_or_device = None):
     """
     Convert from a Paddle CUDA stream to a Warp CUDA stream.
     """
-def to_paddle(a: warp.array, requires_grad: bool = None) -> paddle.Tensor:
+def to_paddle(a: warp.array, requires_grad: bool | None = None) -> paddle.Tensor:
     """
-    
-        Convert a Warp array to a Paddle tensor without copying the data.
+    Convert a Warp array to a Paddle tensor without copying the data.
     
         Args:
             a (warp.array): The Warp array to convert.

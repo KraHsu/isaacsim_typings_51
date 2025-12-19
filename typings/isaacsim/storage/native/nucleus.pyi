@@ -10,7 +10,7 @@ from omni.client.impl._omniclient import Result
 import os as os
 import typing as typing
 from urllib.parse import urlparse
-__all__: list[str] = ['CopyBehavior', 'Result', 'Version', 'asyncio', 'build_server_list', 'carb', 'check_server', 'check_server_async', 'create_folder', 'delete_folder', 'download_assets_async', 'find_nucleus_server', 'get_assets_root_path', 'get_assets_root_path_async', 'get_assets_server', 'get_full_asset_path', 'get_full_asset_path_async', 'get_isaac_asset_root_path', 'get_nvidia_asset_root_path', 'get_server_path', 'get_server_path_async', 'get_url_root', 'get_version', 'is_dir', 'is_dir_async', 'is_file', 'is_file_async', 'json', 'list_folder', 'namedtuple', 'omni', 'os', 'recursive_list_folder', 'typing', 'urlparse', 'verify_asset_root_path']
+__all__: list[str] = ['CopyBehavior', 'DEFAULT_ASSET_ROOT_PATH_SETTING', 'DEFAULT_ASSET_ROOT_TIMEOUT_SETTING', 'Result', 'Version', 'asyncio', 'build_server_list', 'carb', 'check_server', 'check_server_async', 'create_folder', 'delete_folder', 'download_assets_async', 'find_nucleus_server', 'get_assets_root_path', 'get_assets_root_path_async', 'get_assets_server', 'get_full_asset_path', 'get_full_asset_path_async', 'get_isaac_asset_root_path', 'get_nvidia_asset_root_path', 'get_server_path', 'get_server_path_async', 'get_url_root', 'get_version', 'is_dir', 'is_dir_async', 'is_file', 'is_file_async', 'json', 'list_folder', 'namedtuple', 'omni', 'os', 'recursive_list_folder', 'typing', 'urlparse', 'verify_asset_root_path']
 class Version(Version):
     @classmethod
     def __new__(cls, s):
@@ -62,7 +62,7 @@ def check_server(server: str, path: str, timeout: float = 10.0) -> bool:
             bool: True if folder is found
         
     """
-def check_server_async(server: str, path: str, timeout: float = 10.0) -> bool:
+async def check_server_async(server: str, path: str, timeout: float = 10.0) -> bool:
     """
     Check a specific server for a path (asynchronous version).
     
@@ -99,7 +99,7 @@ def delete_folder(server: str, path: str) -> bool:
             bool: True if folder is deleted successfully
         
     """
-def download_assets_async(src: str, dst: str, progress_callback, concurrency: int = 10, copy_behaviour: omni.client.impl._omniclient.CopyBehavior = ..., copy_after_delete: bool = True, timeout: float = 300.0) -> omni.client.impl._omniclient.Result:
+async def download_assets_async(src: str, dst: str, progress_callback, concurrency: int = 10, copy_behaviour: omni.client.impl._omniclient.CopyBehavior = ..., copy_after_delete: bool = True, timeout: float = 300.0) -> omni.client.impl._omniclient.Result:
     """
     Download assets from S3 bucket
     
@@ -129,29 +129,34 @@ def find_nucleus_server(suffix: str) -> typing.Tuple[bool, str]:
             url (str): URL of found Nucleus
         
     """
-def get_assets_root_path() -> typing.Optional[str]:
+def get_assets_root_path(*, skip_check: bool = False) -> str:
     """
     Tries to find the root path to the Isaac Sim assets on a Nucleus server
     
-        Raises:
-            RuntimeError: if the root path is not found.
-    
-        Returns:
-            typing.Union[str, None]:
-                url (str): URL of Nucleus server with root path to assets folder.
-                Returns None if Nucleus server not found.
-        
-    """
-def get_assets_root_path_async() -> typing.Optional[str]:
-    """
-    Tries to find the root path to the Isaac Sim assets on a Nucleus server (asynchronous version).
+        Args:
+            skip_check (bool): If True, skip the checking step to verify that the resolved path exists.
     
         Raises:
+            RuntimeError: if the root path setting is not set.
             RuntimeError: if the root path is not found.
     
         Returns:
             url (str): URL of Nucleus server with root path to assets folder.
-            Returns None if Nucleus server not found.
+        
+    """
+async def get_assets_root_path_async(*, skip_check: bool = False) -> str:
+    """
+    Tries to find the root path to the Isaac Sim assets on a Nucleus server (asynchronous version).
+    
+        Args:
+            skip_check (bool): If True, skip the checking step to verify that the resolved path exists.
+    
+        Raises:
+            RuntimeError: if the root path setting is not set.
+            RuntimeError: if the root path is not found.
+    
+        Returns:
+            url (str): URL of Nucleus server with root path to assets folder.
         
     """
 def get_assets_server() -> typing.Optional[str]:
@@ -178,7 +183,7 @@ def get_full_asset_path(path: str) -> typing.Optional[str]:
             Returns None if assets not found.
         
     """
-def get_full_asset_path_async(path: str) -> typing.Optional[str]:
+async def get_full_asset_path_async(path: str) -> typing.Optional[str]:
     """
     Tries to find the full asset path on connected servers (asynchronous version).
     
@@ -212,7 +217,7 @@ def get_server_path(suffix: str = '') -> typing.Optional[str]:
             Returns None if Nucleus server not found.
         
     """
-def get_server_path_async(suffix: str = '') -> typing.Optional[str]:
+async def get_server_path_async(suffix: str = '') -> typing.Optional[str]:
     """
     Tries to find a Nucleus server with specific path (asynchronous version).
     
@@ -251,7 +256,7 @@ def is_dir(path: str) -> bool:
             bool: True if path is a folder
         
     """
-def is_dir_async(path: str) -> bool:
+async def is_dir_async(path: str) -> bool:
     """
     Check if path is a folder
     
@@ -273,7 +278,7 @@ def is_file(path: str) -> bool:
             bool: True if path is a file
         
     """
-def is_file_async(path: str) -> bool:
+async def is_file_async(path: str) -> bool:
     """
     Check if path is a file
     
@@ -323,3 +328,5 @@ def verify_asset_root_path(path: str) -> typing.Tuple[omni.client.impl._omniclie
             ver (str): Version of Isaac Sim assets
         
     """
+DEFAULT_ASSET_ROOT_PATH_SETTING: str = '/persistent/isaac/asset_root/default'
+DEFAULT_ASSET_ROOT_TIMEOUT_SETTING: str = '/persistent/isaac/asset_root/timeout'

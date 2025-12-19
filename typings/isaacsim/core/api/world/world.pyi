@@ -31,8 +31,7 @@ class World(isaacsim.core.api.simulation_context.simulation_context.SimulationCo
         a Scene. Besides this, the object is bound to a short keyword that facilitates objects retrievals,
         like in a dict.
     
-        Checkout the required tutorials at
-        https://docs.omniverse.nvidia.com/app_isaacsim/app_isaacsim/overview.html
+        Checkout the required tutorials at https://docs.isaacsim.omniverse.nvidia.com/latest/index.html
     
         Args:
             physics_dt (Optional[float], optional): dt between physics steps. Defaults to None.
@@ -280,7 +279,7 @@ class World(isaacsim.core.api.simulation_context.simulation_context.SimulationCo
                     >>> world.reset()
                 
         """
-    def reset_async(self, soft: bool = False) -> None:
+    async def reset_async(self, soft: bool = False) -> None:
         """
         Reset the stage to its initial state and each object included in the Scene to its default state
                     as specified by the ``set_default_state`` and ``__init__`` methods
@@ -376,7 +375,7 @@ class World(isaacsim.core.api.simulation_context.simulation_context.SimulationCo
                     >>> run_coroutine(task())
                 
         """
-    def step(self, render: bool = True, step_sim: bool = True) -> None:
+    def step(self, render: bool = True, step_sim: bool = True, update_fabric: bool = False) -> None:
         """
         Step the physics simulation while rendering or without.
         
@@ -395,6 +394,10 @@ class World(isaacsim.core.api.simulation_context.simulation_context.SimulationCo
                                              app UI will be frozen (since its not rendering) in this case.
                                              Defaults to True.
                     step_sim (bool): True to step simulation (physics and/or rendering)
+                    update_fabric (bool): Whether to force the update of the physics data to fabric when performing a physics-only
+                                          step (without rendering). This flag should be enabled when it is desired to read updated
+                                          data using the fabric interface after performing a physics-only step
+                                          (e.g., XFormPrim's world transform).
         
                 Example:
         
@@ -403,7 +406,7 @@ class World(isaacsim.core.api.simulation_context.simulation_context.SimulationCo
                     >>> world.step()
                 
         """
-    def step_async(self, step_size: typing.Optional[float] = None) -> None:
+    async def step_async(self, step_size: typing.Optional[float] = None) -> None:
         """
         Call all functions that should be called pre stepping the physics
         

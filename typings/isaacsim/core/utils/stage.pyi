@@ -130,7 +130,7 @@ def create_new_stage() -> pxr.Usd.Stage:
                             pathResolverContext=<invalid repr>)
         
     """
-def create_new_stage_async() -> None:
+async def create_new_stage_async() -> None:
     """
     Create a new stage (asynchronous version).
     
@@ -319,7 +319,7 @@ def open_stage(usd_path: str) -> bool:
             True
         
     """
-def open_stage_async(usd_path: str) -> typing.Tuple[bool, int]:
+async def open_stage_async(usd_path: str) -> typing.Tuple[bool, int]:
     """
     Open the given usd file and replace currently opened stage (asynchronous version).
     
@@ -524,7 +524,7 @@ def update_stage() -> None:
             >>> stage_utils.update_stage()
         
     """
-def update_stage_async() -> None:
+async def update_stage_async() -> None:
     """
     Update the current USD stage (asynchronous version).
     

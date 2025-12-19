@@ -246,7 +246,7 @@ def path_is_parent(parent_path, child_path):
             parent_path (str): The potential parent directory path.
             child_path (str): The path of the potential child.
     """
-def pull_extension_async(ext_item: ExtensionCommonInfo, on_pull_started_fn: typing.Callable = None):
+async def pull_extension_async(ext_item: ExtensionCommonInfo, on_pull_started_fn: typing.Callable = None):
     """
     Pulls an extension asynchronously.
     
@@ -274,7 +274,7 @@ COMMUNITY_TAB_TOGGLE_EVENT: int = 17022095773621968051
 COMMUNITY_TAB_TOGGLE_GLOBAL_EVENT: str = 'omni.kit.window.extensions.COMMUNITY_TAB_TOGGLE_EVENT'
 EXTENSION_PULL_STARTED_EVENT: int = 8509126198065146478
 EXTENSION_PULL_STARTED_GLOBAL_EVENT: str = 'omni.kit.window.extensions.EXTENSION_PULL_STARTED_EVENT'
-EXT_ROOT: str = '/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.window.extensions-1.4.26+8131b85d'
+EXT_ROOT: str = '/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.window.extensions-1.4.27+69cbf6ad'
 REGISTRIES_CHANGED_EVENT: int = 17790543992418514273
 REGISTRIES_CHANGED_GLOBAL_EVENT: str = 'omni.kit.registry.nucleus.REGISTRIES_CHANGED_EVENT'
 REGISTRIES_SETTING: str = '/exts/omni.kit.registry.nucleus/registries'

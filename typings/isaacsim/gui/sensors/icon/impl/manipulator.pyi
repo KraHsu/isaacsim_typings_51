@@ -7,8 +7,8 @@ from omni.kit.viewport import utility as vpUtil
 from omni import ui
 from omni.ui import scene as sc
 from pxr import Gf
-import pxr.Sdf
 from pxr import Sdf
+import pxr.Sdf
 __all__: list = ['IconManipulator', 'PreventOthers']
 class IconManipulator(omni.ui_scene._scene.Manipulator):
     def __init__(self, icon_scale: float = 1.0, **kwargs):

@@ -133,4 +133,4 @@ class OptionsWidget:
         
                 
         """
-ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.window.popup_dialog-2.0.24+8131b85d/icons/NvidiaDark')
+ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.window.popup_dialog-2.0.24+69cbf6ad/icons/NvidiaDark')

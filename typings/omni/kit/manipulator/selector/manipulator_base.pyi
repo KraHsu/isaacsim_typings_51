@@ -20,7 +20,7 @@ class ManipulatorBase(abc.ABC):
         The order of the manipulator is specified at carb.settings path `/persistent/exts/omni.kit.manipulator.selector/orders/<name>"`
         
     """
-    __abstractmethods__: typing.ClassVar[frozenset]  # value = frozenset({'enabled', 'on_selection_changed'})
+    __abstractmethods__: typing.ClassVar[frozenset]  # value = frozenset({'on_selection_changed', 'enabled'})
     _abc_impl: typing.ClassVar[_abc._abc_data]  # value = <_abc._abc_data object>
     def __del__(self):
         ...

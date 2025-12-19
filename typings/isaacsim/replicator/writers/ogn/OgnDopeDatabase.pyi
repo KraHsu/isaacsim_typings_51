@@ -16,8 +16,8 @@ import isaacsim.replicator.writers.ogn.python.nodes.OgnDope
 import numpy as numpy
 from omni.graph import core as og
 import omni.graph.core._impl.database
-from omni.graph.core import _omni_graph_core as _og
 import omni.graph.core._omni_graph_core
+from omni.graph.core import _omni_graph_core as _og
 from omni.graph.tools import ogn
 import sys as sys
 import traceback as traceback
@@ -66,7 +66,7 @@ class OgnDopeDatabase(omni.graph.core._impl.database.Database):
         
     """
     class ValuesForInputs(omni.graph.core._impl.database.DynamicAttributeAccess):
-        LOCAL_PROPERTY_NAMES: typing.ClassVar[set] = {'cameraModel', 'cameraFisheyeNominalHeight', 'cameraViewTransform', 'cameraRotation', 'horizontalAperture', 'cameraProjection', 'width', '_setting_locked', 'sdIMNumSemantics', 'focalLength', '_batchedReadValues', 'cameraFisheyeMaxFOV', 'cameraFisheyeOpticalCentre', 'sdIMMaxSemanticHierarchyDepth', 'cameraNearFar', 'sdIMMinSemanticIndex', '_batchedReadAttributes', 'exec', 'sdIMNumSemanticTokens', 'height', 'cameraFisheyeNominalWidth'}
+        LOCAL_PROPERTY_NAMES: typing.ClassVar[set] = {'cameraFisheyeMaxFOV', 'cameraNearFar', 'focalLength', 'cameraModel', 'horizontalAperture', 'cameraProjection', '_batchedReadAttributes', 'height', 'cameraFisheyeOpticalCentre', '_batchedReadValues', 'width', 'sdIMNumSemantics', 'exec', 'cameraFisheyeNominalHeight', 'cameraFisheyeNominalWidth', 'sdIMMinSemanticIndex', 'sdIMMaxSemanticHierarchyDepth', 'sdIMNumSemanticTokens', 'cameraViewTransform', 'cameraRotation', '_setting_locked'}
         boundingBox3d = ...
         cameraFisheyeMaxFOV = ...
         cameraFisheyeNominalHeight = ...
@@ -102,7 +102,7 @@ class OgnDopeDatabase(omni.graph.core._impl.database.Database):
         def _prefetch(self):
             ...
     class ValuesForOutputs(omni.graph.core._impl.database.DynamicAttributeAccess):
-        LOCAL_PROPERTY_NAMES: typing.ClassVar[set] = {'exec', 'width', 'height', '_batchedWriteValues', 'bufferSize', 'idToLabels'}
+        LOCAL_PROPERTY_NAMES: typing.ClassVar[set] = {'bufferSize', 'exec', 'idToLabels', 'height', 'width', '_batchedWriteValues'}
         bufferSize = ...
         data = ...
         exec = ...
@@ -164,7 +164,7 @@ class OgnDopeDatabase(omni.graph.core._impl.database.Database):
     GENERATOR_VERSION: typing.ClassVar[tuple] = (1, 79, 2)
     INTERFACE: typing.ClassVar[omni.graph.core._impl.database._AllAttributeDefinitions]  # value = <omni.graph.core._impl.database._AllAttributeDefinitions object>
     PER_NODE_DATA: typing.ClassVar[dict] = {}
-    TARGET_VERSION: typing.ClassVar[tuple] = (2, 184, 3)
+    TARGET_VERSION: typing.ClassVar[tuple] = (2, 184, 5)
     NODE_TYPE_CLASS = isaacsim.replicator.writers.ogn.python.nodes.OgnDope.OgnDope
     @staticmethod
     def deregister():

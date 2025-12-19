@@ -30,4 +30,4 @@ class AssetBrowserWindow(omni.ui._ui.Window):
 class BrowserWidget(omni.kit.browser.folder.core.property.tree_folder_browser_widget_ex.TreeFolderBrowserWidgetEx):
     def _on_thumbnail_size_changed(self, thumbnail_size: int) -> None:
         ...
-PROPERTY_STYLE: dict = {'RadioButton': {'background_color': 0, 'padding': 0}, 'RadioButton.Image': {'image_url': '/home/chris/videos/isaacsim/_build/linux-x86_64/release/exts/isaacsim.asset.browser/icons/radio_off.svg'}, 'RadioButton.Image:checked': {'image_url': '/home/chris/videos/isaacsim/_build/linux-x86_64/release/exts/isaacsim.asset.browser/icons/radio_on.svg'}}
+PROPERTY_STYLE: dict = {'RadioButton': {'background_color': 0, 'padding': 0}, 'RadioButton.Image': {'image_url': '/home/charles/workspace/isaac-sim-5.1.0/exts/isaacsim.asset.browser/icons/radio_off.svg'}, 'RadioButton.Image:checked': {'image_url': '/home/charles/workspace/isaac-sim-5.1.0/exts/isaacsim.asset.browser/icons/radio_on.svg'}, 'GridView.Item:selected': {'background_color': 1157627903, 'color': 4278237558}}

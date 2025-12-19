@@ -3,6 +3,7 @@ import _ctypes
 import builtins as builtins
 import ctypes as ctypes
 import inspect as inspect
+import math as math
 import numpy as np
 import numpy
 from numpy import typing as npt
@@ -18,10 +19,70 @@ import warp as warp
 from warp.fabric import fabricarray
 from warp.fabric import indexedfabricarray
 import zlib as zlib
-__all__: list[str] = ['ARRAY_MAX_DIMS', 'ARRAY_TYPE_FABRIC', 'ARRAY_TYPE_FABRIC_INDEXED', 'ARRAY_TYPE_INDEXED', 'ARRAY_TYPE_REGULAR', 'Any', 'Array', 'Bvh', 'BvhQuery', 'Cols', 'DType', 'Float', 'Generic', 'HashGrid', 'HashGridQuery', 'Int', 'LAUNCH_MAX_DIMS', 'Length', 'MarchingCubes', 'Matrix', 'Mesh', 'MeshQueryAABB', 'MeshQueryPoint', 'MeshQueryRay', 'NamedTuple', 'Quaternion', 'Rows', 'Scalar', 'T', 'Tile', 'TileBinaryMap', 'TileConstant', 'TileLoad', 'TileOnes', 'TileRange', 'TileShared', 'TileUnaryMap', 'TileZeros', 'Transformation', 'TypeVar', 'Vector', 'Volume', 'adj_batched_matmul', 'adj_matmul', 'array', 'array1d', 'array2d', 'array3d', 'array4d', 'array_ctype_from_interface', 'array_t', 'array_type_id', 'array_types', 'batched_matmul', 'bool', 'builtins', 'bvh_constructor_values', 'bvh_query_t', 'check_array_shape', 'check_index_array', 'constant', 'ctypes', 'dtype_from_numpy', 'dtype_to_numpy', 'fabricarray', 'float16', 'float32', 'float64', 'float_base', 'float_to_half_bits', 'float_types', 'from_ipc_handle', 'from_ptr', 'generic_types', 'get_args', 'get_origin', 'get_signature', 'get_type_code', 'half_bits_to_float', 'hash_grid_query_t', 'indexedarray', 'indexedarray1d', 'indexedarray2d', 'indexedarray3d', 'indexedarray4d', 'indexedarray_t', 'indexedfabricarray', 'infer_argument_types', 'inspect', 'int16', 'int32', 'int64', 'int8', 'int_base', 'int_tuple_type_hints', 'int_types', 'is_array', 'is_float', 'is_generic_signature', 'is_int', 'is_tile', 'is_value', 'launch_bounds_t', 'mat22', 'mat22d', 'mat22f', 'mat22h', 'mat33', 'mat33d', 'mat33f', 'mat33h', 'mat44', 'mat44d', 'mat44f', 'mat44h', 'matmul', 'matrix', 'mesh_query_aabb_t', 'mesh_query_point_t', 'mesh_query_ray_t', 'non_atomic_types', 'noncontiguous_array_base', 'np', 'np_dtype_to_warp_type', 'npt', 'quat', 'quatd', 'quaternion', 'quatf', 'quath', 'range_t', 'scalar_and_bool_types', 'scalar_base', 'scalar_short_name', 'scalar_types', 'scalars_equal', 'shape_t', 'simple_type_codes', 'spatial_matrix', 'spatial_matrixd', 'spatial_matrixf', 'spatial_matrixh', 'spatial_vector', 'spatial_vectord', 'spatial_vectorf', 'spatial_vectorh', 'strides_from_shape', 'struct', 'transform', 'transformation', 'transformd', 'transformf', 'transformh', 'type_ctype', 'type_is_float', 'type_is_generic', 'type_is_generic_scalar', 'type_is_int', 'type_is_matrix', 'type_is_quaternion', 'type_is_transformation', 'type_is_value', 'type_is_vector', 'type_length', 'type_matches_template', 'type_repr', 'type_scalar_type', 'type_size_in_bytes', 'type_to_warp', 'type_typestr', 'types_equal', 'uint16', 'uint32', 'uint64', 'uint8', 'value_types', 'vec2', 'vec2b', 'vec2d', 'vec2f', 'vec2h', 'vec2i', 'vec2l', 'vec2s', 'vec2ub', 'vec2ui', 'vec2ul', 'vec2us', 'vec3', 'vec3b', 'vec3d', 'vec3f', 'vec3h', 'vec3i', 'vec3l', 'vec3s', 'vec3ub', 'vec3ui', 'vec3ul', 'vec3us', 'vec4', 'vec4b', 'vec4d', 'vec4f', 'vec4h', 'vec4i', 'vec4l', 'vec4s', 'vec4ub', 'vec4ui', 'vec4ul', 'vec4us', 'vector', 'vector_types', 'void', 'warp', 'warp_type_to_np_dtype', 'zlib']
+__all__: list[str] = ['ARRAY_MAX_DIMS', 'ARRAY_TYPE_FABRIC', 'ARRAY_TYPE_FABRIC_INDEXED', 'ARRAY_TYPE_INDEXED', 'ARRAY_TYPE_REGULAR', 'Any', 'Array', 'Bvh', 'BvhQuery', 'Cols', 'DType', 'Float', 'Generic', 'HashGrid', 'HashGridQuery', 'Int', 'LAUNCH_MAX_DIMS', 'Length', 'MarchingCubes', 'Matrix', 'Mesh', 'MeshQueryAABB', 'MeshQueryPoint', 'MeshQueryRay', 'NamedTuple', 'Quaternion', 'Rows', 'Scalar', 'Shape', 'T', 'Tile', 'Transformation', 'TypeVar', 'Vector', 'Volume', 'adj_batched_matmul', 'adj_matmul', 'array', 'array1d', 'array2d', 'array3d', 'array4d', 'array_ctype_from_interface', 'array_t', 'array_type_id', 'array_types', 'batched_matmul', 'bool', 'builtins', 'bvh_constructor_values', 'check_array_shape', 'check_index_array', 'constant', 'ctypes', 'dtype_from_numpy', 'dtype_to_numpy', 'fabricarray', 'float16', 'float32', 'float64', 'float_base', 'float_to_half_bits', 'float_types', 'from_ipc_handle', 'from_ptr', 'generic_types', 'get_args', 'get_origin', 'get_signature', 'get_type_code', 'half_bits_to_float', 'indexedarray', 'indexedarray1d', 'indexedarray2d', 'indexedarray3d', 'indexedarray4d', 'indexedarray_t', 'indexedfabricarray', 'infer_argument_types', 'inspect', 'int16', 'int32', 'int64', 'int8', 'int_base', 'int_types', 'is_array', 'is_float', 'is_generic_signature', 'is_int', 'is_tile', 'is_tuple', 'is_value', 'launch_bounds_t', 'mat22', 'mat22d', 'mat22f', 'mat22h', 'mat33', 'mat33d', 'mat33f', 'mat33h', 'mat44', 'mat44d', 'mat44f', 'mat44h', 'math', 'matmul', 'matrix', 'non_atomic_types', 'noncontiguous_array_base', 'np', 'np_dtype_compatible_sets', 'np_dtype_is_compatible', 'np_dtype_to_warp_type', 'npt', 'quat', 'quatd', 'quaternion', 'quatf', 'quath', 'range_t', 'safe_len', 'scalar_and_bool_types', 'scalar_base', 'scalar_short_name', 'scalar_types', 'scalars_equal', 'seq_match_ellipsis', 'shape_t', 'simple_type_codes', 'spatial_matrix', 'spatial_matrixd', 'spatial_matrixf', 'spatial_matrixh', 'spatial_vector', 'spatial_vectord', 'spatial_vectorf', 'spatial_vectorh', 'strides_from_shape', 'struct', 'tile', 'transform', 'transformation', 'transformd', 'transformf', 'transformh', 'tuple_t', 'type_ctype', 'type_is_float', 'type_is_generic', 'type_is_generic_scalar', 'type_is_int', 'type_is_matrix', 'type_is_quaternion', 'type_is_transformation', 'type_is_value', 'type_is_vector', 'type_length', 'type_matches_template', 'type_repr', 'type_scalar_type', 'type_size', 'type_size_in_bytes', 'type_to_warp', 'type_typestr', 'types_equal', 'uint16', 'uint32', 'uint64', 'uint8', 'value_types', 'vec2', 'vec2b', 'vec2d', 'vec2f', 'vec2h', 'vec2i', 'vec2l', 'vec2s', 'vec2ub', 'vec2ui', 'vec2ul', 'vec2us', 'vec3', 'vec3b', 'vec3d', 'vec3f', 'vec3h', 'vec3i', 'vec3l', 'vec3s', 'vec3ub', 'vec3ui', 'vec3ul', 'vec3us', 'vec4', 'vec4b', 'vec4d', 'vec4f', 'vec4h', 'vec4i', 'vec4l', 'vec4s', 'vec4ub', 'vec4ui', 'vec4ul', 'vec4us', 'vector', 'vector_types', 'void', 'warp', 'warp_type_to_np_dtype', 'zlib']
 class Array(typing.Generic):
     __orig_bases__: typing.ClassVar[tuple]  # value = (typing.Generic[~DType])
     __parameters__: typing.ClassVar[tuple]  # value = (~DType)
+    def __add__(self, other) -> array:
+        ...
+    def __floordiv__(self, other) -> array:
+        ...
+    def __iadd__(self, other):
+        """
+        In-place addition operator.
+        """
+    def __ifloordiv__(self, other):
+        """
+        In-place floor division operator.
+        """
+    def __imod__(self, other):
+        """
+        In-place modulo operator.
+        """
+    def __imul__(self, other):
+        """
+        In-place multiplication operator.
+        """
+    def __ipow__(self, other):
+        """
+        In-place power operator.
+        """
+    def __isub__(self, other):
+        """
+        In-place subtraction operator.
+        """
+    def __itruediv__(self, other):
+        """
+        In-place division operator.
+        """
+    def __mod__(self, other) -> array:
+        ...
+    def __mul__(self, other) -> array:
+        ...
+    def __neg__(self) -> array:
+        ...
+    def __pos__(self) -> array:
+        ...
+    def __pow__(self, other) -> array:
+        ...
+    def __radd__(self, other) -> array:
+        ...
+    def __rfloordiv__(self, other) -> array:
+        ...
+    def __rmod__(self, other) -> array:
+        ...
+    def __rmul__(self, other) -> array:
+        ...
+    def __rpow__(self, other) -> array:
+        ...
+    def __rsub__(self, other) -> array:
+        ...
+    def __rtruediv__(self, other) -> array:
+        ...
+    def __sub__(self, other) -> array:
+        ...
+    def __truediv__(self, other) -> array:
+        ...
 class Bvh:
     @classmethod
     def __new__(cls, *args, **kwargs):
@@ -76,6 +137,11 @@ class Bvh:
                 This should be called after users modify the ``lowers`` or ``uppers`` arrays.
                 
         """
+class BvhQuery:
+    """
+    Object used to track state during BVH traversal.
+    """
+    _wp_native_name_: typing.ClassVar[str] = 'bvh_query_t'
 class HashGrid:
     @classmethod
     def __new__(cls, *args, **kwargs):
@@ -112,6 +178,11 @@ class HashGrid:
         """
     def reserve(self, num_points):
         ...
+class HashGridQuery:
+    """
+    Object used to track state during neighbor traversal.
+    """
+    _wp_native_name_: typing.ClassVar[str] = 'hash_grid_query_t'
 class MarchingCubes:
     @classmethod
     def __new__(cls, *args, **kwargs):
@@ -188,6 +259,9 @@ class Matrix(typing.Generic):
 class Mesh:
     class Var:
         @staticmethod
+        def dtype_to_ctype(t: type) -> str:
+            ...
+        @staticmethod
         def type_to_ctype(t: type, value_type: builtins.bool = False) -> str:
             ...
         def __init__(self, label: str, type: type, requires_grad: builtins.bool = False, constant: builtins.bool | None = None, prefix: builtins.bool = True, relative_lineno: int | None = None):
@@ -214,7 +288,7 @@ class Mesh:
         ...
     def __del__(self):
         ...
-    def __init__(self, points: array, indices: array, velocities: array | None = None, support_winding_number: bool = False, bvh_constructor: str | None = None):
+    def __init__(self, points: array, indices: array, velocities: array | None = None, support_winding_number: builtins.bool = False, bvh_constructor: str | None = None):
         """
         Class representing a triangle mesh.
         
@@ -267,48 +341,107 @@ class Mesh:
     @velocities.setter
     def velocities(self, velocities_new):
         ...
+class MeshQueryAABB:
+    """
+    Object used to track state during mesh traversal.
+    """
+    _wp_native_name_: typing.ClassVar[str] = 'mesh_query_aabb_t'
+class MeshQueryPoint:
+    """
+    Output for the mesh query point functions.
+    
+        Attributes:
+            result (bool): Whether a point is found within the given constraints.
+            sign (float32): A value < 0 if query point is inside the mesh, >=0 otherwise.
+                            Note that mesh must be watertight for this to be robust
+            face (int32): Index of the closest face.
+            u (float32): Barycentric u coordinate of the closest point.
+            v (float32): Barycentric v coordinate of the closest point.
+    
+        See Also:
+            :func:`mesh_query_point`, :func:`mesh_query_point_no_sign`,
+            :func:`mesh_query_furthest_point_no_sign`,
+            :func:`mesh_query_point_sign_normal`,
+            and :func:`mesh_query_point_sign_winding_number`.
+        
+    """
+    class Var:
+        @staticmethod
+        def dtype_to_ctype(t: type) -> str:
+            ...
+        @staticmethod
+        def type_to_ctype(t: type, value_type: builtins.bool = False) -> str:
+            ...
+        def __init__(self, label: str, type: type, requires_grad: builtins.bool = False, constant: builtins.bool | None = None, prefix: builtins.bool = True, relative_lineno: int | None = None):
+            ...
+        def __str__(self):
+            ...
+        def ctype(self, value_type: builtins.bool = False) -> str:
+            ...
+        def emit(self, prefix: str = 'var'):
+            ...
+        def emit_adj(self):
+            ...
+        def mark_read(self):
+            """
+            Marks this Var as having been read from in a kernel (array only).
+            """
+        def mark_write(self, **kwargs):
+            """
+            Marks this Var has having been written to in a kernel (array only).
+            """
+    _wp_native_name_: typing.ClassVar[str] = 'mesh_query_point_t'
+    vars: typing.ClassVar[dict]  # value = {'result': <warp.codegen.Var object>, 'sign': <warp.codegen.Var object>, 'face': <warp.codegen.Var object>, 'u': <warp.codegen.Var object>, 'v': <warp.codegen.Var object>}
+class MeshQueryRay:
+    """
+    Output for the mesh query ray functions.
+    
+        Attributes:
+            result (bool): Whether a hit is found within the given constraints.
+            sign (float32): A value > 0 if the ray hit in front of the face, returns < 0 otherwise.
+            face (int32): Index of the closest face.
+            t (float32): Distance of the closest hit along the ray.
+            u (float32): Barycentric u coordinate of the closest hit.
+            v (float32): Barycentric v coordinate of the closest hit.
+            normal (vec3f): Face normal.
+    
+        See Also:
+            :func:`mesh_query_ray`.
+        
+    """
+    class Var:
+        @staticmethod
+        def dtype_to_ctype(t: type) -> str:
+            ...
+        @staticmethod
+        def type_to_ctype(t: type, value_type: builtins.bool = False) -> str:
+            ...
+        def __init__(self, label: str, type: type, requires_grad: builtins.bool = False, constant: builtins.bool | None = None, prefix: builtins.bool = True, relative_lineno: int | None = None):
+            ...
+        def __str__(self):
+            ...
+        def ctype(self, value_type: builtins.bool = False) -> str:
+            ...
+        def emit(self, prefix: str = 'var'):
+            ...
+        def emit_adj(self):
+            ...
+        def mark_read(self):
+            """
+            Marks this Var as having been read from in a kernel (array only).
+            """
+        def mark_write(self, **kwargs):
+            """
+            Marks this Var has having been written to in a kernel (array only).
+            """
+    _wp_native_name_: typing.ClassVar[str] = 'mesh_query_ray_t'
+    vars: typing.ClassVar[dict]  # value = {'result': <warp.codegen.Var object>, 'sign': <warp.codegen.Var object>, 'face': <warp.codegen.Var object>, 't': <warp.codegen.Var object>, 'u': <warp.codegen.Var object>, 'v': <warp.codegen.Var object>, 'normal': <warp.codegen.Var object>}
 class Quaternion(typing.Generic):
     __orig_bases__: typing.ClassVar[tuple]  # value = (typing.Generic[~Float])
     __parameters__: typing.ClassVar[tuple]  # value = (~Float)
-class Tile:
-    alignment: typing.ClassVar[int] = 16
-    @staticmethod
-    def round_up(bytes):
-        ...
-    def __init__(self, dtype, shape, op = None, storage = 'register', layout = 'rowmajor', strides = None, owner = True):
-        ...
-    def align(self, bytes):
-        ...
-    def cinit(self, requires_grad = False):
-        ...
-    def ctype(self):
-        ...
-    def size_in_bytes(self):
-        ...
-class TileBinaryMap(Tile):
-    def __init__(self, a, b, dtype = None, storage = 'register'):
-        ...
-class TileConstant(Tile):
-    def __init__(self, dtype, shape):
-        ...
-class TileLoad(Tile):
-    def __init__(self, array, shape, storage = 'register'):
-        ...
-class TileOnes(Tile):
-    def __init__(self, dtype, shape, storage = 'register'):
-        ...
-class TileRange(Tile):
-    def __init__(self, dtype, start, stop, step, storage = 'register'):
-        ...
-class TileShared(Tile):
-    def __init__(self, t):
-        ...
-class TileUnaryMap(Tile):
-    def __init__(self, t, dtype = None, storage = 'register'):
-        ...
-class TileZeros(Tile):
-    def __init__(self, dtype, shape, storage = 'register'):
-        ...
+class Tile(typing.Generic):
+    __orig_bases__: typing.ClassVar[tuple]  # value = (typing.Generic[~DType, ~Shape])
+    __parameters__: typing.ClassVar[tuple]  # value = (~DType, ~Shape)
 class Transformation(typing.Generic):
     __orig_bases__: typing.ClassVar[tuple]  # value = (typing.Generic[~Float])
     __parameters__: typing.ClassVar[tuple]  # value = (~Float)
@@ -390,7 +523,7 @@ class Volume:
     LINEAR: typing.ClassVar[int] = 1
     _nvdb_index_types: typing.ClassVar[tuple] = ('Index', 'OnIndex', 'IndexMask', 'OnIndexMask')
     _nvdb_type_to_dtype: typing.ClassVar[dict] = {'float': float32, 'double': float64, 'int16': int16, 'int32': int32, 'int64': int64, 'Vec3f': vec3f, 'Vec3d': vec3d, 'Half': float16, 'uint32': uint32, 'bool': bool, 'Vec4f': vec4f, 'Vec4d': vec4d, 'Vec3u8': vec3ub, 'Vec3u16': vec3us, 'uint8': uint8}
-    _supported_allocation_types: typing.ClassVar[list] = ['int32', 'float', 'Vec3f', 'Vec4f']
+    _supported_allocation_types: typing.ClassVar[tuple] = ('int32', 'float', 'Vec3f', 'Vec4f')
     @staticmethod
     def _fill_transform_buffers(voxel_size: float | list[float], translation, transform):
         ...
@@ -422,7 +555,7 @@ class Volume:
                 
         """
     @classmethod
-    def allocate_by_tiles(cls, tile_points: array, voxel_size: float | list[float] = None, bg_value = 0.0, translation = (0.0, 0.0, 0.0), device = None, transform = None) -> Volume:
+    def allocate_by_tiles(cls, tile_points: array, voxel_size: float | list[float] | None = None, bg_value = 0.0, translation = (0.0, 0.0, 0.0), device = None, transform = None) -> Volume:
         """
         Allocate a new Volume with active tiles for each point tile_points.
         
@@ -450,7 +583,7 @@ class Volume:
                 
         """
     @classmethod
-    def allocate_by_voxels(cls, voxel_points: array, voxel_size: float | list[float] = None, translation = (0.0, 0.0, 0.0), device = None, transform = None) -> Volume:
+    def allocate_by_voxels(cls, voxel_points: array, voxel_size: float | list[float] | None = None, translation = (0.0, 0.0, 0.0), device = None, transform = None) -> Volume:
         """
         Allocate a new Volume with active voxel for each point voxel_points.
         
@@ -636,8 +769,8 @@ class array(Array):
             ndim (int): The number of array dimensions.
             size (int): The number of items in the array.
             capacity (int): The amount of memory in bytes allocated for this array.
-            shape (Tuple[int]): Dimensions of the array.
-            strides (Tuple[int]): Number of bytes in each dimension between successive elements of the array.
+            shape (tuple[int]): Dimensions of the array.
+            strides (tuple[int]): Number of bytes in each dimension between successive elements of the array.
             ptr (int): Pointer to underlying memory allocation backing the array.
             device (Device): The device where the array's memory allocation resides.
             pinned (bool): Indicates whether the array was allocated in pinned host memory.
@@ -663,7 +796,7 @@ class array(Array):
         ...
     def __getitem__(self, key):
         ...
-    def __init__(self, data: list | tuple | npt.NDArray | None = None, dtype: typing.Any = typing.Any, shape: int | tuple[int, ...] | list[int] | None = None, strides: tuple[int, ...] | None = None, length: int | None = None, ptr: int | None = None, capacity: int | None = None, device = None, pinned: builtins.bool = False, copy: builtins.bool = True, owner: builtins.bool = False, deleter: typing.Callable[[int, int], None] | None = None, ndim: int | None = None, grad: array | None = None, requires_grad: builtins.bool = False):
+    def __init__(self, data: list | tuple | npt.NDArray | None = None, dtype: typing.Any = typing.Any, shape: int | tuple[int, ...] | list[int] | None = None, strides: tuple[int, ...] | None = None, ptr: int | None = None, capacity: int | None = None, device = None, pinned: builtins.bool = False, copy: builtins.bool = True, deleter: typing.Callable[[int, int], None] | None = None, ndim: int | None = None, grad: array | None = None, requires_grad: builtins.bool = False):
         """
         Constructs a new Warp array object
         
@@ -676,7 +809,7 @@ class array(Array):
                 allocation should reside on the same device given by the device argument, and the user should set the length
                 and dtype parameter appropriately.
         
-                If neither ``data`` nor ``ptr`` are specified, the ``shape`` or ``length`` arguments are checked next.
+                If neither ``data`` nor ``ptr`` are specified, the ``shape`` argument is checked next.
                 This construction path can be used to create new uninitialized arrays, but users are encouraged to call
                 ``wp.empty()``, ``wp.zeros()``, or ``wp.full()`` instead to create new arrays.
         
@@ -689,14 +822,11 @@ class array(Array):
                     dtype: One of the available `data types <#data-types>`_, such as :class:`warp.float32`, :class:`warp.mat33`, or a custom `struct <#structs>`_. If dtype is ``Any`` and data is an ndarray, then it will be inferred from the array data type
                     shape: Dimensions of the array
                     strides: Number of bytes in each dimension between successive elements of the array
-                    length: Number of elements of the data type (deprecated, users should use ``shape`` argument)
                     ptr: Address of an external memory address to alias (``data`` should be ``None``)
                     capacity: Maximum size in bytes of the ``ptr`` allocation (``data`` should be ``None``)
                     device (Devicelike): Device the array lives on
                     copy: Whether the incoming ``data`` will be copied or aliased. Aliasing requires that
                         the incoming ``data`` already lives on the ``device`` specified and the data types match.
-                    owner: Whether the array will try to deallocate the underlying memory when it is deleted
-                        (deprecated, pass ``deleter`` if you wish to transfer ownership to Warp)
                     deleter: Function to be called when the array is deleted, taking two arguments: pointer and size
                     requires_grad: Whether or not gradients will be tracked for this array, see :class:`warp.Tape` for details
                     grad: The array in which to accumulate gradients in the backward pass. If ``None`` and ``requires_grad`` is ``True``,
@@ -881,7 +1011,7 @@ class array(Array):
     def vars(self):
         ...
 class array_t(_ctypes.Structure):
-    _fields_: typing.ClassVar[list] = [('data', ctypes.c_ulong), ('grad', ctypes.c_ulong), ('shape', c_int_Array_4), ('strides', c_int_Array_4), ('ndim', ctypes.c_int)]
+    _fields_: typing.ClassVar[tuple] = (('data', ctypes.c_ulong), ('grad', ctypes.c_ulong), ('shape', c_int_Array_4), ('strides', c_int_Array_4), ('ndim', ctypes.c_int))
     _numpy_dtype_: typing.ClassVar[dict] = {'names': ['data', 'grad', 'shape', 'strides', 'ndim'], 'formats': ['u8', 'u8', '4i4', '4i4', 'i4'], 'offsets': [0, 8, 16, 32, 48], 'itemsize': 56}
     @classmethod
     def numpy_dtype(cls):
@@ -901,12 +1031,6 @@ class bool:
         ...
     def __int__(self) -> int:
         ...
-class bvh_query_t:
-    """
-    Object used to track state during BVH traversal.
-    """
-    def __init__(self):
-        ...
 class float16(float_base):
     _length_: typing.ClassVar[int] = 1
     _type_ = ctypes.c_ushort
@@ -918,12 +1042,6 @@ class float64(float_base):
     _type_ = ctypes.c_double
 class float_base(scalar_base):
     pass
-class hash_grid_query_t:
-    """
-    Object used to track state during neighbor traversal.
-    """
-    def __init__(self):
-        ...
 class indexedarray(noncontiguous_array_base):
     __parameters__: typing.ClassVar[tuple] = tuple()
     _vars = None
@@ -939,7 +1057,7 @@ class indexedarray(noncontiguous_array_base):
     def vars(self):
         ...
 class indexedarray_t(_ctypes.Structure):
-    _fields_: typing.ClassVar[list] = [('data', array_t), ('indices', c_void_p_Array_4), ('shape', c_int_Array_4)]
+    _fields_: typing.ClassVar[tuple] = (('data', array_t), ('indices', c_void_p_Array_4), ('shape', c_int_Array_4))
     def __init__(self, data, indices, shape):
         ...
 class int16(int_base):
@@ -958,7 +1076,7 @@ class int_base(scalar_base):
     def __index__(self) -> int:
         ...
 class launch_bounds_t(_ctypes.Structure):
-    _fields_: typing.ClassVar[list] = [('shape', c_int_Array_4), ('ndim', ctypes.c_int), ('size', ctypes.c_ulong)]
+    _fields_: typing.ClassVar[tuple] = (('shape', c_int_Array_4), ('ndim', ctypes.c_int), ('size', ctypes.c_ulong))
     def __init__(self, shape: int | typing.Sequence[int]):
         ...
 class mat22d(matrix.<locals>.mat_t):
@@ -979,94 +1097,6 @@ class mat44f(matrix.<locals>.mat_t):
     pass
 class mat44h(matrix.<locals>.mat_t):
     pass
-class mesh_query_aabb_t:
-    """
-    Object used to track state during mesh traversal.
-    """
-    def __init__(self):
-        ...
-class mesh_query_point_t:
-    """
-    Output for the mesh query point functions.
-    
-        Attributes:
-            result (bool): Whether a point is found within the given constraints.
-            sign (float32): A value < 0 if query point is inside the mesh, >=0 otherwise.
-                            Note that mesh must be watertight for this to be robust
-            face (int32): Index of the closest face.
-            u (float32): Barycentric u coordinate of the closest point.
-            v (float32): Barycentric v coordinate of the closest point.
-    
-        See Also:
-            :func:`mesh_query_point`, :func:`mesh_query_point_no_sign`,
-            :func:`mesh_query_furthest_point_no_sign`,
-            :func:`mesh_query_point_sign_normal`,
-            and :func:`mesh_query_point_sign_winding_number`.
-        
-    """
-    class Var:
-        @staticmethod
-        def type_to_ctype(t: type, value_type: builtins.bool = False) -> str:
-            ...
-        def __init__(self, label: str, type: type, requires_grad: builtins.bool = False, constant: builtins.bool | None = None, prefix: builtins.bool = True, relative_lineno: int | None = None):
-            ...
-        def __str__(self):
-            ...
-        def ctype(self, value_type: builtins.bool = False) -> str:
-            ...
-        def emit(self, prefix: str = 'var'):
-            ...
-        def emit_adj(self):
-            ...
-        def mark_read(self):
-            """
-            Marks this Var as having been read from in a kernel (array only).
-            """
-        def mark_write(self, **kwargs):
-            """
-            Marks this Var has having been written to in a kernel (array only).
-            """
-    vars: typing.ClassVar[dict]  # value = {'result': <warp.codegen.Var object>, 'sign': <warp.codegen.Var object>, 'face': <warp.codegen.Var object>, 'u': <warp.codegen.Var object>, 'v': <warp.codegen.Var object>}
-class mesh_query_ray_t:
-    """
-    Output for the mesh query ray functions.
-    
-        Attributes:
-            result (bool): Whether a hit is found within the given constraints.
-            sign (float32): A value > 0 if the ray hit in front of the face, returns < 0 otherwise.
-            face (int32): Index of the closest face.
-            t (float32): Distance of the closest hit along the ray.
-            u (float32): Barycentric u coordinate of the closest hit.
-            v (float32): Barycentric v coordinate of the closest hit.
-            normal (vec3f): Face normal.
-    
-        See Also:
-            :func:`mesh_query_ray`.
-        
-    """
-    class Var:
-        @staticmethod
-        def type_to_ctype(t: type, value_type: builtins.bool = False) -> str:
-            ...
-        def __init__(self, label: str, type: type, requires_grad: builtins.bool = False, constant: builtins.bool | None = None, prefix: builtins.bool = True, relative_lineno: int | None = None):
-            ...
-        def __str__(self):
-            ...
-        def ctype(self, value_type: builtins.bool = False) -> str:
-            ...
-        def emit(self, prefix: str = 'var'):
-            ...
-        def emit_adj(self):
-            ...
-        def mark_read(self):
-            """
-            Marks this Var as having been read from in a kernel (array only).
-            """
-        def mark_write(self, **kwargs):
-            """
-            Marks this Var has having been written to in a kernel (array only).
-            """
-    vars: typing.ClassVar[dict]  # value = {'result': <warp.codegen.Var object>, 'sign': <warp.codegen.Var object>, 'face': <warp.codegen.Var object>, 't': <warp.codegen.Var object>, 'u': <warp.codegen.Var object>, 'v': <warp.codegen.Var object>, 'normal': <warp.codegen.Var object>}
 class noncontiguous_array_base(Array):
     __orig_bases__: typing.ClassVar[tuple]  # value = (warp.types.Array[~T])
     __parameters__: typing.ClassVar[tuple]  # value = (~T)
@@ -1129,7 +1159,7 @@ class scalar_base:
     def __truediv__(self, y):
         ...
 class shape_t(_ctypes.Structure):
-    _fields_: typing.ClassVar[list] = [('dims', c_int_Array_4)]
+    _fields_: typing.ClassVar[tuple] = (('dims', c_int_Array_4))
     def __init__(self):
         ...
 class spatial_matrixd(matrix.<locals>.mat_t):
@@ -1144,12 +1174,48 @@ class spatial_vectorf(vector.<locals>.vec_t):
     pass
 class spatial_vectorh(vector.<locals>.vec_t):
     pass
+class tile(Tile):
+    """
+    A Warp tile object.
+    
+        Attributes:
+            dtype (DType): The data type of the tile
+            shape (Shape): Dimensions of the tile
+            storage (str): 'register' or 'shared' memory storage
+            layout (str): 'rowmajor' or 'colmajor' layout
+            strides (tuple[int]): Number of tile elements between successive tile entries in each dimension
+            size (int): Total number of tile elements
+            owner (bool): Whether this tile aliases or owns its data
+        
+    """
+    __orig_bases__: typing.ClassVar[tuple]  # value = (warp.types.Tile[~DType, ~Shape])
+    __parameters__: typing.ClassVar[tuple]  # value = (~DType, ~Shape)
+    alignment: typing.ClassVar[int] = 16
+    @staticmethod
+    def round_up(bytes):
+        ...
+    def __init__(self, dtype: typing.Any, shape: tuple[int, ...] | list[int], storage: str = 'register', layout: str = 'rowmajor', strides: tuple[int, ...] | None = None, owner: builtins.bool = True):
+        ...
+    def align(self, bytes):
+        ...
+    def cinit(self, requires_grad = False):
+        ...
+    def ctype(self):
+        ...
+    def size_in_bytes(self):
+        ...
 class transformd(transformation.<locals>.transform_t):
     pass
 class transformf(transformation.<locals>.transform_t):
     pass
 class transformh(transformation.<locals>.transform_t):
     pass
+class tuple_t:
+    """
+    Used during codegen to store multiple values into a single variable.
+    """
+    def __init__(self, types, values):
+        ...
 class uint16(int_base):
     _length_: typing.ClassVar[int] = 1
     _type_ = ctypes.c_ushort
@@ -1233,7 +1299,7 @@ class void:
         ...
 def _close_cuda_ipc_handle(ptr, size):
     ...
-def _is_contiguous_vec_like_array(array, vec_length: int, scalar_types: tuple[type]) -> bool:
+def _is_contiguous_vec_like_array(array, vec_length: int, scalar_types: tuple[type]) -> builtins.bool:
     ...
 def adj_batched_matmul(a: array3d, b: array3d, c: array3d, adj_a: array3d, adj_b: array3d, adj_c: array3d, adj_d: array3d, alpha: float = 1.0, beta: float = 0.0, allow_tf32x3_arith: builtins.bool = False):
     """
@@ -1371,9 +1437,19 @@ def indexedarray3d(*args, **kwargs):
     ...
 def indexedarray4d(*args, **kwargs):
     ...
-def infer_argument_types(args, template_types, arg_names = None):
+def infer_argument_types(args: list[typing.Any], template_types, arg_names: list[str] | None = None) -> list[type]:
     """
     Resolve argument types with the given list of template types.
+    
+        Args:
+            args: List of arguments to infer types for.
+            template_types: List of template types to match against.
+            arg_names: List of argument names to use for error messages.
+    
+        Raises:
+            RuntimeError: Number of arguments must match number of template types.
+            TypeError: Unable to infer the type of an argument.
+        
     """
 def is_array(a) -> builtins.bool:
     """
@@ -1386,6 +1462,8 @@ def is_generic_signature(sig):
 def is_int(x: typing.Any) -> builtins.bool:
     ...
 def is_tile(t):
+    ...
+def is_tuple(t) -> builtins.bool:
     ...
 def is_value(x: typing.Any) -> builtins.bool:
     ...
@@ -1411,11 +1489,19 @@ def matmul(a: array2d, b: array2d, c: array2d, d: array2d, alpha: float = 1.0, b
     """
 def matrix(shape, dtype):
     ...
+def np_dtype_is_compatible(numpy_dtype: np.dtype, warp_dtype) -> builtins.bool:
+    """
+    Evaluate whether the given NumPy dtype is compatible with the given Warp dtype.
+    """
 def quaternion(dtype = typing.Any):
+    ...
+def safe_len(obj):
     ...
 def scalar_short_name(t):
     ...
 def scalars_equal(a, b, match_generic = False):
+    ...
+def seq_match_ellipsis(a, b, match_generic = False) -> bool:
     ...
 def strides_from_shape(shape: tuple, dtype):
     ...
@@ -1441,7 +1527,7 @@ def type_is_value(x: typing.Any) -> builtins.bool:
     ...
 def type_is_vector(t):
     ...
-def type_length(dtype):
+def type_length(obj):
     ...
 def type_matches_template(arg_type, template_type):
     """
@@ -1451,9 +1537,11 @@ def type_matches_template(arg_type, template_type):
         match the template type annotations.  The template_type can be generic, but the arg_type must be concrete.
         
     """
-def type_repr(t):
+def type_repr(t) -> str:
     ...
 def type_scalar_type(dtype):
+    ...
+def type_size(dtype):
     ...
 def type_size_in_bytes(dtype: type) -> int:
     ...
@@ -1478,27 +1566,23 @@ LAUNCH_MAX_DIMS: int = 4
 Length: typing.TypeVar  # value = ~Length
 Rows: typing.TypeVar  # value = ~Rows
 Scalar: typing.TypeVar  # value = ~Scalar
+Shape: typing.TypeVar  # value = ~Shape
 T: typing.TypeVar  # value = ~T
 _type_size_cache: dict = {float: 4, int: 4}
 array_types: tuple = (array, indexedarray, warp.fabric.fabricarray, warp.fabric.indexedfabricarray)
 bvh_constructor_values: dict = {'sah': 0, 'median': 1, 'lbvh': 2}
 float_types: tuple = (float16, float32, float64)
 generic_types: tuple  # value = (typing.Any, ~Scalar, ~Float, ~Int)
-int_tuple_type_hints: dict  # value = {typing.Tuple[int]: 1, typing.Tuple[int, int]: 2, typing.Tuple[int, int, int]: 3, typing.Tuple[int, int, int, int]: 4, typing.Tuple[int, ...]: -1}
 int_types: tuple = (int8, uint8, int16, uint16, int32, uint32, int64, uint64)
 non_atomic_types: tuple = (int8, uint8, int16, uint16, int64)
+np_dtype_compatible_sets: dict  # value = {dtype('bool'): {int8, uint8, bool}, dtype('int8'): {int8, uint8, bool}, dtype('uint8'): {int8, uint8, bool}, dtype('int16'): {uint16, int16}, dtype('uint16'): {uint16, int16}, dtype('int32'): {int32, uint32}, dtype('int64'): {uint64, int64}, dtype('uint32'): {int32, uint32}, dtype('uint64'): {uint64, int64}, dtype('float16'): {float16}, dtype('float32'): {float32}, dtype('float64'): {float64}}
 np_dtype_to_warp_type: dict  # value = {numpy.bool_: bool, numpy.int8: int8, numpy.uint8: uint8, numpy.int16: int16, numpy.uint16: uint16, numpy.int32: int32, numpy.int64: int64, numpy.uint32: uint32, numpy.uint64: uint64, numpy.float16: float16, numpy.float32: float32, numpy.float64: float64, dtype('bool'): bool, dtype('int8'): int8, dtype('uint8'): uint8, dtype('int16'): int16, dtype('uint16'): uint16, dtype('int32'): int32, dtype('int64'): int64, dtype('uint32'): uint32, dtype('uint64'): uint64, dtype('float16'): float16, dtype('float32'): float32, dtype('float64'): float64}
 scalar_and_bool_types: tuple = (int8, uint8, int16, uint16, int32, uint32, int64, uint64, float16, float32, float64, bool)
 scalar_types: tuple = (int8, uint8, int16, uint16, int32, uint32, int64, uint64, float16, float32, float64)
-simple_type_codes: dict = {int: 'i4', float: 'f4', bool: 'b', bool: 'b', str: 'str', int8: 'i1', int16: 'i2', int32: 'i4', int64: 'i8', uint8: 'u1', uint16: 'u2', uint32: 'u4', uint64: 'u8', float16: 'f2', float32: 'f4', float64: 'f8', shape_t: 'sh', range_t: 'rg', launch_bounds_t: 'lb', hash_grid_query_t: 'hgq', mesh_query_aabb_t: 'mqa', mesh_query_point_t: 'mqp', mesh_query_ray_t: 'mqr', bvh_query_t: 'bvhq'}
+simple_type_codes: dict = {int: 'i4', float: 'f4', bool: 'b', bool: 'b', str: 'str', int8: 'i1', int16: 'i2', int32: 'i4', int64: 'i8', uint8: 'u1', uint16: 'u2', uint32: 'u4', uint64: 'u8', float16: 'f2', float32: 'f4', float64: 'f8', shape_t: 'sh', range_t: 'rg', launch_bounds_t: 'lb', HashGridQuery: 'hgq', MeshQueryAABB: 'mqa', MeshQueryPoint: 'mqp', MeshQueryRay: 'mqr', BvhQuery: 'bvhq'}
 value_types: tuple = (int, float, bool, int8, uint8, int16, uint16, int32, uint32, int64, uint64, float16, float32, float64, bool)
 vector_types: tuple = (vec2b, vec2ub, vec2s, vec2us, vec2i, vec2ui, vec2l, vec2ul, vec2h, vec2f, vec2d, vec3b, vec3ub, vec3s, vec3us, vec3i, vec3ui, vec3l, vec3ul, vec3h, vec3f, vec3d, vec4b, vec4ub, vec4s, vec4us, vec4i, vec4ui, vec4l, vec4ul, vec4h, vec4f, vec4d, mat22h, mat22f, mat22d, mat33h, mat33f, mat33d, mat44h, mat44f, mat44d, quath, quatf, quatd, transformh, transformf, transformd, spatial_vectorh, spatial_vectorf, spatial_vectord, spatial_matrixh, spatial_matrixf, spatial_matrixd)
 warp_type_to_np_dtype: dict = {bool: numpy.bool_, int8: numpy.int8, int16: numpy.int16, int32: numpy.int32, int64: numpy.int64, uint8: numpy.uint8, uint16: numpy.uint16, uint32: numpy.uint32, uint64: numpy.uint64, float16: numpy.float16, float32: numpy.float32, float64: numpy.float64}
-BvhQuery = bvh_query_t
-HashGridQuery = hash_grid_query_t
-MeshQueryAABB = mesh_query_aabb_t
-MeshQueryPoint = mesh_query_point_t
-MeshQueryRay = mesh_query_ray_t
 mat22 = mat22f
 mat33 = mat33f
 mat44 = mat44f

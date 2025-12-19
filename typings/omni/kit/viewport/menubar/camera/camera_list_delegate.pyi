@@ -8,8 +8,8 @@ import omni.kit.viewport.menubar.core.model.usd_attribute_model
 from omni.kit.viewport.menubar.core.model.usd_attribute_model import USDAttributeModel
 from omni import ui
 import omni.ui._ui
-import pxr.Sdf
 from pxr import Sdf
+import pxr.Sdf
 __all__: list = ['CameraListDelegate']
 class CameraListDelegate(omni.kit.viewport.menubar.core.delegate.icon_menu_delegate.IconMenuDelegate):
     model: omni.kit.viewport.menubar.core.model.usd_attribute_model.USDAttributeModel

@@ -5,8 +5,8 @@ from enum import IntEnum
 from enum import auto
 import omni as omni
 from omni.kit.property.adapter.core.scripts.core_adapter import StageAdapter
-import pxr.Usd
 from pxr import Usd
+import pxr.Usd
 import typing
 __all__: list[str] = ['CorePropertyAdapterExtension', 'IntEnum', 'RegistryEventType', 'SceneDescriptionAdapterRegistry', 'StageAdapter', 'Usd', 'auto', 'carb', 'get_adapter_registry', 'omni']
 class CorePropertyAdapterExtension(omni.ext._extensions.IExt):

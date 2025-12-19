@@ -4,14 +4,14 @@ import omni as omni
 from omni.usd.commands.stage_helper import UsdStageHelper
 from omni.usd.commands.usd_commands import CreateShaderPrimFromSdrCommand
 from omni.usd.commands.usd_commands import DeletePrimsCommand
-import pxr.Sdf
 from pxr import Sdf
+import pxr.Sdf
 from pxr import Sdr
 from pxr import Tf
 from pxr import Usd
 from pxr import UsdGeom
-from pxr import UsdShade
 import pxr.UsdShade
+from pxr import UsdShade
 from pxr import UsdUI
 import typing
 from typing import Any

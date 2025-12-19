@@ -56,4 +56,4 @@ class VLine(omni.ui._ui.Line):
     def __init__(self, half: bool = False):
         ...
 FULL_LINE_HEIGHT: int = 20
-ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.browser.core-2.3.13/icons')
+ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.browser.core-2.3.13/icons')

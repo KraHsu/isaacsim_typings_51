@@ -36,8 +36,8 @@ class MdlNodeTreeDelegate(omni.kit.graph.editor.core.graph_editor_core_tree_dele
         """
         Saves the filtering text to use it when drawing the item
         """
-CURRENT_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.window.material_graph-1.8.23/omni/kit/window/material_graph')
-ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.window.material_graph-1.8.23/icons')
+CURRENT_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.window.material_graph-1.9.1/omni/kit/window/material_graph')
+ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.window.material_graph-1.9.1/icons')
 ICON_SIZE: int = 25
 ITEM_SIZE: int = 50
 SECTION_HEIGHT: int = 30

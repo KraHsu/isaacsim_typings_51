@@ -3,8 +3,8 @@ from isaacsim.core.prims.impl.geometry_prim import GeometryPrim
 import isaacsim.core.prims.impl.single_prim_wrapper
 from isaacsim.core.prims.impl.single_prim_wrapper import _SinglePrimWrapper
 import numpy as np
-from pxr import UsdGeom
 import pxr.UsdGeom
+from pxr import UsdGeom
 import torch as torch
 __all__: list[str] = ['GeometryPrim', 'SingleGeometryPrim', 'UsdGeom', 'np', 'torch']
 class SingleGeometryPrim(isaacsim.core.prims.impl.single_prim_wrapper._SinglePrimWrapper):

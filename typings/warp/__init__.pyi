@@ -10,8 +10,11 @@ from warp.context import Launch
 from warp.context import RegisteredGLBuffer
 from warp.context import Stream
 from warp.context import capture_begin
+from warp.context import capture_debug_dot_print
 from warp.context import capture_end
+from warp.context import capture_if
 from warp.context import capture_launch
+from warp.context import capture_while
 from warp.context import clone
 from warp.context import copy
 from warp.context import empty
@@ -103,9 +106,14 @@ from warp.torch import stream_from_torch
 from warp.torch import stream_to_torch
 from warp.torch import to_torch
 from warp.types import Bvh
+from warp.types import BvhQuery
 from warp.types import HashGrid
+from warp.types import HashGridQuery
 from warp.types import MarchingCubes
 from warp.types import Mesh
+from warp.types import MeshQueryAABB
+from warp.types import MeshQueryPoint
+from warp.types import MeshQueryRay
 from warp.types import Volume
 from warp.types import adj_batched_matmul
 from warp.types import adj_matmul
@@ -116,7 +124,6 @@ from warp.types import array3d
 from warp.types import array4d
 from warp.types import batched_matmul
 from warp.types import bool
-from warp.types import bvh_query_t as BvhQuery
 from warp.types import constant
 from warp.types import dtype_from_numpy
 from warp.types import dtype_to_numpy
@@ -125,7 +132,6 @@ from warp.types import float32
 from warp.types import float64
 from warp.types import from_ipc_handle
 from warp.types import from_ptr
-from warp.types import hash_grid_query_t as HashGridQuery
 from warp.types import indexedarray
 from warp.types import indexedarray1d
 from warp.types import indexedarray2d
@@ -136,34 +142,32 @@ from warp.types import int32
 from warp.types import int64
 from warp.types import int8
 from warp.types import mat22d
-from warp.types import mat22f as mat22
 from warp.types import mat22f
+from warp.types import mat22f as mat22
 from warp.types import mat22h
 from warp.types import mat33d
 from warp.types import mat33f as mat33
 from warp.types import mat33f
 from warp.types import mat33h
 from warp.types import mat44d
-from warp.types import mat44f
 from warp.types import mat44f as mat44
+from warp.types import mat44f
 from warp.types import mat44h
 from warp.types import matmul
 from warp.types import matrix as mat
-from warp.types import mesh_query_aabb_t as MeshQueryAABB
-from warp.types import mesh_query_point_t as MeshQueryPoint
-from warp.types import mesh_query_ray_t as MeshQueryRay
 from warp.types import quatd
-from warp.types import quatf as quat
 from warp.types import quatf
+from warp.types import quatf as quat
 from warp.types import quath
 from warp.types import spatial_matrixd
-from warp.types import spatial_matrixf
 from warp.types import spatial_matrixf as spatial_matrix
+from warp.types import spatial_matrixf
 from warp.types import spatial_matrixh
 from warp.types import spatial_vectord
 from warp.types import spatial_vectorf as spatial_vector
 from warp.types import spatial_vectorf
 from warp.types import spatial_vectorh
+from warp.types import tile
 from warp.types import transformd
 from warp.types import transformf as transform
 from warp.types import transformf
@@ -174,8 +178,8 @@ from warp.types import uint64
 from warp.types import uint8
 from warp.types import vec2b
 from warp.types import vec2d
-from warp.types import vec2f
 from warp.types import vec2f as vec2
+from warp.types import vec2f
 from warp.types import vec2h
 from warp.types import vec2i
 from warp.types import vec2l
@@ -217,6 +221,7 @@ from warp.utils import ScopedPeerAccess
 from warp.utils import ScopedStream
 from warp.utils import ScopedTimer
 from warp.utils import TimingResult
+from warp.utils import map
 from warp.utils import timing_begin
 from warp.utils import timing_end
 from warp.utils import timing_print
@@ -238,7 +243,7 @@ from . import thirdparty
 from . import torch
 from . import types
 from . import utils
-__all__: list[str] = ['Bvh', 'BvhQuery', 'E', 'Event', 'Float', 'Function', 'HALF_PI', 'HashGrid', 'HashGridQuery', 'INF', 'Int', 'Kernel', 'LN10', 'LN2', 'LOG10E', 'LOG2E', 'Launch', 'MarchingCubes', 'Mesh', 'MeshQueryAABB', 'MeshQueryPoint', 'MeshQueryRay', 'NAN', 'PHI', 'PI', 'RegisteredGLBuffer', 'Scalar', 'ScopedCapture', 'ScopedDevice', 'ScopedMempool', 'ScopedMempoolAccess', 'ScopedPeerAccess', 'ScopedStream', 'ScopedTimer', 'Stream', 'TAU', 'TIMING_ALL', 'TIMING_GRAPH', 'TIMING_KERNEL', 'TIMING_KERNEL_BUILTIN', 'TIMING_MEMCPY', 'TIMING_MEMSET', 'Tape', 'TimingResult', 'Volume', 'abs', 'acos', 'add', 'add_inplace', 'address', 'adj_batched_matmul', 'adj_matmul', 'argmax', 'argmin', 'array', 'array1d', 'array2d', 'array3d', 'array4d', 'array_store', 'asin', 'assign_copy', 'assign_inplace', 'atan', 'atan2', 'atomic_add', 'atomic_max', 'atomic_min', 'atomic_sub', 'batched_matmul', 'bit_and', 'bit_or', 'bit_xor', 'bool', 'build', 'builtins', 'capture_begin', 'capture_end', 'capture_launch', 'cbrt', 'ceil', 'clamp', 'clear_kernel_cache', 'clear_lto_cache', 'clone', 'codegen', 'config', 'constant', 'constants', 'context', 'copy', 'cos', 'cosh', 'cross', 'curlnoise', 'cw_div', 'cw_mul', 'ddot', 'degrees', 'dense_chol', 'dense_chol_batched', 'dense_gemm', 'dense_gemm_batched', 'dense_solve', 'dense_solve_batched', 'dense_subs', 'determinant', 'device_from_jax', 'device_from_paddle', 'device_from_torch', 'device_to_jax', 'device_to_paddle', 'device_to_torch', 'diag', 'div', 'dlpack', 'dot', 'dtype_from_jax', 'dtype_from_numpy', 'dtype_from_paddle', 'dtype_from_torch', 'dtype_to_jax', 'dtype_to_numpy', 'dtype_to_paddle', 'dtype_to_torch', 'e', 'empty', 'empty_like', 'event_from_ipc_handle', 'exp', 'expect_eq', 'expect_near', 'expect_neq', 'extract', 'fabric', 'fabricarray', 'fabricarrayarray', 'float16', 'float32', 'float64', 'floor', 'floordiv', 'force_load', 'frac', 'from_dlpack', 'from_ipc_handle', 'from_jax', 'from_numpy', 'from_paddle', 'from_ptr', 'from_torch', 'full', 'full_like', 'func', 'func_grad', 'func_native', 'func_replay', 'get_cuda_device', 'get_cuda_device_count', 'get_cuda_devices', 'get_device', 'get_devices', 'get_diag', 'get_event_elapsed_time', 'get_mempool_release_threshold', 'get_mempool_used_mem_current', 'get_mempool_used_mem_high', 'get_module', 'get_module_options', 'get_preferred_device', 'get_stream', 'half_pi', 'index', 'indexedarray', 'indexedarray1d', 'indexedarray2d', 'indexedarray3d', 'indexedarray4d', 'indexedfabricarray', 'indexedfabricarrayarray', 'indexref', 'inf', 'init', 'int16', 'int32', 'int64', 'int8', 'inverse', 'invert', 'is_cpu_available', 'is_cuda_available', 'is_device_available', 'is_mempool_access_enabled', 'is_mempool_access_supported', 'is_mempool_enabled', 'is_mempool_supported', 'is_peer_access_enabled', 'is_peer_access_supported', 'isfinite', 'isinf', 'isnan', 'jax', 'kernel', 'launch', 'launch_tiled', 'length', 'length_sq', 'lerp', 'ln10', 'ln2', 'load', 'load_module', 'log', 'log10', 'log10e', 'log2', 'log2e', 'lower_bound', 'lshift', 'map_cuda_device', 'mat', 'mat22', 'mat22d', 'mat22f', 'mat22h', 'mat33', 'mat33d', 'mat33f', 'mat33h', 'mat44', 'mat44d', 'mat44f', 'mat44h', 'math', 'matmul', 'max', 'min', 'mlp', 'mod', 'mul', 'nan', 'neg', 'noise', 'nonzero', 'norm_huber', 'norm_l1', 'norm_l2', 'norm_pseudo_huber', 'normalize', 'ones', 'ones_like', 'outer', 'overload', 'paddle', 'phi', 'pi', 'pnoise', 'poisson', 'pos', 'pow', 'printf', 'quat', 'quat_between_vectors', 'quat_from_axis_angle', 'quat_from_matrix', 'quat_identity', 'quat_inverse', 'quat_rotate', 'quat_rotate_inv', 'quat_rpy', 'quat_slerp', 'quat_to_axis_angle', 'quat_to_matrix', 'quatd', 'quatf', 'quath', 'radians', 'rand_init', 'randf', 'randi', 'randn', 'randu', 'record_event', 'rint', 'round', 'rshift', 'sample_cdf', 'sample_triangle', 'sample_unit_cube', 'sample_unit_disk', 'sample_unit_hemisphere', 'sample_unit_hemisphere_surface', 'sample_unit_ring', 'sample_unit_sphere', 'sample_unit_sphere_surface', 'sample_unit_square', 'select', 'set_device', 'set_mempool_access_enabled', 'set_mempool_enabled', 'set_mempool_release_threshold', 'set_module_options', 'set_peer_access_enabled', 'set_stream', 'sign', 'sim', 'sin', 'sinh', 'skew', 'smooth_normalize', 'smoothstep', 'spatial_bottom', 'spatial_cross', 'spatial_cross_dual', 'spatial_dot', 'spatial_jacobian', 'spatial_mass', 'spatial_matrix', 'spatial_matrixd', 'spatial_matrixf', 'spatial_matrixh', 'spatial_top', 'spatial_vector', 'spatial_vectord', 'spatial_vectorf', 'spatial_vectorh', 'sqrt', 'static', 'step', 'store', 'stream_from_paddle', 'stream_from_torch', 'stream_to_torch', 'struct', 'sub', 'sub_inplace', 'synchronize', 'synchronize_device', 'synchronize_event', 'synchronize_stream', 'tan', 'tanh', 'tape', 'tau', 'thirdparty', 'timing_begin', 'timing_end', 'timing_print', 'to_dlpack', 'to_jax', 'to_paddle', 'to_torch', 'torch', 'trace', 'transform', 'transform_expand', 'transform_from_matrix', 'transform_get_rotation', 'transform_get_translation', 'transform_identity', 'transform_inverse', 'transform_multiply', 'transform_point', 'transform_to_matrix', 'transform_vector', 'transformd', 'transformf', 'transformh', 'transpose', 'trunc', 'types', 'uint16', 'uint32', 'uint64', 'uint8', 'unmap_cuda_device', 'unot', 'utils', 'vec', 'vec2', 'vec2b', 'vec2d', 'vec2f', 'vec2h', 'vec2i', 'vec2l', 'vec2s', 'vec2ub', 'vec2ui', 'vec2ul', 'vec2us', 'vec3', 'vec3b', 'vec3d', 'vec3f', 'vec3h', 'vec3i', 'vec3l', 'vec3s', 'vec3ub', 'vec3ui', 'vec3ul', 'vec3us', 'vec4', 'vec4b', 'vec4d', 'vec4f', 'vec4h', 'vec4i', 'vec4l', 'vec4s', 'vec4ub', 'vec4ui', 'vec4ul', 'vec4us', 'view', 'volume_index_to_world', 'volume_index_to_world_dir', 'volume_lookup_f', 'volume_lookup_i', 'volume_lookup_index', 'volume_lookup_v', 'volume_sample_f', 'volume_sample_grad_f', 'volume_sample_i', 'volume_sample_v', 'volume_store_f', 'volume_store_i', 'volume_store_v', 'volume_world_to_index', 'volume_world_to_index_dir', 'wait_event', 'wait_stream', 'where', 'zeros', 'zeros_like']
+__all__: list[str] = ['Bvh', 'BvhQuery', 'E', 'Event', 'Float', 'Function', 'HALF_PI', 'HashGrid', 'HashGridQuery', 'INF', 'Int', 'Kernel', 'LN10', 'LN2', 'LOG10E', 'LOG2E', 'Launch', 'MarchingCubes', 'Mesh', 'MeshQueryAABB', 'MeshQueryPoint', 'MeshQueryRay', 'NAN', 'PHI', 'PI', 'RegisteredGLBuffer', 'Scalar', 'ScopedCapture', 'ScopedDevice', 'ScopedMempool', 'ScopedMempoolAccess', 'ScopedPeerAccess', 'ScopedStream', 'ScopedTimer', 'Stream', 'TAU', 'TIMING_ALL', 'TIMING_GRAPH', 'TIMING_KERNEL', 'TIMING_KERNEL_BUILTIN', 'TIMING_MEMCPY', 'TIMING_MEMSET', 'Tape', 'TimingResult', 'Volume', 'abs', 'acos', 'add', 'address', 'adj_batched_matmul', 'adj_matmul', 'argmax', 'argmin', 'array', 'array1d', 'array2d', 'array3d', 'array4d', 'array_store', 'asin', 'atan', 'atan2', 'atomic_add', 'atomic_cas', 'atomic_exch', 'atomic_max', 'atomic_min', 'atomic_sub', 'batched_matmul', 'bit_and', 'bit_or', 'bit_xor', 'block_dim', 'bool', 'build', 'builtins', 'capture_begin', 'capture_debug_dot_print', 'capture_end', 'capture_if', 'capture_launch', 'capture_while', 'cbrt', 'ceil', 'clamp', 'clear_kernel_cache', 'clear_lto_cache', 'clone', 'codegen', 'config', 'constant', 'constants', 'context', 'copy', 'cos', 'cosh', 'cross', 'curlnoise', 'cw_div', 'cw_mul', 'ddot', 'degrees', 'dense_chol', 'dense_chol_batched', 'dense_gemm', 'dense_gemm_batched', 'dense_solve', 'dense_solve_batched', 'dense_subs', 'determinant', 'device_from_jax', 'device_from_paddle', 'device_from_torch', 'device_to_jax', 'device_to_paddle', 'device_to_torch', 'diag', 'div', 'dlpack', 'dot', 'dtype_from_jax', 'dtype_from_numpy', 'dtype_from_paddle', 'dtype_from_torch', 'dtype_to_jax', 'dtype_to_numpy', 'dtype_to_paddle', 'dtype_to_torch', 'e', 'eig3', 'empty', 'empty_like', 'event_from_ipc_handle', 'exp', 'expect_eq', 'expect_near', 'extract', 'fabric', 'fabricarray', 'fabricarrayarray', 'float16', 'float32', 'float64', 'floor', 'floordiv', 'force_load', 'frac', 'from_dlpack', 'from_ipc_handle', 'from_jax', 'from_numpy', 'from_paddle', 'from_ptr', 'from_torch', 'full', 'full_like', 'func', 'func_grad', 'func_native', 'func_replay', 'get_cuda_device', 'get_cuda_device_count', 'get_cuda_devices', 'get_device', 'get_devices', 'get_diag', 'get_event_elapsed_time', 'get_mempool_release_threshold', 'get_mempool_used_mem_current', 'get_mempool_used_mem_high', 'get_module', 'get_module_options', 'get_preferred_device', 'get_stream', 'half_pi', 'index', 'indexedarray', 'indexedarray1d', 'indexedarray2d', 'indexedarray3d', 'indexedarray4d', 'indexedfabricarray', 'indexedfabricarrayarray', 'indexref', 'inf', 'init', 'int16', 'int32', 'int64', 'int8', 'inverse', 'invert', 'is_cpu_available', 'is_cuda_available', 'is_device_available', 'is_mempool_access_enabled', 'is_mempool_access_supported', 'is_mempool_enabled', 'is_mempool_supported', 'is_peer_access_enabled', 'is_peer_access_supported', 'isfinite', 'isinf', 'isnan', 'jax', 'kernel', 'launch', 'launch_tiled', 'length', 'length_sq', 'lerp', 'ln10', 'ln2', 'load', 'load_module', 'log', 'log10', 'log10e', 'log2', 'log2e', 'lower_bound', 'lshift', 'map', 'map_cuda_device', 'mat', 'mat22', 'mat22d', 'mat22f', 'mat22h', 'mat33', 'mat33d', 'mat33f', 'mat33h', 'mat44', 'mat44d', 'mat44f', 'mat44h', 'math', 'matmul', 'max', 'min', 'mod', 'mul', 'nan', 'neg', 'noise', 'nonzero', 'norm_huber', 'norm_l1', 'norm_l2', 'norm_pseudo_huber', 'normalize', 'ones', 'ones_like', 'outer', 'overload', 'paddle', 'phi', 'pi', 'pnoise', 'poisson', 'pos', 'pow', 'printf', 'qr3', 'quat', 'quat_between_vectors', 'quat_from_axis_angle', 'quat_from_matrix', 'quat_identity', 'quat_inverse', 'quat_rotate', 'quat_rotate_inv', 'quat_rpy', 'quat_slerp', 'quat_to_axis_angle', 'quat_to_matrix', 'quatd', 'quatf', 'quath', 'radians', 'rand_init', 'randf', 'randi', 'randn', 'randu', 'record_event', 'rint', 'round', 'rshift', 'sample_cdf', 'sample_triangle', 'sample_unit_cube', 'sample_unit_disk', 'sample_unit_hemisphere', 'sample_unit_hemisphere_surface', 'sample_unit_ring', 'sample_unit_sphere', 'sample_unit_sphere_surface', 'sample_unit_square', 'select', 'set_device', 'set_mempool_access_enabled', 'set_mempool_enabled', 'set_mempool_release_threshold', 'set_module_options', 'set_peer_access_enabled', 'set_stream', 'sign', 'sim', 'sin', 'sinh', 'skew', 'smooth_normalize', 'smoothstep', 'spatial_bottom', 'spatial_cross', 'spatial_cross_dual', 'spatial_dot', 'spatial_jacobian', 'spatial_mass', 'spatial_matrix', 'spatial_matrixd', 'spatial_matrixf', 'spatial_matrixh', 'spatial_top', 'spatial_vector', 'spatial_vectord', 'spatial_vectorf', 'spatial_vectorh', 'sqrt', 'static', 'step', 'store', 'stream_from_paddle', 'stream_from_torch', 'stream_to_torch', 'struct', 'sub', 'svd2', 'svd3', 'synchronize', 'synchronize_device', 'synchronize_event', 'synchronize_stream', 'tan', 'tanh', 'tape', 'tau', 'thirdparty', 'tile', 'timing_begin', 'timing_end', 'timing_print', 'to_dlpack', 'to_jax', 'to_paddle', 'to_torch', 'torch', 'trace', 'transform', 'transform_compose', 'transform_decompose', 'transform_expand', 'transform_from_matrix', 'transform_get_rotation', 'transform_get_translation', 'transform_identity', 'transform_inverse', 'transform_multiply', 'transform_point', 'transform_set_rotation', 'transform_set_translation', 'transform_to_matrix', 'transform_vector', 'transformd', 'transformf', 'transformh', 'transpose', 'trunc', 'types', 'uint16', 'uint32', 'uint64', 'uint8', 'unmap_cuda_device', 'unot', 'utils', 'vec', 'vec2', 'vec2b', 'vec2d', 'vec2f', 'vec2h', 'vec2i', 'vec2l', 'vec2s', 'vec2ub', 'vec2ui', 'vec2ul', 'vec2us', 'vec3', 'vec3b', 'vec3d', 'vec3f', 'vec3h', 'vec3i', 'vec3l', 'vec3s', 'vec3ub', 'vec3ui', 'vec3ul', 'vec3us', 'vec4', 'vec4b', 'vec4d', 'vec4f', 'vec4h', 'vec4i', 'vec4l', 'vec4s', 'vec4ub', 'vec4ui', 'vec4ul', 'vec4us', 'view', 'volume_index_to_world', 'volume_index_to_world_dir', 'volume_lookup_f', 'volume_lookup_i', 'volume_lookup_index', 'volume_lookup_v', 'volume_sample_f', 'volume_sample_grad_f', 'volume_sample_i', 'volume_sample_v', 'volume_world_to_index', 'volume_world_to_index_dir', 'wait_event', 'wait_stream', 'where', 'zeros', 'zeros_like']
 E: float = 2.718281828459045
 Float: typing.TypeVar  # value = ~Float
 HALF_PI: float = 1.5707963267948966
@@ -259,27 +264,27 @@ TIMING_KERNEL: int = 1
 TIMING_KERNEL_BUILTIN: int = 2
 TIMING_MEMCPY: int = 4
 TIMING_MEMSET: int = 8
-__version__: str = '1.7.1'
+__version__: str = '1.8.2'
 abs: context.Function  # value = <Function abs(x: float16)>
 acos: context.Function  # value = <Function acos(x: float16)>
 add: context.Function  # value = <Function add(a: float16, b: float16)>
-add_inplace: context.Function  # value = <Function add_inplace(a: vector(length=2, dtype=float16), i: int32, value: float16)>
 address: context.Function  # value = <Function address(arr: array(ndim=1, dtype=typing.Any), i: warp.types.Int, j: warp.types.Int, k: warp.types.Int, l: warp.types.Int)>
 argmax: context.Function  # value = <Function argmax(a: vector(length=2, dtype=float16))>
 argmin: context.Function  # value = <Function argmin(a: vector(length=2, dtype=float16))>
 array_store: context.Function  # value = <Function array_store(arr: array(ndim=1, dtype=typing.Any), i: warp.types.Int, value: typing.Any)>
 asin: context.Function  # value = <Function asin(x: float16)>
-assign_copy: context.Function  # value = <Function assign_copy(a: vector(length=2, dtype=float16), i: int32, value: float16)>
-assign_inplace: context.Function  # value = <Function assign_inplace(a: vector(length=2, dtype=float16), i: int32, value: float16)>
 atan: context.Function  # value = <Function atan(x: float16)>
 atan2: context.Function  # value = <Function atan2(y: float16, x: float16)>
 atomic_add: context.Function  # value = <Function atomic_add(arr: array(ndim=1, dtype=typing.Any), i: int16, value: typing.Any)>
+atomic_cas: context.Function  # value = <Function atomic_cas(arr: array(ndim=1, dtype=typing.Any), i: int16, compare: typing.Any, value: typing.Any)>
+atomic_exch: context.Function  # value = <Function atomic_exch(arr: array(ndim=1, dtype=typing.Any), i: int16, value: typing.Any)>
 atomic_max: context.Function  # value = <Function atomic_max(arr: array(ndim=1, dtype=typing.Any), i: int16, value: typing.Any)>
 atomic_min: context.Function  # value = <Function atomic_min(arr: array(ndim=1, dtype=typing.Any), i: int16, value: typing.Any)>
 atomic_sub: context.Function  # value = <Function atomic_sub(arr: array(ndim=1, dtype=typing.Any), i: int16, value: typing.Any)>
 bit_and: context.Function  # value = <Function bit_and(a: int16, b: int16)>
 bit_or: context.Function  # value = <Function bit_or(a: int16, b: int16)>
 bit_xor: context.Function  # value = <Function bit_xor(a: int16, b: int16)>
+block_dim: context.Function  # value = <Function block_dim()>
 cbrt: context.Function  # value = <Function cbrt(x: float16)>
 ceil: context.Function  # value = <Function ceil(x: float16)>
 clamp: context.Function  # value = <Function clamp(x: float16, low: float16, high: float16)>
@@ -303,10 +308,10 @@ diag: context.Function  # value = <Function diag(vec: vector(length=2, dtype=flo
 div: context.Function  # value = <Function div(a: float16, b: float16)>
 dot: context.Function  # value = <Function dot(a: vector(length=2, dtype=float16), b: vector(length=2, dtype=float16))>
 e: float = 2.718281828459045
+eig3: context.Function  # value = <Function eig3(A: matrix(shape=(3, 3), dtype=float16))>
 exp: context.Function  # value = <Function exp(x: float16)>
 expect_eq: context.Function  # value = <Function expect_eq(a: int8, b: int8)>
 expect_near: context.Function  # value = <Function expect_near(a: float16, b: float16, tolerance: float16)>
-expect_neq: context.Function  # value = <Function expect_neq(a: int8, b: int8)>
 extract: context.Function  # value = <Function extract(a: vector(length=2, dtype=float16), i: int32)>
 floor: context.Function  # value = <Function floor(x: float16)>
 floordiv: context.Function  # value = <Function floordiv(a: float16, b: float16)>
@@ -336,17 +341,16 @@ lower_bound: context.Function  # value = <Function lower_bound(arr: array(ndim=1
 lshift: context.Function  # value = <Function lshift(a: int16, b: int16)>
 max: context.Function  # value = <Function max(a: float16, b: float16)>
 min: context.Function  # value = <Function min(a: float16, b: float16)>
-mlp: context.Function  # value = <Function mlp(weights: array(ndim=2, dtype=float32), bias: array(ndim=1, dtype=float32), activation: typing.Callable, index: int32, x: array(ndim=2, dtype=float32), out: array(ndim=2, dtype=float32))>
 mod: context.Function  # value = <Function mod(a: float16, b: float16)>
 mul: context.Function  # value = <Function mul(a: float16, b: float16)>
 nan: float  # value = nan
 neg: context.Function  # value = <Function neg(x: float16)>
 noise: context.Function  # value = <Function noise(state: uint32, x: float32)>
 nonzero: context.Function  # value = <Function nonzero(x: float16)>
-norm_huber: context.Function  # value = <Function norm_huber(v: typing.Any, delta: builtins.float)>
+norm_huber: context.Function  # value = <Function norm_huber(v: typing.Any, delta: float)>
 norm_l1: context.Function  # value = <Function norm_l1(v: typing.Any)>
 norm_l2: context.Function  # value = <Function norm_l2(v: typing.Any)>
-norm_pseudo_huber: context.Function  # value = <Function norm_pseudo_huber(v: typing.Any, delta: builtins.float)>
+norm_pseudo_huber: context.Function  # value = <Function norm_pseudo_huber(v: typing.Any, delta: float)>
 normalize: context.Function  # value = <Function normalize(a: vector(length=2, dtype=float16))>
 outer: context.Function  # value = <Function outer(a: vector(length=2, dtype=float16), b: vector(length=2, dtype=float16))>
 phi: float = 1.618033988749895
@@ -356,6 +360,7 @@ poisson: context.Function  # value = <Function poisson(state: uint32, lam: float
 pos: context.Function  # value = <Function pos(x: float16)>
 pow: context.Function  # value = <Function pow(x: float16, y: float16)>
 printf: context.Function  # value = <Function printf(fmt: builtins.str, *args: typing.Any)>
+qr3: context.Function  # value = <Function qr3(A: matrix(shape=(3, 3), dtype=float16))>
 quat_between_vectors: context.Function  # value = <Function quat_between_vectors(a: vec3f, b: vec3f)>
 quat_from_axis_angle: context.Function  # value = <Function quat_from_axis_angle(axis: vector(length=3, dtype=float16), angle: float16)>
 quat_from_matrix: context.Function  # value = <Function quat_from_matrix(mat: matrix(shape=(3, 3), dtype=float16))>
@@ -365,7 +370,7 @@ quat_rotate: context.Function  # value = <Function quat_rotate(quat: quat(dtype=
 quat_rotate_inv: context.Function  # value = <Function quat_rotate_inv(quat: quat(dtype=float16), vec: vector(length=3, dtype=float16))>
 quat_rpy: context.Function  # value = <Function quat_rpy(roll: float16, pitch: float16, yaw: float16)>
 quat_slerp: context.Function  # value = <Function quat_slerp(a: quat(dtype=float16), b: quat(dtype=float16), t: float16)>
-quat_to_axis_angle: context.Function  # value = <Function quat_to_axis_angle(quat: quat(dtype=float16), axis: vector(length=3, dtype=float16), angle: float16)>
+quat_to_axis_angle: context.Function  # value = <Function quat_to_axis_angle(quat: quat(dtype=float16))>
 quat_to_matrix: context.Function  # value = <Function quat_to_matrix(quat: quat(dtype=float16))>
 radians: context.Function  # value = <Function radians(x: float16)>
 rand_init: context.Function  # value = <Function rand_init(seed: int32)>
@@ -391,7 +396,7 @@ sign: context.Function  # value = <Function sign(x: float16)>
 sin: context.Function  # value = <Function sin(x: float16)>
 sinh: context.Function  # value = <Function sinh(x: float16)>
 skew: context.Function  # value = <Function skew(vec: vector(length=3, dtype=float16))>
-smooth_normalize: context.Function  # value = <Function smooth_normalize(v: typing.Any, delta: builtins.float)>
+smooth_normalize: context.Function  # value = <Function smooth_normalize(v: typing.Any, delta: float)>
 smoothstep: context.Function  # value = <Function smoothstep(a: float16, b: float16, x: float16)>
 spatial_bottom: context.Function  # value = <Function spatial_bottom(svec: vector(length=6, dtype=float16))>
 spatial_cross: context.Function  # value = <Function spatial_cross(a: vector(length=6, dtype=float16), b: vector(length=6, dtype=float16))>
@@ -404,11 +409,14 @@ sqrt: context.Function  # value = <Function sqrt(x: float16)>
 step: context.Function  # value = <Function step(x: float16)>
 store: context.Function  # value = <Function store(address: typing.Any, value: typing.Any)>
 sub: context.Function  # value = <Function sub(a: float16, b: float16)>
-sub_inplace: context.Function  # value = <Function sub_inplace(a: vector(length=2, dtype=float16), i: int32, value: float16)>
+svd2: context.Function  # value = <Function svd2(A: matrix(shape=(2, 2), dtype=float16))>
+svd3: context.Function  # value = <Function svd3(A: matrix(shape=(3, 3), dtype=float16))>
 tan: context.Function  # value = <Function tan(x: float16)>
 tanh: context.Function  # value = <Function tanh(x: float16)>
 tau: float = 6.283185307179586
 trace: context.Function  # value = <Function trace(a: matrix(shape=(2, 2), dtype=float16))>
+transform_compose: context.Function  # value = <Function transform_compose(position: vec3f, rotation: quatf, scale: vec3f)>
+transform_decompose: context.Function  # value = <Function transform_decompose(m: mat44(f))>
 transform_from_matrix: context.Function  # value = <Function transform_from_matrix(mat: mat44(f))>
 transform_get_rotation: context.Function  # value = <Function transform_get_rotation(xform: transform(dtype=float16))>
 transform_get_translation: context.Function  # value = <Function transform_get_translation(xform: transform(dtype=float16))>
@@ -416,6 +424,8 @@ transform_identity: context.Function  # value = <Function transform_identity(dty
 transform_inverse: context.Function  # value = <Function transform_inverse(xform: transform(dtype=float16))>
 transform_multiply: context.Function  # value = <Function transform_multiply(a: transform(dtype=float16), b: transform(dtype=float16))>
 transform_point: context.Function  # value = <Function transform_point(xform: transform(dtype=float16), point: vector(length=3, dtype=float16))>
+transform_set_rotation: context.Function  # value = <Function transform_set_rotation(xform: transform(dtype=float16), q: quat(dtype=float16))>
+transform_set_translation: context.Function  # value = <Function transform_set_translation(xform: transform(dtype=float16), p: vector(length=3, dtype=float16))>
 transform_to_matrix: context.Function  # value = <Function transform_to_matrix(xform: transformf)>
 transform_vector: context.Function  # value = <Function transform_vector(xform: transform(dtype=float16), vec: vector(length=3, dtype=float16))>
 transpose: context.Function  # value = <Function transpose(a: matrix(shape=(2, 2), dtype=float16))>
@@ -432,9 +442,6 @@ volume_sample_f: context.Function  # value = <Function volume_sample_f(id: uint6
 volume_sample_grad_f: context.Function  # value = <Function volume_sample_grad_f(id: uint64, uvw: vec3f, sampling_mode: int32, grad: vec3f)>
 volume_sample_i: context.Function  # value = <Function volume_sample_i(id: uint64, uvw: vec3f)>
 volume_sample_v: context.Function  # value = <Function volume_sample_v(id: uint64, uvw: vec3f, sampling_mode: int32)>
-volume_store_f: context.Function  # value = <Function volume_store_f(id: uint64, i: int32, j: int32, k: int32, value: float32)>
-volume_store_i: context.Function  # value = <Function volume_store_i(id: uint64, i: int32, j: int32, k: int32, value: int32)>
-volume_store_v: context.Function  # value = <Function volume_store_v(id: uint64, i: int32, j: int32, k: int32, value: vec3f)>
 volume_world_to_index: context.Function  # value = <Function volume_world_to_index(id: uint64, xyz: vec3f)>
 volume_world_to_index_dir: context.Function  # value = <Function volume_world_to_index_dir(id: uint64, xyz: vec3f)>
 where: context.Function  # value = <Function where(cond: warp.types.bool, value_if_true: typing.Any, value_if_false: typing.Any)>

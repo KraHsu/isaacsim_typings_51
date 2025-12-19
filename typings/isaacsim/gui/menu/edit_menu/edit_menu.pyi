@@ -225,4 +225,4 @@ CAPTURE_FRAME_PATH: str = '/app/captureFrame/path'
 KEEP_TRANSFORM_FOR_REPARENTING: str = '/persistent/app/stage/movePrimInPlace'
 PERSISTENT_SETTINGS_PREFIX: str = '/persistent'
 _extension_instance: EditMenuExtension  # value = <isaacsim.gui.menu.edit_menu.edit_menu.EditMenuExtension object>
-_extension_path: str = '/home/chris/videos/isaacsim/_build/linux-x86_64/release/exts/isaacsim.gui.menu'
+_extension_path: str = '/home/charles/workspace/isaac-sim-5.1.0/exts/isaacsim.gui.menu'

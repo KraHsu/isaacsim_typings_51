@@ -4,8 +4,8 @@ from __future__ import annotations
 import omni as omni
 from omni.kit.scripting.scripts.utils import refresh_property_window
 from omni.kit.usd_undo.layer_undo import UsdLayerUndo
-import pxr.Sdf
 from pxr import Sdf
+import pxr.Sdf
 import typing
 __all__: list[str] = ['ApplyScriptingAPICommand', 'OmniScriptingSchema', 'OmniScriptingSchemaTools', 'RefreshScriptingPropertyWindowCommand', 'RemoveScriptingAPICommand', 'SCRIPTS_ATTR', 'Sdf', 'UsdLayerUndo', 'omni', 'refresh_property_window']
 class ApplyScriptingAPICommand(omni.kit.commands.command.Command):

@@ -1678,7 +1678,8 @@ class Articulation(isaacsim.core.prims.impl.xform_prim.XFormPrim):
                         prims._metadata.joint_names  # list of names
                         prims._metadata.joint_indices  # dict of name: index
         
-                    To retrieve a specific row for the link incoming joint force/torque use ``joint_index + 1``
+                    To retrieve a specific row for the link incoming joint force/torque use ``joint_index + 1`` when specifying
+                    the ``joint_indices`` parameter. For the ``joint_names`` parameter, the conversion is done internally.
         
                 Args:
                     indices (Optional[Union[np.ndarray, List, torch.Tensor]], optional): indices to specify which prims

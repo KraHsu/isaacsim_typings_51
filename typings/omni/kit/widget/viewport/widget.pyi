@@ -15,8 +15,8 @@ from omni import ui
 from pxr import Sdf
 import pxr.Sdf
 from pxr import Tf
-from pxr import Usd
 import pxr.Usd
+from pxr import Usd
 from pxr import UsdGeom
 import typing
 import weakref as weakref
@@ -27,7 +27,7 @@ class ViewportWidget:
         A low level omni.ui.Widget for displaying rendered output.
         
     """
-    _ViewportWidget__g_instances: typing.ClassVar[list]  # value = [<weakproxy at 0x703302f4b010 to ViewportWidget at 0x70332417a350>]
+    _ViewportWidget__g_instances: typing.ClassVar[list]  # value = [<weakproxy at 0x7b704038e070 to ViewportWidget at 0x7b70435fced0>]
     @staticmethod
     def _ViewportWidget__clean_instances(dead, self = None):
         ...

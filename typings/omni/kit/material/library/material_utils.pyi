@@ -8,8 +8,8 @@ import enum
 from enum import Enum
 import omni as omni
 from omni.usd._impl.utils import PrimCaching
-import pxr.Sdf
 from pxr import Sdf
+import pxr.Sdf
 from pxr import Tf
 from pxr import Usd
 import pxr.Usd
@@ -34,7 +34,7 @@ class MaterialUtils:
                     (bool): True if valid material otherwise False.
                 
         """
-    def _MaterialUtils__get_materials_from_stage_async(self, stage: pxr.Usd.Stage, stop_event: asyncio.locks.Event, full_list_event: asyncio.locks.Event, update_func: callable, wait_frames: int, ext_filter_func: callable):
+    async def _MaterialUtils__get_materials_from_stage_async(self, stage: pxr.Usd.Stage, stop_event: asyncio.locks.Event, full_list_event: asyncio.locks.Event, update_func: callable, wait_frames: int, ext_filter_func: callable):
         ...
     def __init__(self, usd_context_name: [str | None] = None):
         ...
@@ -79,7 +79,7 @@ class MaterialUtils:
                     (list): list of materials names
                 
         """
-    def get_materials_from_stage_async(self, update_func: callable, wait_frames: int, ext_filter_func: callable):
+    async def get_materials_from_stage_async(self, update_func: callable, wait_frames: int, ext_filter_func: callable):
         """
         
                 Get list of materials for stage asynchronously.
@@ -152,7 +152,7 @@ def get_materials_from_stage(none_string: str):
             (list): list of materials names
         
     """
-def get_materials_from_stage_async(update_func: callable, wait_frames: int = 1, ext_filter_func: callable = None):
+async def get_materials_from_stage_async(update_func: callable, wait_frames: int = 1, ext_filter_func: callable = None):
     """
     
         Get list of materials for stage asynchronously.

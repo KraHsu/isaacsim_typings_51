@@ -5,8 +5,8 @@ from __future__ import annotations
 import omni as omni
 from omni.kit.property.material.scripts.widgets.usdshade.base_widget import UsdShadeBaseWidget
 from omni.kit.property.usd.prim_selection_payload import PrimSelectionPayload
-import pxr.Sdf
 from pxr import Sdf
+import pxr.Sdf
 from pxr import UsdShade
 __all__: list = ['UsdShadeShaderWidget']
 class UsdShadeShaderWidget(omni.kit.property.material.scripts.widgets.usdshade.base_widget.UsdShadeBaseWidget):

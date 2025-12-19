@@ -155,7 +155,7 @@ def _get_stage(self):
     """
     Gets current opened :class:`pxr.Usd.Stage`
     """
-def _next_frame_async(self, viewport = None, n_frames: int = 1) -> None:
+async def _next_frame_async(self, viewport = None, n_frames: int = 1) -> None:
     """
     Wait for an amount of frame complete events from Kit, possibly targeting a specific viewport.
     """

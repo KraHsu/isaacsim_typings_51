@@ -77,10 +77,10 @@ def eval_triangle_forces(model: warp.sim.model.Model, state: warp.sim.model.Stat
 ModelShapeGeometry: warp.codegen.Struct  # value = <warp.codegen.Struct object>
 ModelShapeMaterials: warp.codegen.Struct  # value = <warp.codegen.Struct object>
 PARTICLE_FLAG_ACTIVE: warp.types.uint32  # value = <warp.types.uint32 object>
-compute_muscle_force: warp.context.Function  # value = <Function compute_muscle_force(i: builtins.int, body_X_s: array(ndim=1, dtype=transformf), body_v_s: array(ndim=1, dtype=vector(length=6, dtype=float32)), body_com: array(ndim=1, dtype=vec3f), muscle_links: array(ndim=1, dtype=int32), muscle_points: array(ndim=1, dtype=vec3f), muscle_activation: builtins.float, body_f_s: array(ndim=1, dtype=vector(length=6, dtype=float32)))>
+compute_muscle_force: warp.context.Function  # value = <Function compute_muscle_force(i: int, body_X_s: array(ndim=1, dtype=transformf), body_v_s: array(ndim=1, dtype=vector(length=6, dtype=float32)), body_com: array(ndim=1, dtype=vec3f), muscle_links: array(ndim=1, dtype=int32), muscle_points: array(ndim=1, dtype=vec3f), muscle_activation: float, body_f_s: array(ndim=1, dtype=vector(length=6, dtype=float32)))>
 eval_bending: warp.context.Kernel  # value = <warp.context.Kernel object>
 eval_body_joints: warp.context.Kernel  # value = <warp.context.Kernel object>
-eval_joint_force: warp.context.Function  # value = <Function eval_joint_force(q: builtins.float, qd: builtins.float, act: builtins.float, target_ke: builtins.float, target_kd: builtins.float, limit_lower: builtins.float, limit_upper: builtins.float, limit_ke: builtins.float, limit_kd: builtins.float, mode: int32)>
+eval_joint_force: warp.context.Function  # value = <Function eval_joint_force(q: float, qd: float, act: float, target_ke: float, target_kd: float, limit_lower: float, limit_upper: float, limit_ke: float, limit_kd: float, mode: int32)>
 eval_muscles: warp.context.Kernel  # value = <warp.context.Kernel object>
 eval_particle_contacts: warp.context.Kernel  # value = <warp.context.Kernel object>
 eval_particle_ground_contacts: warp.context.Kernel  # value = <warp.context.Kernel object>

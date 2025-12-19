@@ -6,14 +6,14 @@ import omni as omni
 from omni.kit.widget.viewport.capture import Capture
 from omni.kit.widget.viewport.impl.utility import _report_error
 from pxr import CameraUtil
-import pxr.Gf
 from pxr import Gf
-import pxr.Sdf
+import pxr.Gf
 from pxr import Sdf
+import pxr.Sdf
 from pxr import Usd
 import pxr.Usd
-from pxr import UsdGeom
 import pxr.UsdGeom
+from pxr import UsdGeom
 import weakref as weakref
 __all__: list = ['ViewportAPI']
 class ViewportAPI:

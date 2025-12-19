@@ -16,7 +16,7 @@ class OmniCache:
     _file_watches_info: typing.ClassVar[dict] = {}
     _file_watches_remote: typing.ClassVar[dict] = {}
     _loop: typing.ClassVar[asyncio.unix_events._UnixSelectorEventLoop]  # value = <_UnixSelectorEventLoop running=True closed=False debug=False>
-    _path: typing.ClassVar[pathlib.PosixPath]  # value = PosixPath('/home/chris/.nvidia-omniverse/pycache')
+    _path: typing.ClassVar[pathlib.PosixPath]  # value = PosixPath('/home/charles/.nvidia-omniverse/pycache')
     _path_cache: typing.ClassVar[dict] = {}
     @classmethod
     def _on_omni_event_local(cls, result: omni.client.impl._omniclient.Result, event: omni.client.impl._omniclient.ListEvent, entry: omni.client.impl._omniclient.ListEntry, src: str, dst: str) -> None:

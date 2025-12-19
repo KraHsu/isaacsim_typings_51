@@ -47,7 +47,7 @@ class MenuLayout:
     class SubMenu(MenuLayout.MenuLayoutItem):
         def __init__(self, name, items = None, source = None, source_search = 0, remove = False, glyph = None):
             ...
-    _order_index: typing.ClassVar[dict] = {'File': 24, 'Edit': 42, 'Edit_Select': 5, 'Create': 50, 'Window': 28, 'Window_Browsers': 14, 'Tools': 27, 'Utilities': 1, 'Layouts': 5, 'Help': 14, 'FixMe': 8}
+    _order_index: typing.ClassVar[dict] = {'File': 24, 'Edit': 42, 'Edit_Select': 5, 'Create': 50, 'Window': 28, 'Window_Browsers': 14, 'Tools': 27, 'Utilities': 1, 'Layouts': 5, 'Help': 17, 'FixMe': 7}
     @staticmethod
     def _get_order_index(key: str) -> int:
         ...

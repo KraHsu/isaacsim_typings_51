@@ -64,7 +64,7 @@ class NucleusItem(omni.kit.widget.filebrowser.model.FileBrowserItem):
         
                 
         """
-    def populate_async(self, callback_async: typing.Callable = None, timeout: float = 10.0) -> typing.Any:
+    async def populate_async(self, callback_async: typing.Callable = None, timeout: float = 10.0) -> typing.Any:
         """
         
                 Populate current item asynchronously if not already. Overrides base method.
@@ -125,4 +125,4 @@ class NucleusModel(omni.kit.widget.filebrowser.model.FileBrowserModel):
     def create_root_item(self, name: str, path: str) -> omni.kit.widget.filebrowser.model.FileBrowserItem:
         ...
 CONNECTION_ERROR_GLOBAL_EVENT: str = 'omni.kit.widget.filebrowser.CONNECTION_ERROR'
-ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.widget.filebrowser-2.12.2+8131b85d/icons')
+ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.widget.filebrowser-2.12.3+69cbf6ad/icons')

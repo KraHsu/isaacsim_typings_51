@@ -38,6 +38,7 @@
     
 """
 from __future__ import annotations
+import isaacsim.core.simulation_manager._simulation_manager
 import typing
 __all__: list[str] = ['CoreNodes', 'acquire_interface', 'release_interface']
 class CoreNodes:
@@ -64,7 +65,7 @@ class CoreNodes:
                         Please use isaacsim.core.simulation_manager.get_simulation_time() instead.
         """
     @typing.overload
-    def get_sim_time_at_time(self, arg0: ...) -> float:
+    def get_sim_time_at_time(self, arg0: isaacsim.core.simulation_manager._simulation_manager.RationalTime) -> float:
         """
                         Gets simulation time in seconds at a specific rational time.
         
@@ -105,7 +106,7 @@ class CoreNodes:
                         Please use isaacsim.core.simulation_manager.get_simulation_monotonic() instead.
         """
     @typing.overload
-    def get_sim_time_monotonic_at_time(self, arg0: ...) -> float:
+    def get_sim_time_monotonic_at_time(self, arg0: isaacsim.core.simulation_manager._simulation_manager.RationalTime) -> float:
         """
                         Gets monotonic simulation time in seconds at a specific rational time.
         
@@ -143,7 +144,7 @@ class CoreNodes:
                         Please use isaacsim.core.simulation_manager.get_system_time() instead.
         """
     @typing.overload
-    def get_system_time_at_time(self, arg0: ...) -> float:
+    def get_system_time_at_time(self, arg0: isaacsim.core.simulation_manager._simulation_manager.RationalTime) -> float:
         """
                         Gets system (real-world) time in seconds at a specific rational time.
         

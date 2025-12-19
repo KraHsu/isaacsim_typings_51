@@ -24,7 +24,7 @@ import subprocess as subprocess
 import sys as sys
 from typing import Any
 __all__: list[str] = ['AboutDialog', 'Any', 'BookmarkItem', 'CollectionItem', 'ConfirmItemDeletionDialog', 'FileBrowserItem', 'FileBrowserItemFields', 'FilePickerView', 'FormDialog', 'InputDialog', 'MessageDialog', 'NotificationStatus', 'NucleusConnectionItem', 'VersioningHelper', 'about_connection', 'add_bookmark', 'add_connection', 'asyncio', 'carb', 'checkpoint_items', 'copy_to_clipboard', 'create_folder', 'create_usd_file', 'datetime', 'delete_bookmark', 'delete_items', 'edit_bookmark', 'exec_tasks_async', 'is_item_checkpointable', 'is_usd_supported', 'log_out_from_connection', 'log_warn', 'move_item_async', 'move_items', 'move_items_async', 'obliterate_item_async', 'obliterate_items', 'omni', 'open_in_file_browser', 'os', 'partial', 'refresh_connection', 'refresh_item', 'remove_connection', 'rename_file', 'rename_file_async', 'rename_item', 'restore_item_async', 'restore_items', 'subprocess', 'sys', 'ui']
-def _check_paths_exist_async(paths: typing.List[str]) -> typing.List[str]:
+async def _check_paths_exist_async(paths: typing.List[str]) -> typing.List[str]:
     """
     Check if paths already exist.
     """
@@ -172,7 +172,7 @@ def edit_bookmark(item: omni.kit.window.filepicker.collections.bookmark_collecti
             view(:obj:'FilePickerView'): The view which own the bookmark.
         
     """
-def exec_tasks_async(tasks, callback: typing.Callable = None):
+async def exec_tasks_async(tasks, callback: typing.Callable = None):
     """
     
         Helper function to execute a given list of tasks concurrently.  When done, invokes the callback with the
@@ -214,7 +214,7 @@ def log_out_from_connection(item: omni.kit.widget.filebrowser.nucleus_model.Nucl
             view (:obj:`FilePickerView`): The FilePickerView own the item.
         
     """
-def move_item_async(src_path: str, dst_path: str, timeout: float = 300.0, is_rename: bool = False) -> str:
+async def move_item_async(src_path: str, dst_path: str, timeout: float = 300.0, is_rename: bool = False) -> str:
     """
     
         Async function that moves item (recursively) from one path to another.
@@ -248,7 +248,7 @@ def move_items(dst_item: omni.kit.widget.filebrowser.model.FileBrowserItem, src_
             callback (Callable): the callback function when move success.Function signature is void callback().
         
     """
-def move_items_async(src_paths: typing.List[str], dst_path: str, callback: typing.Callable = None):
+async def move_items_async(src_paths: typing.List[str], dst_path: str, callback: typing.Callable = None):
     """
     
         Moves items. Upon success, executes the given callback.
@@ -262,7 +262,7 @@ def move_items_async(src_paths: typing.List[str], dst_path: str, callback: typin
             :obj:`Exception`
         
     """
-def obliterate_item_async(path: str, timeout: float = 10.0) -> str:
+async def obliterate_item_async(path: str, timeout: float = 10.0) -> str:
     """
     
         Async function.  obliterates the item at the given path name.
@@ -347,7 +347,7 @@ def rename_file(item: omni.kit.widget.filebrowser.model.FileBrowserItem, view: o
             new_name(str): The new name for the item.
         
     """
-def rename_file_async(src_path: str, dst_path: str, callback: typing.Callable = None):
+async def rename_file_async(src_path: str, dst_path: str, callback: typing.Callable = None):
     """
     
         Rename item. Upon success, executes the given callback.
@@ -371,7 +371,7 @@ def rename_item(item: omni.kit.widget.filebrowser.model.FileBrowserItem, view: o
             view(:obj:'FilePickerView'): The view that is own the item.
         
     """
-def restore_item_async(path: str, timeout: float = 10.0) -> str:
+async def restore_item_async(path: str, timeout: float = 10.0) -> str:
     """
     
         Async function.  restore the item at the given path name.

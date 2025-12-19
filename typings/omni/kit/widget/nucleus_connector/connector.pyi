@@ -32,7 +32,7 @@ class NucleusConnector:
         
                 
         """
-    def connect_server_async(self, name: str, url: str, on_success_fn: typing.Callable = None, on_failed_fn: typing.Callable = None, retry: bool = False, dialog: omni.kit.widget.nucleus_connector.ui.ConnectorDialog = None):
+    async def connect_server_async(self, name: str, url: str, on_success_fn: typing.Callable = None, on_failed_fn: typing.Callable = None, retry: bool = False, dialog: omni.kit.widget.nucleus_connector.ui.ConnectorDialog = None):
         """
         
                 Connects to the named server.
@@ -68,7 +68,7 @@ class NucleusConnector:
         """
         Called at the end of the authentication cycle; hides the app dialog
         """
-    def reconnect_server_async(self, url: str, on_success_fn: typing.Callable = None, on_failed_fn: typing.Callable = None):
+    async def reconnect_server_async(self, url: str, on_success_fn: typing.Callable = None, on_failed_fn: typing.Callable = None):
         """
         
                 Re-connects to the named server.

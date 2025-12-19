@@ -5,10 +5,10 @@ from omni.kit.viewport.window.dragdrop.delegate import DragDropDelegate
 from omni import ui
 from omni.ui import scene as sc
 import os as os
-import pxr.Gf
 from pxr import Gf
-import pxr.Sdf
+import pxr.Gf
 from pxr import Sdf
+import pxr.Sdf
 from pxr import Usd
 import pxr.Usd
 from pxr import UsdGeom

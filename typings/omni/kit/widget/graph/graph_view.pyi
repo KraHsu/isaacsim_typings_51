@@ -247,7 +247,7 @@ class GraphView:
                     All other kwargs are passed to CanvasFrame which is the root widget.
                 
         """
-    def _clear_selection_next_frame_async(self, model):
+    async def _clear_selection_next_frame_async(self, model):
         """
         
                 Called by background layer to clear selection. The idea is that if no

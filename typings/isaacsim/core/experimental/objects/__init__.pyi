@@ -1,4 +1,6 @@
 from __future__ import annotations
+from isaacsim.core.experimental.objects.impl import ground_plane
+from isaacsim.core.experimental.objects.impl.ground_plane import GroundPlane
 from isaacsim.core.experimental.objects.impl import lights
 from isaacsim.core.experimental.objects.impl.lights.cylinder import CylinderLight
 from isaacsim.core.experimental.objects.impl.lights.disk import DiskLight
@@ -14,8 +16,9 @@ from isaacsim.core.experimental.objects.impl.shapes.capsule import Capsule
 from isaacsim.core.experimental.objects.impl.shapes.cone import Cone
 from isaacsim.core.experimental.objects.impl.shapes.cube import Cube
 from isaacsim.core.experimental.objects.impl.shapes.cylinder import Cylinder
+from isaacsim.core.experimental.objects.impl.shapes.plane import Plane
 from isaacsim.core.experimental.objects.impl.shapes.shape import Shape
 from isaacsim.core.experimental.objects.impl.shapes.sphere import Sphere
 from . import impl
 from . import tests
-__all__: list[str] = ['Capsule', 'Cone', 'Cube', 'Cylinder', 'CylinderLight', 'DiskLight', 'DistantLight', 'DomeLight', 'Light', 'Mesh', 'RectLight', 'Shape', 'Sphere', 'SphereLight', 'impl', 'lights', 'mesh', 'shapes', 'tests']
+__all__: list[str] = ['Capsule', 'Cone', 'Cube', 'Cylinder', 'CylinderLight', 'DiskLight', 'DistantLight', 'DomeLight', 'GroundPlane', 'Light', 'Mesh', 'Plane', 'RectLight', 'Shape', 'Sphere', 'SphereLight', 'ground_plane', 'impl', 'lights', 'mesh', 'shapes', 'tests']

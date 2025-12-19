@@ -13,10 +13,10 @@ from omni.syntheticdata.scripts.SyntheticData import SyntheticData
 from omni.syntheticdata.scripts.SyntheticData.SyntheticData import NodeConnectionTemplate
 from omni.syntheticdata.scripts.SyntheticData.SyntheticData import NodeTemplate
 import os as os
-from pxr import Usd
 import pxr.Usd
-import pxr.UsdGeom
+from pxr import Usd
 from pxr import UsdGeom
+import pxr.UsdGeom
 from scipy.io.matlab._mio import savemat
 import typing
 __all__: list[str] = ['AnnotatorRegistry', 'BackendDispatch', 'Image', 'NodeConnectionTemplate', 'NodeTemplate', 'SyntheticData', 'Usd', 'UsdGeom', 'Writer', 'WriterRegistry', 'YCBVideoWriter', 'get_mesh_vertices_relative_to', 'io', 'np', 'os', 'savemat']

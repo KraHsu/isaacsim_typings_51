@@ -5,8 +5,8 @@ import omni as omni
 from pxr import Usd
 import pxr.Usd
 from pxr import UsdPhysics
-import pxr.UsdShade
 from pxr import UsdShade
+import pxr.UsdShade
 __all__: list[str] = ['PhysicsMaterial', 'Usd', 'UsdPhysics', 'UsdShade', 'carb', 'omni', 'stage_utils']
 class PhysicsMaterial:
     """

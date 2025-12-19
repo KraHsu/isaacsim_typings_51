@@ -56,7 +56,7 @@ class GeomPrim(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim):
     _abc_impl: typing.ClassVar[_abc._abc_data]  # value = <_abc._abc_data object>
     def __init__(self, paths: str | list[str], *, resolve_paths: bool = True, positions: list | np.ndarray | wp.array | None = None, translations: list | np.ndarray | wp.array | None = None, orientations: list | np.ndarray | wp.array | None = None, scales: list | np.ndarray | wp.array | None = None, reset_xform_op_properties: bool = False, apply_collision_apis: bool = False) -> None:
         ...
-    def apply_collision_apis(self, *, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def apply_collision_apis(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Apply collision APIs to enable collision detection for prims.
         
@@ -83,7 +83,7 @@ class GeomPrim(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim):
                     >>> prims.apply_collision_apis()
                 
         """
-    def apply_physics_materials(self, materials: type['PhysicsMaterial'] | list[type['PhysicsMaterial']], *, weaker_than_descendants: list | np.ndarray | wp.array | None = None, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def apply_physics_materials(self, materials: type['PhysicsMaterial'] | list[type['PhysicsMaterial']], *, weaker_than_descendants: bool | list | np.ndarray | wp.array | None = None, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Apply physics materials to the prims, and optionally, to their descendants.
         
@@ -120,7 +120,7 @@ class GeomPrim(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim):
                     >>> prims.apply_physics_materials(material)  # or [material]
                 
         """
-    def get_applied_physics_materials(self, *, indices: list | np.ndarray | wp.array | None = None) -> list[type['PhysicsMaterial'] | None]:
+    def get_applied_physics_materials(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> list[type['PhysicsMaterial'] | None]:
         """
         Get the applied physics materials.
         
@@ -145,7 +145,7 @@ class GeomPrim(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim):
                     '/World/physics_material/aluminum'
                 
         """
-    def get_collision_approximations(self, *, indices: list | np.ndarray | wp.array | None = None) -> list[str]:
+    def get_collision_approximations(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> list[str]:
         """
         Get the collision approximation types for mesh collision detection.
         
@@ -204,7 +204,7 @@ class GeomPrim(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim):
                     ['convexDecomposition', 'convexHull', 'boundingSphere']
                 
         """
-    def get_enabled_collisions(self, *, indices: list | np.ndarray | wp.array | None = None) -> wp.array:
+    def get_enabled_collisions(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> wp.array:
         """
         Get the enabled state of the collision API of the prims.
         
@@ -231,7 +231,7 @@ class GeomPrim(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim):
                      [ True]]
                 
         """
-    def get_offsets(self, *, indices: list | np.ndarray | wp.array | None = None) -> tuple[wp.array, wp.array]:
+    def get_offsets(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> tuple[wp.array, wp.array]:
         """
         Get the contact and rest offsets for collision detection between prims.
         
@@ -265,7 +265,7 @@ class GeomPrim(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim):
                     ((1, 1), (1, 1))
                 
         """
-    def get_torsional_patch_radii(self, *, indices: list | np.ndarray | wp.array | None = None, minimum: bool = False) -> wp.array:
+    def get_torsional_patch_radii(self, *, indices: int | list | np.ndarray | wp.array | None = None, minimum: bool = False) -> wp.array:
         """
         Get the torsional patch radii of the contact patches used to apply torsional frictions.
         
@@ -298,7 +298,7 @@ class GeomPrim(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim):
                     (1, 1)
                 
         """
-    def set_collision_approximations(self, approximations: str | list[str], *, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def set_collision_approximations(self, approximations: str | list[str], *, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Set the collision approximation types for mesh collision detection.
         
@@ -354,7 +354,7 @@ class GeomPrim(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim):
                     >>> prims.set_collision_approximations(["convexDecomposition"])
                 
         """
-    def set_enabled_collisions(self, enabled: list | np.ndarray | wp.array, *, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def set_enabled_collisions(self, enabled: bool | list | np.ndarray | wp.array, *, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Enable or disable the collision API of the prims.
         
@@ -381,7 +381,7 @@ class GeomPrim(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim):
                     >>> prims.set_enabled_collisions([False], indices=[0, 2])
                 
         """
-    def set_offsets(self, contact_offsets: list | np.ndarray | wp.array = None, rest_offsets: list | np.ndarray | wp.array = None, *, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def set_offsets(self, contact_offsets: float | list | np.ndarray | wp.array = None, rest_offsets: float | list | np.ndarray | wp.array = None, *, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Set the contact and rest offsets for collision detection between prims.
         
@@ -417,7 +417,7 @@ class GeomPrim(isaacsim.core.experimental.prims.impl.xform_prim.XformPrim):
                     >>> prims.set_offsets(rest_offsets=[0.002], indices=[1])
                 
         """
-    def set_torsional_patch_radii(self, radii: list | np.ndarray | wp.array, *, indices: list | np.ndarray | wp.array | None = None, minimum: bool = False) -> None:
+    def set_torsional_patch_radii(self, radii: float | list | np.ndarray | wp.array, *, indices: int | list | np.ndarray | wp.array | None = None, minimum: bool = False) -> None:
         """
         Set the torsional patch radii of the contact patches used to apply torsional frictions.
         

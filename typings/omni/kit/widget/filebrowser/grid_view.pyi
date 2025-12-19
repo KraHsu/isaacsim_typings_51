@@ -150,7 +150,7 @@ class FileBrowserGridViewDelegate:
                     model (:obj:`FileBrowserModel`): Model containing items to build.
                 
         """
-    def center_selection_async(self, selection: omni.kit.widget.filebrowser.model.FileBrowserItem, scroll_frame: typing.Optional[omni.ui._ui.Frame] = None, scroll_ratio = 0.0, refresh_interval = 2, callback: typing.Optional[typing.Callable[[omni.kit.widget.filebrowser.model.FileBrowserItem], NoneType]] = None):
+    async def center_selection_async(self, selection: omni.kit.widget.filebrowser.model.FileBrowserItem, scroll_frame: typing.Optional[omni.ui._ui.Frame] = None, scroll_ratio = 0.0, refresh_interval = 2, callback: typing.Optional[typing.Callable[[omni.kit.widget.filebrowser.model.FileBrowserItem], NoneType]] = None):
         """
         
                 Center the given item and add it to the selection.
@@ -178,7 +178,7 @@ class FileBrowserGridViewDelegate:
                     cards (List[:obj:`FileBrowserItemCard`]): List of item widgets to extend.
                 
         """
-    def refresh_thumbnails_async(self, urls: str):
+    async def refresh_thumbnails_async(self, urls: str):
         """
         
                 Re-generate the thumbnails with given URLs.

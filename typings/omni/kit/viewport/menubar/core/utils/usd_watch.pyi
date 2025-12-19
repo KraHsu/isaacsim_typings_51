@@ -7,8 +7,8 @@ from dataclasses import dataclass
 from functools import partial
 import omni as omni
 from omni.kit.async_engine.async_engine import run_coroutine
-import pxr.Sdf
 from pxr import Sdf
+import pxr.Sdf
 from pxr import Tf
 from pxr import Trace
 from pxr import Usd

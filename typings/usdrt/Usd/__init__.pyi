@@ -24,5 +24,3 @@ __all__: list[str] = ['APISchemaBase', 'Access', 'AttrSpec', 'Attribute', 'Clips
 Overwrite: _Usd.Access  # value = <Access.Overwrite: 3>
 Read: _Usd.Access  # value = <Access.Read: 1>
 ReadWrite: _Usd.Access  # value = <Access.ReadWrite: 2>
-__copyright__: str = 'Copyright (c) 2020-2021, NVIDIA CORPORATION. All rights reserved.'
-__license__: str = '\nNVIDIA CORPORATION and its licensors retain all intellectual property\nand proprietary rights in and to this software, related documentation\nand any modifications thereto. Any use, reproduction, disclosure or\ndistribution of this software and related documentation without an express\nlicense agreement from NVIDIA CORPORATION is strictly prohibited.\n'

@@ -127,5 +127,5 @@ def get_instance():
             The singleton instance of the collect extension.
     """
 ACTION_COLLECT_STAGE: str = 'collect_stage'
-ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.tool.collect-2.2.18+8131b85d/icons')
+ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.tool.collect-2.2.18+69cbf6ad/icons')
 g_singleton: PublicExtension  # value = <omni.kit.tool.collect.extension.PublicExtension object>

@@ -2,8 +2,8 @@
 Contains the class of UsdLayerUndo and UsdEditTargetUndo
 """
 from __future__ import annotations
-import pxr.Sdf
 from pxr import Sdf
+import pxr.Sdf
 from pxr import Usd
 import pxr.Usd
 __all__: list[str] = ['Sdf', 'Usd', 'UsdEditTargetUndo', 'UsdLayerUndo']

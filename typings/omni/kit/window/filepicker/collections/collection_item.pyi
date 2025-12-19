@@ -11,7 +11,7 @@ import pathlib
 import typing
 __all__: list[str] = ['AddNewItem', 'CollectionItem', 'CollectionItemFields', 'FileBrowserItem', 'FileBrowserItemFields', 'ICON_PATH', 'abstractmethod', 'carb', 'datetime', 'namedtuple', 'omni', 'ui']
 class AddNewItem(omni.kit.widget.filebrowser.model.FileBrowserItem):
-    def __init__(self, name: str, icon: str = '/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.window.filepicker-2.13.3+8131b85d/icons/NvidiaDark/hdd_plus.svg'):
+    def __init__(self, name: str, icon: str = '/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.window.filepicker-2.13.4+69cbf6ad/icons/NvidiaDark/hdd_plus.svg'):
         """
         
                 Item to add a new child.
@@ -151,4 +151,4 @@ class CollectionItemFields(tuple):
         """
         Return a new CollectionItemFields object replacing specified fields with new values
         """
-ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.window.filepicker-2.13.3+8131b85d/icons/NvidiaDark')
+ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.window.filepicker-2.13.4+69cbf6ad/icons/NvidiaDark')

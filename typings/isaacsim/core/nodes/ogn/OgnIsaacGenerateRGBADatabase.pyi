@@ -17,8 +17,8 @@ import isaacsim.core.nodes.ogn.python.nodes.OgnIsaacGenerateRGBA
 import numpy as numpy
 from omni.graph import core as og
 import omni.graph.core._impl.database
-from omni.graph.core import _omni_graph_core as _og
 import omni.graph.core._omni_graph_core
+from omni.graph.core import _omni_graph_core as _og
 from omni.graph.tools import ogn
 import sys as sys
 import traceback as traceback
@@ -44,7 +44,7 @@ class OgnIsaacGenerateRGBADatabase(omni.graph.core._impl.database.Database):
         
     """
     class ValuesForInputs(omni.graph.core._impl.database.DynamicAttributeAccess):
-        LOCAL_PROPERTY_NAMES: typing.ClassVar[set] = {'_batchedReadValues', '_batchedReadAttributes', '_setting_locked', 'width', 'height', 'color'}
+        LOCAL_PROPERTY_NAMES: typing.ClassVar[set] = {'width', '_setting_locked', '_batchedReadAttributes', 'height', '_batchedReadValues', 'color'}
         color = ...
         height = ...
         width = ...
@@ -59,7 +59,7 @@ class OgnIsaacGenerateRGBADatabase(omni.graph.core._impl.database.Database):
         def _prefetch(self):
             ...
     class ValuesForOutputs(omni.graph.core._impl.database.DynamicAttributeAccess):
-        LOCAL_PROPERTY_NAMES: typing.ClassVar[set] = {'_batchedWriteValues', 'width', 'height', 'encoding'}
+        LOCAL_PROPERTY_NAMES: typing.ClassVar[set] = {'height', 'width', '_batchedWriteValues', 'encoding'}
         data = ...
         encoding = ...
         height = ...
@@ -119,7 +119,7 @@ class OgnIsaacGenerateRGBADatabase(omni.graph.core._impl.database.Database):
     GENERATOR_VERSION: typing.ClassVar[tuple] = (1, 79, 2)
     INTERFACE: typing.ClassVar[omni.graph.core._impl.database._AllAttributeDefinitions]  # value = <omni.graph.core._impl.database._AllAttributeDefinitions object>
     PER_NODE_DATA: typing.ClassVar[dict] = {}
-    TARGET_VERSION: typing.ClassVar[tuple] = (2, 184, 3)
+    TARGET_VERSION: typing.ClassVar[tuple] = (2, 184, 5)
     NODE_TYPE_CLASS = isaacsim.core.nodes.ogn.python.nodes.OgnIsaacGenerateRGBA.OgnIsaacGenerateRGBA
     @staticmethod
     def deregister():

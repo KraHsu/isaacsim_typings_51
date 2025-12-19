@@ -84,9 +84,9 @@ class DiskLight(isaacsim.core.experimental.objects.impl.lights.light.Light):
                     [False  True]
                 
         """
-    def __init__(self, paths: str | list[str], *, radii: list | np.ndarray | wp.array | None = None, positions: list | np.ndarray | wp.array | None = None, translations: list | np.ndarray | wp.array | None = None, orientations: list | np.ndarray | wp.array | None = None, scales: list | np.ndarray | wp.array | None = None, reset_xform_op_properties: bool = False) -> None:
+    def __init__(self, paths: str | list[str], *, radii: float | list | np.ndarray | wp.array | None = None, positions: list | np.ndarray | wp.array | None = None, translations: list | np.ndarray | wp.array | None = None, orientations: list | np.ndarray | wp.array | None = None, scales: list | np.ndarray | wp.array | None = None, reset_xform_op_properties: bool = False) -> None:
         ...
-    def get_radii(self, *, indices: list | np.ndarray | wp.array | None = None) -> wp.array:
+    def get_radii(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> wp.array:
         """
         Get the radii of the prims.
         
@@ -116,7 +116,7 @@ class DiskLight(isaacsim.core.experimental.objects.impl.lights.light.Light):
                     (2, 1)
                 
         """
-    def set_radii(self, radii: list | np.ndarray | wp.array, *, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def set_radii(self, radii: float | list | np.ndarray | wp.array, *, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Set the radii of the prims.
         

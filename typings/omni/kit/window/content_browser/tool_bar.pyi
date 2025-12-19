@@ -36,4 +36,4 @@ class ToolBar(omni.kit.window.filepicker.tool_bar.ToolBar):
     @property
     def import_menu(self):
         ...
-ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.window.content_browser-3.1.1+8131b85d/icons/NvidiaDark')
+ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.window.content_browser-3.1.3+69cbf6ad/icons/NvidiaDark')

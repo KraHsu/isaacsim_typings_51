@@ -33,8 +33,8 @@ from pxr import Sdf
 import pxr.Sdf
 from pxr import Sdr
 import pxr.Tf
-from pxr import Usd
 import pxr.Usd
+from pxr import Usd
 import typing
 from typing import Any
 import weakref as weakref

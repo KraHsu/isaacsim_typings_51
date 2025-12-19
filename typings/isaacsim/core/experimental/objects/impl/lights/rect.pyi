@@ -89,9 +89,9 @@ class RectLight(isaacsim.core.experimental.objects.impl.lights.light.Light):
                     [False  True]
                 
         """
-    def __init__(self, paths: str | list[str], *, widths: list | np.ndarray | wp.array | None = None, heights: list | np.ndarray | wp.array | None = None, texture_files: str | list[str] | None = None, positions: list | np.ndarray | wp.array | None = None, translations: list | np.ndarray | wp.array | None = None, orientations: list | np.ndarray | wp.array | None = None, scales: list | np.ndarray | wp.array | None = None, reset_xform_op_properties: bool = False) -> None:
+    def __init__(self, paths: str | list[str], *, widths: float | list | np.ndarray | wp.array | None = None, heights: float | list | np.ndarray | wp.array | None = None, texture_files: str | list[str] | None = None, positions: list | np.ndarray | wp.array | None = None, translations: list | np.ndarray | wp.array | None = None, orientations: list | np.ndarray | wp.array | None = None, scales: list | np.ndarray | wp.array | None = None, reset_xform_op_properties: bool = False) -> None:
         ...
-    def get_heights(self, *, indices: list | np.ndarray | wp.array | None = None) -> wp.array:
+    def get_heights(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> wp.array:
         """
         Get the heights of the prims.
         
@@ -121,7 +121,7 @@ class RectLight(isaacsim.core.experimental.objects.impl.lights.light.Light):
                     (2, 1)
                 
         """
-    def get_texture_files(self, *, indices: list | np.ndarray | wp.array | None = None) -> list[str | None]:
+    def get_texture_files(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> list[str | None]:
         """
         Get the color texture files (to use on the rectangle) of the prims.
         
@@ -148,7 +148,7 @@ class RectLight(isaacsim.core.experimental.objects.impl.lights.light.Light):
                     [None, '/local/path/to/texture_1', None]
                 
         """
-    def get_widths(self, *, indices: list | np.ndarray | wp.array | None = None) -> wp.array:
+    def get_widths(self, *, indices: int | list | np.ndarray | wp.array | None = None) -> wp.array:
         """
         Get the widths of the prims.
         
@@ -178,7 +178,7 @@ class RectLight(isaacsim.core.experimental.objects.impl.lights.light.Light):
                     (2, 1)
                 
         """
-    def set_heights(self, heights: list | np.ndarray | wp.array, *, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def set_heights(self, heights: float | list | np.ndarray | wp.array, *, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Set the heights of the prims.
         
@@ -203,7 +203,7 @@ class RectLight(isaacsim.core.experimental.objects.impl.lights.light.Light):
                     >>> prims.set_heights(heights=[0.2], indices=[1])
                 
         """
-    def set_texture_files(self, texture_files: str | list[str], *, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def set_texture_files(self, texture_files: str | list[str], *, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Set the color texture files (to use on the rectangle) of the prims.
         
@@ -230,7 +230,7 @@ class RectLight(isaacsim.core.experimental.objects.impl.lights.light.Light):
                     ... ])
                 
         """
-    def set_widths(self, widths: list | np.ndarray | wp.array, *, indices: list | np.ndarray | wp.array | None = None) -> None:
+    def set_widths(self, widths: float | list | np.ndarray | wp.array, *, indices: int | list | np.ndarray | wp.array | None = None) -> None:
         """
         Set the widths of the prims.
         

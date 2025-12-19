@@ -4,7 +4,6 @@ pybind11 omni.usd bindings
 from __future__ import annotations
 import carb._carb
 import carb.events._events
-import omni.timeline._timeline
 import pxr.Usd
 import pybind11_stubgen.typing_ext
 import typing
@@ -207,15 +206,18 @@ class Selection:
                         source (omni.usd.Selection.SourceType): The source to be checked. Selections are stored differently for Fabric. By default, it will check selections from native
                             USD stage.
         """
-    def select_all_prims(self, type_names: typing.Any = None) -> None:
+    def select_all_prims(self, type_names: typing.Any = None, type_kind_filtering: bool = False) -> None:
         """
         Selects all prims with specific prim types.
         """
-    def select_inverted_prims(self) -> None:
+    def select_inverted_prims(self, type_kind_filtering: bool = False) -> None:
         """
-        Selects all prims without the current selections.
+                    Selects all prims without the current selections
+        
+                    Args:
+                        type_kind_filtering (bool): Apply type and model-kind filtering to the paths.
         """
-    def set_prim_path_selected(self, path: str, selected: bool, forcePrim: bool, clearSelected: bool, expandInStage: bool = True, source: Selection.SourceType = ...) -> bool:
+    def set_prim_path_selected(self, path: str, selected: bool = True, forcePrim: bool = True, clearSelected: bool = False, expandInStage: bool = True, source: Selection.SourceType = ...) -> bool:
         """
                     Selects/Unselects single prim.
         
@@ -228,7 +230,7 @@ class Selection:
                         source (omni.usd.Selection.SourceType): The source to be set. Selections are stored differently for Fabric. By default, it will check selections from native
                             USD stage.
         """
-    def set_selected_prim_paths(self, paths: list[str], expandInStage: bool = True, source: Selection.SourceType = ...) -> bool:
+    def set_selected_prim_paths(self, paths: list[str], expandInStage: bool = True, source: Selection.SourceType = ..., type_kind_filtering: bool = False) -> bool:
         """
                     Sets selected prim paths.
         
@@ -236,7 +238,8 @@ class Selection:
                         paths (List[str]): The list of prim paths to be selected.
                         expandInStage (bool): DEPRECATED.
                         source (omni.usd.Selection.SourceType): The source to be set. Selections are stored differently for Fabric. By default, it will check selections from native
-                            USD stage.
+                            USD stage
+                        type_kind_filtering (bool): Apply type and model-kind filtering to the paths.
         """
 class StageEventType:
     """
@@ -467,7 +470,7 @@ class UsdContext:
                 Because of historical reasons, UsdContext also undertakes extra responsibilities, including managing Hydra Engines selections, and etc.
             
     """
-    def attach_stage_async(self, stage: pxr.Usd.Stage) -> typing.Tuple[bool, str]:
+    async def attach_stage_async(self, stage: pxr.Usd.Stage) -> typing.Tuple[bool, str]:
         """
         
             Asynchronous version of :func:`omni.usd.UsdContext.attach_stage_with_callback`. Attaches an opened stage to the context.
@@ -510,7 +513,7 @@ class UsdContext:
                         Returns:
                             Successful or not.
         """
-    def close_stage_async(self) -> typing.Tuple[bool, str]:
+    async def close_stage_async(self) -> typing.Tuple[bool, str]:
         """
         
             Asynchronous version of :func:`omni.usd.UsdContext.close_stage_with_callback`. Closes the current stage.
@@ -554,7 +557,7 @@ class UsdContext:
                         Returns:
                             Successful or not.
         """
-    def export_as_stage_async(self, url: str) -> typing.Tuple[bool, str]:
+    async def export_as_stage_async(self, url: str) -> typing.Tuple[bool, str]:
         """
         
             Asynchronous version of :func:`omni.usd.UsdContext.export_as_stage_with_callback`. Flattens and exports the current stage.
@@ -637,7 +640,7 @@ class UsdContext:
         """
         Gets the Stage url. The URL can be used as layer identifier to query layer handle from USD Layer Registry.
         """
-    def get_timeline(self) -> omni.timeline._timeline.Timeline:
+    def get_timeline(self) -> ...:
         """
         Gets the timeline interface. See :mod:`omni.timeline` for more details.
         """
@@ -661,7 +664,7 @@ class UsdContext:
         """
         Whether the current stage is writable or not
         """
-    def load_mdl_parameters_for_prim_async(self, prim, recreate: bool = False):
+    async def load_mdl_parameters_for_prim_async(self, prim, recreate: bool = False):
         ...
     def load_render_settings_from_stage(self, arg0: int) -> None:
         """
@@ -676,7 +679,7 @@ class UsdContext:
         """
     def new_stage(self, load_set: UsdContextInitialLoadSet = ...) -> bool:
         ...
-    def new_stage_async(self, load_set: UsdContextInitialLoadSet = ...) -> typing.Tuple[bool, str]:
+    async def new_stage_async(self, load_set: UsdContextInitialLoadSet = ...) -> typing.Tuple[bool, str]:
         """
         
             Asynchronous version of :func:`omni.usd.UsdContext.new_stage_with_callback`. Creates a new stage with anonymous root layer.
@@ -693,15 +696,15 @@ class UsdContext:
         """
         Asynchronous version of :func:`omni.usd.UsdContext.new_stage` that supports to customize load set of new stage.
         """
-    def next_frame_async(self, viewport = None, n_frames: int = 1) -> None:
+    async def next_frame_async(self, viewport = None, n_frames: int = 1) -> None:
         """
         Wait for an amount of frame complete events from Kit, possibly targeting a specific viewport.
         """
-    def next_stage_event_async(self) -> typing.Tuple[omni.usd._usd.StageEventType, typing.Dict[typing.Any, typing.Any]]:
+    async def next_stage_event_async(self) -> typing.Tuple[omni.usd._usd.StageEventType, typing.Dict[typing.Any, typing.Any]]:
         """
         Wait for next stage event of omni.usd.
         """
-    def next_usd_async(self, viewport = None, n_frames: int = 1) -> None:
+    async def next_usd_async(self, viewport = None, n_frames: int = 1) -> None:
         """
         Wait for an amount of frame complete events from Kit, possibly targeting a specific viewport.
         """
@@ -717,7 +720,7 @@ class UsdContext:
                         Returns:
                             Successful or not.
         """
-    def open_stage_async(self, url: str, load_set: UsdContextInitialLoadSet = ..., session_layer_url: str = None) -> typing.Tuple[bool, str]:
+    async def open_stage_async(self, url: str, load_set: UsdContextInitialLoadSet = ..., session_layer_url: str = None) -> typing.Tuple[bool, str]:
         """
         
             Asynchronous version of :func:`omni.usd.UsdContext.open_stage_with_callback`. Opens a new stage.
@@ -770,7 +773,7 @@ class UsdContext:
                         Returns:
                             Successful or not.
         """
-    def reopen_stage_async(self, load_set: UsdContextInitialLoadSet = ...) -> typing.Tuple[bool, str]:
+    async def reopen_stage_async(self, load_set: UsdContextInitialLoadSet = ...) -> typing.Tuple[bool, str]:
         """
         
             Asynchronous version of :func:`omni.usd.UsdContext.reopen_stage_with_callback`. Re-opens the current stage.
@@ -805,7 +808,7 @@ class UsdContext:
                         Returns:
                             Successful or not.
         """
-    def save_as_stage_async(self, url: str) -> typing.Tuple[bool, str]:
+    async def save_as_stage_async(self, url: str) -> typing.Tuple[bool, str]:
         """
         
             Asynchronous version of :func:`omni.usd.UsdContext.save_as_stage_with_callback`. Saves the current stage to a new location.
@@ -838,7 +841,7 @@ class UsdContext:
                         Returns:
                             Successful or not.
         """
-    def save_layers_async(self, new_root_layer_path: str, layer_identifiers: typing.List[str]) -> typing.Tuple[bool, str]:
+    async def save_layers_async(self, new_root_layer_path: str, layer_identifiers: typing.List[str]) -> typing.Tuple[bool, str]:
         """
         
             Asynchronous version of :func:`omni.usd.UsdContext.save_layers_with_callback`. Saves specified layers.
@@ -876,7 +879,7 @@ class UsdContext:
                         Returns:
                             Successful or not.
         """
-    def save_stage_async(self) -> typing.Tuple[bool, str]:
+    async def save_stage_async(self) -> typing.Tuple[bool, str]:
         """
         
             Asynchronous version of :func:`omni.usd.UsdContext.save_stage_with_callback`. Saves the current stage.
@@ -893,7 +896,7 @@ class UsdContext:
                         Args:
                             on_finish_fn (Callable[[bool, str], None]): Finish callback that the first param is to tell if the operation is successful, and the second one tells the error message if it's faled.
         """
-    def selection_changed_async(self) -> typing.List[str]:
+    async def selection_changed_async(self) -> typing.List[str]:
         """
         Wait for selection to be changed. Return a list of newly selected paths.
         """

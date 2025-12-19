@@ -51,7 +51,7 @@ class StageAdapter(abc.ABC):
         Stage Adapter
         
     """
-    __abstractmethods__: typing.ClassVar[frozenset]  # value = frozenset({'CreateChangeTracker', 'get_notice_paths', 'resolve_path_array', 'convert_data', 'GetAttributeAtPath', 'GetPrimAtPath'})
+    __abstractmethods__: typing.ClassVar[frozenset]  # value = frozenset({'get_notice_paths', 'resolve_path_array', 'CreateChangeTracker', 'GetAttributeAtPath', 'GetPrimAtPath', 'convert_data'})
     _abc_impl: typing.ClassVar[_abc._abc_data]  # value = <_abc._abc_data object>
     def CreateChangeTracker(self, attr_names: list, prim_paths: list, callback: typing.Callable) -> typing.Any:
         ...

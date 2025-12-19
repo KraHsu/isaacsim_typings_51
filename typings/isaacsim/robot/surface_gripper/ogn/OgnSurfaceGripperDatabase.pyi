@@ -16,8 +16,8 @@ import carb as carb
 import isaacsim.robot.surface_gripper.ogn.python.nodes.OgnSurfaceGripper
 from omni.graph import core as og
 import omni.graph.core._impl.database
-from omni.graph.core import _omni_graph_core as _og
 import omni.graph.core._omni_graph_core
+from omni.graph.core import _omni_graph_core as _og
 from omni.graph.tools import ogn
 import sys as sys
 import traceback as traceback
@@ -39,7 +39,7 @@ class OgnSurfaceGripperDatabase(omni.graph.core._impl.database.Database):
         
     """
     class ValuesForInputs(omni.graph.core._impl.database.DynamicAttributeAccess):
-        LOCAL_PROPERTY_NAMES: typing.ClassVar[set] = {'_batchedReadValues', '_batchedReadAttributes', 'enabled', '_setting_locked', 'Toggle'}
+        LOCAL_PROPERTY_NAMES: typing.ClassVar[set] = {'_setting_locked', '_batchedReadAttributes', 'Toggle', '_batchedReadValues', 'enabled'}
         SurfaceGripper = ...
         Toggle = ...
         enabled = ...
@@ -106,7 +106,7 @@ class OgnSurfaceGripperDatabase(omni.graph.core._impl.database.Database):
     GENERATOR_VERSION: typing.ClassVar[tuple] = (1, 79, 2)
     INTERFACE: typing.ClassVar[omni.graph.core._impl.database._AllAttributeDefinitions]  # value = <omni.graph.core._impl.database._AllAttributeDefinitions object>
     PER_NODE_DATA: typing.ClassVar[dict] = {}
-    TARGET_VERSION: typing.ClassVar[tuple] = (2, 184, 3)
+    TARGET_VERSION: typing.ClassVar[tuple] = (2, 184, 5)
     NODE_TYPE_CLASS = isaacsim.robot.surface_gripper.ogn.python.nodes.OgnSurfaceGripper.OgnSurfaceGripper
     @staticmethod
     def deregister():

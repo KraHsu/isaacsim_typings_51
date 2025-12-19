@@ -3,8 +3,8 @@ import base64 as base64
 import enum
 from enum import Enum
 from pxr import Sdf
-import pxr.Usd
 from pxr import Usd
+import pxr.Usd
 import typing
 import zlib as zlib
 __all__: list = ['UsdBakedPreview']

@@ -40,5 +40,5 @@ class AssetDetailDelegate(omni.kit.browser.folder.core.widgets.folder_detail_del
         """
         Show context menu
         """
-CURRENT_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/exts/isaacsim.asset.browser/isaacsim/asset/browser')
-ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/exts/isaacsim.asset.browser/icons')
+CURRENT_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/exts/isaacsim.asset.browser/isaacsim/asset/browser')
+ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/exts/isaacsim.asset.browser/icons')

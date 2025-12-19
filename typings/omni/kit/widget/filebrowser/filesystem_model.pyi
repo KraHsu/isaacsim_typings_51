@@ -54,7 +54,7 @@ class FileSystemItem(omni.kit.widget.filebrowser.model.FileBrowserItem):
         
                 
         """
-    def populate_async(self, callback_async: typing.Callable, timeout: float = 10.0) -> typing.Any:
+    async def populate_async(self, callback_async: typing.Callable, timeout: float = 10.0) -> typing.Any:
         """
         
                 Populate current item asynchronously if not already. Overrides base method.
@@ -119,4 +119,4 @@ class FileSystemModel(omni.kit.widget.filebrowser.model.FileBrowserModel):
     """
     def __init__(self, name: str, root_path: str = 'C:', **kwargs):
         ...
-ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.widget.filebrowser-2.12.2+8131b85d/icons')
+ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.widget.filebrowser-2.12.3+69cbf6ad/icons')

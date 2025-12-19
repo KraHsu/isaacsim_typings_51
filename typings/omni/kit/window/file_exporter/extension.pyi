@@ -62,7 +62,7 @@ class FileExporterExtension(omni.ext._extensions.IExt):
         ...
     def on_startup(self, ext_id):
         ...
-    def select_items_async(self, url: str, filenames: typing.List[str] = list()) -> typing.List[omni.kit.widget.filebrowser.model.FileBrowserItem]:
+    async def select_items_async(self, url: str, filenames: typing.List[str] = list()) -> typing.List[omni.kit.widget.filebrowser.model.FileBrowserItem]:
         """
         Helper function to programatically select multiple items in filepicker. Useful in unittests.
         """

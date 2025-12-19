@@ -5,6 +5,6 @@ from pathlib import Path
 __all__: list[str] = ['CURRENT_PATH', 'ICON_PATH', 'Path', 'THEME', 'get_style', 'ui']
 def get_style():
     ...
-CURRENT_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.window.popup_dialog-2.0.24+8131b85d/omni/kit/window/popup_dialog')
-ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/chris/videos/isaacsim/_build/linux-x86_64/release/extscache/omni.kit.window.popup_dialog-2.0.24+8131b85d/icons/NvidiaDark')
+CURRENT_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.window.popup_dialog-2.0.24+69cbf6ad/omni/kit/window/popup_dialog')
+ICON_PATH: pathlib.PosixPath  # value = PosixPath('/home/charles/workspace/isaac-sim-5.1.0/extscache/omni.kit.window.popup_dialog-2.0.24+69cbf6ad/icons/NvidiaDark')
 THEME: str = 'NvidiaDark'

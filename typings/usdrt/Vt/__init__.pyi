@@ -39,5 +39,3 @@ from usdrt.Vt._Vt import Vec4hArray
 from usdrt.Vt._Vt import Vec4iArray
 from . import _Vt
 __all__: list[str] = ['AssetArray', 'BoolArray', 'CharArray', 'DoubleArray', 'FloatArray', 'HalfArray', 'Int64Array', 'IntArray', 'Matrix2dArray', 'Matrix2fArray', 'Matrix3dArray', 'Matrix3fArray', 'Matrix4dArray', 'Matrix4fArray', 'QuatdArray', 'QuatfArray', 'QuathArray', 'ShortArray', 'StringArray', 'TimeCodeArray', 'TokenArray', 'UCharArray', 'UInt64Array', 'UIntArray', 'UShortArray', 'Vec2dArray', 'Vec2fArray', 'Vec2hArray', 'Vec2iArray', 'Vec3dArray', 'Vec3fArray', 'Vec3hArray', 'Vec3iArray', 'Vec4dArray', 'Vec4fArray', 'Vec4hArray', 'Vec4iArray', 'omni']
-__copyright__: str = 'Copyright (c) 2022, NVIDIA CORPORATION. All rights reserved.'
-__license__: str = '\nNVIDIA CORPORATION and its licensors retain all intellectual property\nand proprietary rights in and to this software, related documentation\nand any modifications thereto. Any use, reproduction, disclosure or\ndistribution of this software and related documentation without an express\nlicense agreement from NVIDIA CORPORATION is strictly prohibited.\n'

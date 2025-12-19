@@ -11,8 +11,8 @@ from omni.usd.commands.usd_commands import DeletePrimsCommand
 from omni.usd.commands.usd_commands import MovePrimCommand
 from pxr import Gf
 from pxr import Sdf
-from pxr import Usd
 import pxr.Usd
+from pxr import Usd
 from pxr import UsdGeom
 from pxr import UsdPhysics
 import re as re
@@ -793,4 +793,4 @@ def set_targets(prim: pxr.Usd.Prim, attribute: str, target_prim_paths: list):
             >>> prims_utils.set_targets(prim, "targetPrim", targets)
         
     """
-SDF_type_to_Gf: dict = {'matrix3d': 'Gf.Matrix3d', 'matrix3f': 'Gf.Matrix3f', 'matrix4d': 'Gf.Matrix4d', 'matrix4f': 'Gf.Matrix4f', 'quatd': 'Gf.Quatd', 'quatf': 'Gf.Quatf', 'quath': 'Gf.Quath', 'range1d': 'Gf.Range1d', 'range1f': 'Gf.Range1f', 'range2d': 'Gf.Range2d', 'range2f': 'Gf.Range2f', 'range3d': 'Gf.Range3d', 'range3f': 'Gf.Range3f', 'rect2i': 'Gf.Rect2i', 'vec2d': 'Gf.Vec2d', 'vec2f': 'Gf.Vec2f', 'vec2h': 'Gf.Vec2h', 'vec2i': 'Gf.Vec2i', 'vec3d': 'Gf.Vec3d', 'double3': 'Gf.Vec3d', 'vec3f': 'Gf.Vec3f', 'vec3h': 'Gf.Vec3h', 'vec3i': 'Gf.Vec3i', 'vec4d': 'Gf.Vec4d', 'vec4f': 'Gf.Vec4f', 'vec4h': 'Gf.Vec4h', 'vec4i': 'Gf.Vec4i'}
+SDF_type_to_Gf: dict = {'matrix3d': 'Gf.Matrix3d', 'matrix3f': 'Gf.Matrix3f', 'matrix4d': 'Gf.Matrix4d', 'matrix4f': 'Gf.Matrix4f', 'range1d': 'Gf.Range1d', 'range1f': 'Gf.Range1f', 'range2d': 'Gf.Range2d', 'range2f': 'Gf.Range2f', 'range3d': 'Gf.Range3d', 'range3f': 'Gf.Range3f', 'rect2i': 'Gf.Rect2i', 'vec2d': 'Gf.Vec2d', 'vec2f': 'Gf.Vec2f', 'vec2h': 'Gf.Vec2h', 'vec2i': 'Gf.Vec2i', 'vec3d': 'Gf.Vec3d', 'double3': 'Gf.Vec3d', 'vec3f': 'Gf.Vec3f', 'vec3h': 'Gf.Vec3h', 'vec3i': 'Gf.Vec3i', 'vec4d': 'Gf.Vec4d', 'vec4f': 'Gf.Vec4f', 'vec4h': 'Gf.Vec4h', 'vec4i': 'Gf.Vec4i'}
