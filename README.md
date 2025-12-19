@@ -1,6 +1,6 @@
 # IsaacSim Typings
 
-Supports Isaac Sim 5.0
+Supports Isaac Sim 5.1.0
 
 This repo contains unofficial generated stub files generated from NVIDIA's Isaacsim for use with VSCode/Cursor to enable type completion / checking and AI assitance.
 

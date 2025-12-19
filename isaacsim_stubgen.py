@@ -1,13 +1,14 @@
 import importlib
 from pathlib import Path
+import re
 
 from pybind11_stubgen import (
     CLIArgs,
-    Printer,
-    QualifiedName,
-    Writer,
     stub_parser_from_args,
 )
+from pybind11_stubgen.printer import Printer
+from pybind11_stubgen.structs import QualifiedName
+from pybind11_stubgen.writer import Writer
 
 """
 Generate stubs for the isaacsim and pxr libraries.
@@ -78,12 +79,61 @@ def make_stubs(module_name: str) -> None:
     print(f"Stubs for {module_name} generated in {out_dir}")
 
 
+_DEF_ASYNC_RE = re.compile(
+    r"""
+    ^(?P<indent>[ \t]*)              # indent
+    (?P<prefix>def[ \t]+)            # "def "
+    (?P<name>[A-Za-z_]\w*)           # func name
+    (?P<async_suffix>_async)         # endswith _async
+    (?P<rest>\s*\()                  # '(' (and possible spaces)
+    """,
+    re.VERBOSE,
+)
+
+_ALREADY_ASYNC_RE = re.compile(r"^[ \t]*async[ \t]+def[ \t]+")
+
+
+def patch_async_defs_in_pyi(root: Path) -> int:
+    """
+    Convert `def xxx_async(...):` -> `async def xxx_async(...):` in all .pyi under root.
+    Returns number of files modified.
+    """
+    modified_files = 0
+    for pyi in root.rglob("*.pyi"):
+        text = pyi.read_text(encoding="utf-8")
+
+        lines = text.splitlines(keepends=True)
+        changed = False
+
+        for i, line in enumerate(lines):
+            # Skip if already async def
+            if _ALREADY_ASYNC_RE.match(line):
+                continue
+
+            m = _DEF_ASYNC_RE.match(line)
+            if not m:
+                continue
+
+            # Reconstruct with "async def"
+            indent = m.group("indent")
+            name = m.group("name")
+            rest = line[m.end("prefix") :]  # everything after "def "
+            # rest starts with "{name}_async(...", so we can just prepend "async "
+            lines[i] = f"{indent}async def {rest}"
+            changed = True
+
+        if changed:
+            pyi.write_text("".join(lines), encoding="utf-8")
+            modified_files += 1
+
+    return modified_files
+
+
 def main():
     from isaacsim import SimulationApp
 
     simulation_app = SimulationApp({"headless": True})
 
-    # now that the SimulationApp has started, these modules are available
     make_stubs("omni.isaac")
     make_stubs("omni.kit")
     make_stubs("carb")
@@ -93,6 +143,10 @@ def main():
     make_stubs("usdrt")
     make_stubs("warp")
     make_stubs("pxr")
+
+    # post-process: def *_async -> async def *_async
+    n = patch_async_defs_in_pyi(output_dir)
+    print(f"Patched async defs in {n} .pyi files")
 
     simulation_app.close()
 
