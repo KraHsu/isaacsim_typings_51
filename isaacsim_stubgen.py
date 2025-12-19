@@ -3,11 +3,11 @@ from pathlib import Path
 
 from pybind11_stubgen import (
     CLIArgs,
-    Printer,
-    QualifiedName,
-    Writer,
     stub_parser_from_args,
 )
+from pybind11_stubgen.printer import Printer
+from pybind11_stubgen.structs import QualifiedName
+from pybind11_stubgen.writer import Writer
 
 """
 Generate stubs for the isaacsim and pxr libraries.
