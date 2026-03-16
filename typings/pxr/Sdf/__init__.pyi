@@ -1847,7 +1847,7 @@ class Layer(Boost.Python.instance):
         The sublayer offsets of this layer, as a list.  Although this property is claimed to be read only, you can modify the contents of this list by assigning new layer offsets to specific indices.
         """
     @property
-    def subLayerPaths(*args, **kwargs):
+    def subLayerPaths(*args, **kwargs) -> list:
         """
         The sublayer paths of this layer, as a list.  Although this property is claimed to be read only, you can modify the contents of this list.
         """

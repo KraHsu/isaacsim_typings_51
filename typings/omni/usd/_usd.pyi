@@ -603,7 +603,7 @@ class UsdContext:
         """
         Gets the selection interface. See :class:`.Selection` for more details.
         """
-    def get_stage(self):
+    def get_stage(self) -> pxr.Usd.Stage:
         """
         Gets current opened :class:`pxr.Usd.Stage`
         """
@@ -808,7 +808,7 @@ class UsdContext:
                         Returns:
                             Successful or not.
         """
-    async def save_as_stage_async(self, url: str) -> typing.Tuple[bool, str]:
+    async def save_as_stage_async(self, url: str) -> typing.Tuple[bool, str, typing.Callable[[bool, str, list[str]], None]]:
         """
         
             Asynchronous version of :func:`omni.usd.UsdContext.save_as_stage_with_callback`. Saves the current stage to a new location.

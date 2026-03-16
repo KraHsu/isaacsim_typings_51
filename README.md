@@ -59,3 +59,5 @@ These commands will install `pybind11-stubgen` into your isaacsim python environ
 ~/isaacsim/python.sh -m pip install pybind11-stubgen
 ~/isaacsim/python.sh isaacsim_stubgen.py
 ```
+
+IsaacSim 5.1.0: omni.usd-1.13.10

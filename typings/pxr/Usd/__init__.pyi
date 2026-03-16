@@ -1251,7 +1251,7 @@ class Prim(Object):
     def GetChild(*args, **kwargs):
         ...
     @staticmethod
-    def GetChildren(*args, **kwargs):
+    def GetChildren(*args, **kwargs) -> typing.Iterable[pxr.Usd.Prim]:
         ...
     @staticmethod
     def GetChildrenNames(*args, **kwargs):
@@ -2430,16 +2430,16 @@ class Stage(Boost.Python.instance):
     def GetPrototypes(*args, **kwargs):
         ...
     @staticmethod
-    def GetPseudoRoot(*args, **kwargs):
+    def GetPseudoRoot(*args, **kwargs) -> pxr.Usd.Prim:
         ...
     @staticmethod
     def GetRelationshipAtPath(*args, **kwargs):
         ...
     @staticmethod
-    def GetRootLayer(*args, **kwargs):
+    def GetRootLayer(*args, **kwargs) ->pxr.Sdf.Layer:
         ...
     @staticmethod
-    def GetSessionLayer(*args, **kwargs):
+    def GetSessionLayer(*args, **kwargs) -> pxr.Sdf.Layer:
         ...
     @staticmethod
     def GetStartTimeCode(*args, **kwargs):
@@ -2562,7 +2562,7 @@ class Stage(Boost.Python.instance):
     def Traverse(*args, **kwargs):
         ...
     @staticmethod
-    def TraverseAll(*args, **kwargs):
+    def TraverseAll(*args, **kwargs) -> typing.Iterable[pxr.Usd.Prim]:
         ...
     @staticmethod
     def Unload(*args, **kwargs):
